@@ -1,0 +1,14 @@
+import {useContext,useEffect,useRef} from 'react'
+import {ArrowRight,Check} from 'lucide-react'
+import {Lang} from './language'
+import mascot from './speaking-mascot.json'
+import {initial,plan,today,skills,mins,topics} from './study-plan'
+import './welcome.css'
+export default function Welcome({leaving,enter,done}:{leaving:boolean;enter:()=>void;done:()=>void}){
+ const lang=useContext(Lang),figure=useRef<HTMLDivElement>(null),button=useRef<HTMLButtonElement>(null)
+ const labels=(...s:string[])=>s[lang]
+ const log=useRef(initial()).current
+ useEffect(()=>{button.current?.focus();const track=(e:PointerEvent)=>{const el=figure.current;if(!el||e.pointerType==='touch')return;const r=el.getBoundingClientRect();const x=Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/(r.width/2))),y=Math.max(-1,Math.min(1,(e.clientY-r.top-r.height*.57)/(r.height/2)));el.style.setProperty('--look-x',`${x*5}px`);el.style.setProperty('--look-y',`${y*4}px`)};const reset=()=>{figure.current?.style.setProperty('--look-x','0px');figure.current?.style.setProperty('--look-y','0px')};window.addEventListener('pointermove',track);document.addEventListener('pointerleave',reset);return()=>{window.removeEventListener('pointermove',track);document.removeEventListener('pointerleave',reset)}},[])
+ useEffect(()=>{if(!leaving)return;const t=window.setTimeout(()=>{done();requestAnimationFrame(()=>document.querySelector<HTMLButtonElement>('.rail button')?.focus())},850);return()=>clearTimeout(t)},[leaving,done])
+ return <section className={'welcome-screen'+(leaving?' welcome-exit':'')} aria-label={labels('Приветствие Айси','Welcome from Icy','Айсидің сәлемі')}><span className="welcome-logo">ICY</span><div className="welcome-layout"><div className="welcome-mascot" ref={figure}><img className="welcome-image" src={mascot.image} alt="Айси"/>{[0,1].map(i=><span className={'welcome-eye eye-'+i} key={i} aria-hidden="true"><img src={mascot.image} alt=""/></span>)}</div><div className="welcome-copy"><h1>{labels('Привет, Максим!','Hi, Maxim!','Сәлем, Максим!')}</h1><h2>{labels('На сегодня','For today','Бүгінгі жоспар')}</h2><ul>{plan(today).map(k=><li key={k}><span className="welcome-check" aria-label={log[today+':'+k]?labels('Выполнено','Completed','Орындалды'):labels('В плане','Planned','Жоспарда')}>{log[today+':'+k]&&<Check size={14}/>}</span><span>{topics[k][lang]}<small>{skills[k%4]}</small></span><time>{mins[k%4]} {labels('мин','min','мин')}</time></li>)}</ul><button ref={button} disabled={leaving} onClick={enter}>{labels('Перейти к подготовке','Start studying','Дайындыққа өту')}<ArrowRight size={20}/></button><p className="welcome-caption">{labels('Небольшие шаги каждый день. Я рядом.','Small steps every day. I’m here with you.','Күн сайын кішкентай қадам. Мен қасыңдамын.')}</p></div></div></section>
+}

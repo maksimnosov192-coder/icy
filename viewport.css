@@ -1,0 +1,82 @@
+/* Overview pages fit the available viewport; test passages retain their own scrolling. */
+:root body .desk:has(>.study-board),:root body .desk.tests{top:78px;bottom:0;padding:12px clamp(16px,2.4vw,36px) 20px;overflow:hidden;overscroll-behavior:none}
+:root body .study-board{display:grid;height:100%;max-height:100%;min-height:0;grid-template-columns:minmax(0,.82fr) minmax(0,1.35fr);grid-template-rows:34px minmax(0,1.1fr) minmax(0,1fr);gap:12px}
+:root body .study-board>header{min-height:0}
+:root body .study-board h1{font-size:clamp(23px,2vw,30px)}
+:root body .study-board section{min-height:0;min-width:0;padding:14px 18px}
+:root body .study-board h2{font-size:18px}
+:root body .study-board .days{margin:6px 0;gap:0;grid-auto-rows:minmax(0,1fr)}
+:root body .study-board .calendar-content{height:100%;display:flex;flex-direction:column;min-height:0}
+:root body .study-board .days{flex:1;min-height:0}
+:root body .study-board .days button{font-size:12px;line-height:1;min-height:0;padding:3px}
+:root body .study-board .days small{font-size:10px;padding-bottom:3px}
+:root body .study-board .agenda>p{font-size:11px}
+:root body .study-board .agenda>button{padding:8px 10px;margin-top:8px;gap:10px;line-height:1.2}
+:root body .study-board .agenda strong{font-size:13px}
+:root body .study-board .agenda small{font-size:11px}
+:root body .study-board .agenda span{width:32px;height:32px}
+:root body .study-board .buddy{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+:root body .study-board .buddy>header{grid-column:1/-1}
+:root body .study-board .buddy .pet{grid-row:2;grid-column:1;width:min(100%,105px)!important;margin:0 auto}
+:root body .study-board .buddy .energy{grid-row:2;grid-column:2;padding:10px;min-width:0}
+:root body .study-board .energy>div:first-child{font-size:clamp(13px,1.4vw,20px);gap:6px;flex-wrap:wrap}
+:root body .study-board .energy [role=progressbar]{height:12px;margin-top:8px}
+:root body .study-board .card-action{font-size:11px;margin-top:4px;grid-column:1/-1}
+:root body .study-board .skills>div{display:flex;gap:8px;margin-top:10px;font-size:12px}
+:root body .study-board .skill-ring{width:min(7vw,10vh,90px);margin-bottom:3px}
+:root body .study-board .skill-ring b{font-size:15px}
+:root body .study-board .skills>p{font-size:11px}
+:root body .tests-wrap{height:100%;min-height:0;display:flex;flex-direction:column}
+:root body .tests-wrap>header{flex-shrink:0;margin:0 0 14px}
+:root body .tests h1{font-size:28px;line-height:1.2}
+:root body .tests header p{font-size:13px;margin-top:5px}
+:root body .tests-wrap>.icy-pill{align-self:flex-start;flex-shrink:0;margin-bottom:10px}
+:root body .test-grid{flex:1;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:14px}
+:root body .test-card{min-height:0;padding:clamp(14px,2vh,24px);border-radius:24px}
+:root body .test-icon{width:38px;height:38px;border-radius:12px;margin-bottom:10px;flex-shrink:0}
+:root body .test-icon svg{width:21px;height:21px}
+:root body .test-card>small{top:25px;right:20px;font-size:10px}
+:root body .test-card h2{font-size:clamp(21px,2.1vw,29px);line-height:1.15;margin-bottom:8px;flex-shrink:0}
+:root body .test-card>p{font-size:13px;line-height:1.45;margin-bottom:12px;flex:1}
+:root body .test-card>button{font-size:12px;padding:10px 18px;flex-shrink:0;min-height:36px}
+@media(max-height:700px){
+ :root body .desk:has(>.study-board),:root body .desk.tests{top:66px;padding-top:8px;padding-bottom:12px}
+ :root body .study-board{gap:9px;grid-template-rows:30px minmax(0,1.2fr) minmax(0,1fr)}
+ :root body .study-board section{padding:10px 14px}
+ :root body .study-board .agenda>button{padding:6px 8px;margin-top:6px}
+ :root body .study-board .buddy .pet{width:80px!important}
+ :root body .test-icon{width:30px;height:30px;margin-bottom:7px}
+ :root body .test-icon svg{width:18px;height:18px}
+ :root body .test-card{padding:14px 18px}
+ :root body .test-card h2{font-size:23px}
+ :root body .test-card>small{top:23px}
+ :root body .test-card>p{font-size:12px;margin-bottom:8px}
+}
+@media(max-width:760px){
+ :root body .desk:has(>.study-board),:root body .desk.tests{top:82px;padding:8px 10px 12px}
+ :root body .study-board{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;grid-template-rows:30px minmax(0,1.15fr) minmax(0,1fr)}
+ :root body .study-board section{padding:10px}
+ :root body .study-board h2{font-size:14px}
+ :root body .study-board h1{font-size:20px}
+ :root body .study-board .agenda span{display:none}
+ :root body .study-board .agenda>button{padding:6px;gap:5px;margin-top:7px}
+ :root body .study-board .agenda strong{font-size:11px}
+ :root body .study-board .agenda small{font-size:10px}
+ :root body .study-board .agenda i{width:18px;height:18px}
+ :root body .study-board .buddy{display:flex;flex-direction:column;gap:4px}
+ :root body .study-board .buddy .pet{width:75px!important}
+ :root body .study-board .energy{padding:7px}
+ :root body .study-board .energy>div:first-child{font-size:13px;flex-wrap:nowrap}
+ :root body .study-board .skills>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;font-size:10px}
+ :root body .study-board .skill-ring{width:min(12vw,7vh,60px)}
+ :root body .study-board .skill-ring b{font-size:12px}
+ :root body .study-board .card-action{font-size:10px}
+ :root body .tests h1{font-size:24px}
+ :root body .test-grid{gap:9px}
+ :root body .test-card{padding:12px;border-radius:19px}
+ :root body .test-card h2{font-size:19px}
+ :root body .test-card>small{position:static;font-size:9px;margin-bottom:6px}
+ :root body .test-icon{width:30px;height:30px;margin-bottom:6px}
+ :root body .test-card>p{font-size:11px;line-height:1.4;margin-bottom:9px}
+ :root body .test-card>button{font-size:10px;gap:8px;padding:9px 10px}
+}

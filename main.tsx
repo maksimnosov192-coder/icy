@@ -1,0 +1,15 @@
+import {IcyProvider} from "./Icy"
+import {LanguageProvider} from "./language"
+import Home from "./home"
+import { ParallaxComponent } from "@/components/ui/parallax-scrolling"
+import Folders from "./folders"
+import { createRoot } from "react-dom/client"
+import { DemoOne } from "./demo"
+import "./index.css"
+import "./silver.css"
+import "./accents.css"
+import "./design-system.css"
+import "./frame.css"
+import "./icy-white.css"
+
+createRoot(document.getElementById("root")!).render(location.hash === "#dive" ? <><ParallaxComponent/><main id="sections"><Folders /></main></> : location.hash === "#menu" ? <DemoOne /> : <LanguageProvider><IcyProvider><Home /></IcyProvider></LanguageProvider>)

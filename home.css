@@ -1,0 +1,61 @@
+.start{position:relative;isolation:isolate;display:grid;place-items:center;height:100dvh;min-height:340px;background:white;color:#161f36;font-family:Arial,sans-serif}
+.brand{text-align:center}
+.brand h1{width:min(74vw,54vh,480px);margin:auto}.brand h1 img{width:100%}
+.brand p{margin-top:2.5vh;font-size:clamp(16px,1.7vw,23px);letter-spacing:-.035em}
+.start a{position:absolute;bottom:6%;font-size:15px;padding:10px}
+@media(prefers-reduced-motion:no-preference){html:has(.start){scroll-behavior:smooth}}
+.lessons{position:absolute;inset:clamp(95px,16dvh,145px) 0 0;overflow:auto}
+.lessons>div{background:transparent;min-height:100%!important;padding:32px 0 44px}
+.lessons>div>[aria-hidden]{display:none}
+@media(min-width:768px){.lessons .gf{width:clamp(190px,calc(53dvh - 80px),320px)}}
+@media(max-width:767px){
+  .lessons .grid{grid-template-columns:repeat(2,1fr);gap:28px 12px}
+  .lessons .gf{width:min(43vw,245px)}
+  .lessons .gf .caption{left:9%;bottom:10%;max-width:90%;font-size:clamp(15px,4.5vw,20px)}
+  .lessons .gf small{font-size:11px}
+  .lessons .gf .glass,.lessons .gf .back{border-radius:14px}
+  .lessons .gf .print{border-width:3px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .lessons .gf{animation-name:lesson-in;animation-duration:.74s}
+  @keyframes lesson-in{0%,25%{opacity:0;translate:0 72px;scale:.87}100%{opacity:1;translate:0 0;scale:1}}
+}
+.games{position:absolute;inset:clamp(95px,16dvh,145px) 0 0;overflow:auto;display:flex;padding:36px 0}
+.games ul{margin:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(28px,6vh,58px) 5vw}
+.games li{position:relative;text-align:center;width:min(40vw,230px);font-size:clamp(15px,2vw,21px);font-weight:600;letter-spacing:-.03em;--size:min(32vw,21vh,160px)}
+.games li span,.games li div{width:var(--size);aspect-ratio:1;border-radius:26%}
+.games li span{position:absolute;top:-5%;left:50%;transform:translateX(-50%) rotate(-10deg) scale(.9);background:linear-gradient(130deg,#fff9,transparent 45%,#fff7);box-shadow:0 12px 25px #26154a25}
+.games li:nth-child(even) span{transform:translateX(-50%) rotate(10deg) scale(.9)}
+.games li div{position:relative;display:grid;place-items:center;margin:0 auto 16px;background:linear-gradient(120deg,#ffffff73,transparent 55%),#ffffff65;border:1px solid white;backdrop-filter:blur(17px) saturate(140%);box-shadow:inset 0 2px 3px #fffa,inset 0 -3px 6px #0001,0 8px 18px #25124517}
+.games svg{width:49%;height:49%;filter:drop-shadow(0 2px 1px #fff9)}
+@media(prefers-reduced-motion:no-preference){.games li{animation:lesson-in .74s backwards}}
+.start{overflow:clip}
+.trail{width:min(74vw,54vh,480px);margin:0 auto max(-5vw,-3.65vh,-32px);pointer-events:none}
+.trail svg{margin:auto;width:min(clamp(80px,14vw,166px),19vh);height:auto;transform-origin:50% 95%}
+.blink{transform-origin:626px 682px}
+@media(prefers-reduced-motion:no-preference){
+  .blink{animation:wink 5.3s infinite}
+  .trail{animation:walk 12s linear infinite}
+  .trail svg{animation:bounce 12s infinite}
+}
+@keyframes wink{0%,22%,26%,75%,79%,82%,86%,100%{transform:scaleY(1)}24%,77%,84%{transform:scaleY(.08)}}
+@keyframes walk{0%,19%,50%,69%,100%{translate:0}26%,43%{translate:20%}76%,93%{translate:-20%}}
+@keyframes bounce{
+  0%,19%,26%,43%,50%,69%,76%,93%,100%{transform:none}
+  20.75%,24.25%,94.75%,98.25%{transform:translateY(-23%) rotate(8deg)}
+  44.75%,48.25%,70.75%,74.25%{transform:translateY(-23%) rotate(-8deg)}
+  22.5%,46.5%,72.5%,96.5%{transform:scale(1.05,.91)}
+  34%,84%{transform:rotate(-5deg)}
+}
+@media(max-height:480px){.brand{translate:0 8vh}.trail svg{width:14vh}}
+.language{position:fixed;z-index:5;right:4vw;top:clamp(20px,6vh,60px);display:flex;align-items:center;justify-content:center;gap:7px;padding:0 14px;height:clamp(44px,6.5vh,58px);border:1px solid white;border-radius:18px;background:linear-gradient(130deg,#fff9,#dfebff80);backdrop-filter:blur(17px);box-shadow:inset 0 -3px 6px #0001,0 6px 12px #0001,0 0 0 1px #1726440d;color:#161f36;font:600 14px Arial}
+.language select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.language:focus-within{outline:2px solid #1758aa}
+@media(max-width:760px){
+.language{top:8px;right:12px;height:38px;font-size:12px;gap:4px;padding:0 10px}
+.lessons,.games{top:125px}
+}
+@media(max-width:760px) and (max-height:490px){.brand{translate:0 14vh}}
+.house.language{left:4vw;right:auto;aspect-ratio:1;padding:0;cursor:pointer}
+.house.language:focus-visible{outline:2px solid #1758aa}
+@media(max-width:760px){.house.language{left:12px}}

@@ -1,0 +1,213 @@
+:root {
+ --font-ui:"Helvetica Neue",system-ui,sans-serif;
+ --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px;
+ --control-size:44px; --panel-radius:18px; --control-radius:10px;
+ --ease-ui:cubic-bezier(.2,.7,.2,1); --time-ui:180ms;
+}
+:root:not([data-theme=dark]){
+ --surface:#edf4fa; --icy-page:#edf4fa; --glaze:#fcfdff; --text:#182738;
+ --muted:#4e6176; --rim:#cddbe8; --inset:#e8f0f8; --rail-solid:#d8e7f4;
+ --accent-line:#235f9c; --contrast:#234668; --calendar-accent:#c2d9ee;
+ --buddy-fill:#e2edf9; --progress-fill:#fcfdff;
+}
+:root[data-theme=dark]{
+ --surface:#182431; --icy-page:#182431; --glaze:#233345; --text:#f0f5fb;
+ --muted:#c2d1e1; --rim:#4c6279; --inset:#31465c; --rail-solid:#283e53;
+ --accent-line:#abd6ff; --contrast:#d0e3f7; --calendar-accent:#42617f;
+ --buddy-fill:#293f56; --progress-fill:#233345;
+}
+.start.with-rail,.calendar-board,.start.with-rail .rail {font-family:var(--font-ui)}
+.start.with-rail :where(button,input,select):focus-visible {
+ outline:2px solid var(--accent-line);outline-offset:3px;
+}
+.start.with-rail ::selection {background:var(--calendar-accent);color:var(--text)}
+.start.with-rail :where(button:not(:disabled)) {cursor:pointer}
+.start.with-rail button:disabled {cursor:default}
+.board {gap:var(--space-4)}
+.board h1,.knowledge-heading h1 {font-size:clamp(27px,3vw,40px);font-weight:650;letter-spacing:-.035em;line-height:1.14}
+.board h2 {font-weight:650;letter-spacing:-.022em}
+.board p,.board small {line-height:1.45}
+:root body .board section,.skill-board .skill-folder{border-radius:var(--panel-radius)}
+.icy-pill,.runner-controls button {min-height:var(--control-size);border-radius:var(--control-radius)}
+.icy-pill:not(:disabled):hover {box-shadow:inset 0 0 0 1px var(--accent-line)}
+:root body .rail.rail nav button {font-size:14px;color:var(--text)}
+:root body .rail.rail nav button:disabled {color:var(--muted);opacity:.65}
+.rail nav small {margin-left:auto}
+.rail nav button:not(:disabled):hover .item-name {text-decoration:underline;text-underline-offset:4px}
+.rail nav button:disabled .disc svg {transform:none}
+.card-action {
+ display:block;margin-top:var(--space-3);color:var(--accent-line);font-size:13px;font-weight:650;
+}
+:root body .board .open-card:has(.card-open:is(:hover,:focus-visible)) {
+ outline:1px solid var(--accent-line);outline-offset:1px;box-shadow:none;
+}
+.study-board .agenda {grid-area:today}
+.study-board .month {grid-area:calendar}
+.study-board .skills {grid-area:progress}
+.study-board .buddy {grid-area:icy}
+.study-board {grid-template-areas:"heading heading" "calendar today" "icy progress"}
+.study-board>header {grid-area:heading}
+:root body .agenda>button {border-radius:var(--control-radius);box-shadow:none;border:1px solid var(--rim)}
+:root body .agenda>button:not(:disabled):hover {border-color:var(--accent-line);filter:none}
+.agenda>button>div {min-width:0}
+.agenda strong {overflow-wrap:anywhere}
+.energy {border-radius:var(--control-radius)}
+.energy [role=progressbar] {height:10px}
+.knowledge-heading {margin:0 auto var(--space-3);max-width:1090px;padding-inline:clamp(16px,3vw,52px)}
+.lessons>div {min-height:0!important}
+.runner-controls button {display:flex;align-items:center;justify-content:center;gap:var(--space-2)}
+.vtools button {min-height:var(--control-size)}
+.lookup-popup header .icy-pill {min-width:var(--control-size)}
+@media(max-width:760px){
+ .study-board .agenda {order:0}
+ .study-board .month {order:1}
+ .study-board .skills {order:2}
+ .study-board .buddy {order:3}
+ .board h1,.knowledge-heading h1 {font-size:clamp(23px,6vw,31px)}
+ .board .runner-game {padding:var(--space-3)}
+}
+@media(max-width:390px){
+ .board .skills>div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--space-3)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .board .open-card,.skill-folder {transition:translate var(--time-ui) var(--ease-ui),outline-color var(--time-ui) var(--ease-ui)}
+ .board .open-card:has(.card-open:is(:hover,:focus-visible)) {translate:0 -2px}
+}
+
+/* Interaction feedback stays on the surface without moving its hit area. */
+:root {
+ --font-ui:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.start.with-rail .board h1,.knowledge-heading h1 {font-weight:660;letter-spacing:-.027em}
+.start.with-rail .board h2 {letter-spacing:-.015em}
+:root body .board :is(.buddy,.skills),:root body .icy-stage {background:var(--glaze)}
+:root body .board .open-card {translate:none;transition:border-color var(--time-ui) var(--ease-ui)}
+:root body .board .open-card:has(.card-open:is(:hover,:focus-visible)) {
+ translate:none;border-color:var(--accent-line);outline:none;background:color-mix(in srgb,var(--glaze) 90%,var(--calendar-accent));
+}
+:root body .board .open-card:has(.card-open:focus-visible) {outline:2px solid var(--accent-line);outline-offset:2px}
+:root body .board .open-card .card-open {background:none}
+:root body .agenda [aria-pressed=true] strong {text-decoration:none;color:var(--text)}
+:root body .board .agenda>button[aria-pressed=true] {border-color:var(--calendar-accent);background:var(--inset)!important}
+.utilities {font-family:var(--font-ui)}
+:root body .utilities>button.language-trigger {min-width:60px;width:auto;padding-inline:10px;gap:5px}
+.language-trigger span {font-size:11px}
+#site-languages {width:180px;padding:6px;border-radius:var(--panel-radius)}
+#site-languages button {width:100%;min-height:44px;text-align:left;padding:8px 12px;border-radius:var(--control-radius);background:var(--glaze)}
+#site-languages button[aria-pressed=true],#site-languages button:hover {background:var(--inset)}
+#site-languages button:focus-visible,.utilities>button:focus-visible {outline:2px solid var(--accent-line);outline-offset:2px}
+:root[data-theme-transition]::view-transition-old(root),
+:root[data-theme-transition]::view-transition-new(root) {animation:none;mix-blend-mode:normal}
+:root[data-theme-transition]::view-transition-new(root) {animation:theme-circle .52s var(--ease-ui) both}
+@keyframes theme-circle {
+ from {clip-path:circle(0 at var(--theme-x) var(--theme-y))}
+ to {clip-path:circle(var(--theme-radius) at var(--theme-x) var(--theme-y))}
+}
+@media(prefers-reduced-motion:no-preference){
+ :root body .board .open-card {animation:none}
+}
+
+/* Keep the planning grid and the selected day's agenda on the same baseline. */
+.calendar-screen {top:clamp(76px,11vh,102px)}
+.calendar-board {align-items:stretch}
+.calendar-board>header {align-items:center}
+.calendar-board>h1 {margin:0 0 var(--space-1)}
+:root body .calendar-board .month {
+ padding:var(--space-4);border:1px solid var(--rim);
+ border-radius:var(--panel-radius);background:var(--glaze);
+}
+.calendar-board .calendar-content {display:flex;flex-direction:column;height:100%}
+.calendar-board .calendar-content>.days {flex:1;grid-auto-rows:minmax(min-content,1fr)}
+.calendar-board .calendar-content>.days>small {align-self:stretch}
+.calendar-board .calendar-content>.today {margin-top:auto;min-height:36px}
+:root body .calendar-board .agenda {padding:var(--space-4);border-radius:var(--panel-radius)}
+.calendar-board .agenda h2 {font-size:18px}
+:root body .month .days button {position:relative;padding:3px 4px 12px}
+.month .days button i {bottom:4px;right:14px}
+:root body .calendar-board .days button {padding:5px 6px 13px}
+.calendar-board .month .days button i {right:16px;bottom:5px}
+@media(max-width:760px){
+ .calendar-screen {top:64px}
+ :root body .calendar-board :is(.month,.agenda) {padding:var(--space-3)}
+}
+
+/* Small illustrated accents belong to the learning content, not the navigation. */
+:root body .study-sticker {
+ position:relative;isolation:isolate;display:grid;place-items:center;
+ width:44px;height:44px;flex:none;border-radius:13px;
+ color:var(--contrast)!important;background:none!important;box-shadow:none!important;
+}
+.study-sticker::before {
+ content:"";position:absolute;z-index:-1;inset:5px 3px 5px 5px;
+ background:var(--calendar-accent);border:1px solid var(--accent-line);
+ border-radius:12px 9px 13px 10px;transform:rotate(-10deg);
+}
+.study-sticker svg {filter:drop-shadow(1px 1px 0 var(--glaze))}
+:root body .study-sticker i {
+ position:absolute;width:4px;height:4px;padding:0;border:0;
+ background:var(--accent-line);border-radius:50%;
+}
+.study-sticker i:first-child {top:5px;right:3px}
+.study-sticker i:last-child {bottom:5px;left:3px}
+:root body .icy-shop article>.study-sticker {margin:3px auto;transform:none}
+
+/* ICY Dash: line-art landscape, solid ice and quiet control surfaces. */
+:root {
+ --run-sky:#dbeafa; --run-ice:#b3cce4; --run-line:#597ca0;
+ --run-snow:#f3f8fd; --run-shadow:#829dbd;
+}
+:root[data-theme=dark] {
+ --run-sky:#233b55; --run-ice:#3f5d7c; --run-line:#9fbfdc;
+ --run-snow:#7998b6; --run-shadow:#1e3249;
+}
+.runner-board {max-width:920px}
+.board .runner-game {gap:var(--space-4)}
+.runner-question {padding:var(--space-2);min-height:76px}
+.runner-question h2 {font-weight:650;letter-spacing:-.025em}
+.runner-track,[data-theme=dark] .runner-track {
+ height:clamp(216px,42vh,365px);background:var(--run-sky);
+ border:1px solid var(--rim);border-radius:var(--panel-radius);
+}
+.runner-stage-score {position:absolute;top:12px;right:12px;padding:5px 10px;border:1px solid var(--rim);border-radius:8px;background:var(--glaze);font-size:12px;color:var(--text)}
+.runner-stage-score b {margin-left:4px}
+.runner-barrier {top:59%;background:var(--run-line);border:1px solid var(--run-line);box-shadow:0 4px 0 var(--run-shadow)}
+.runner-barrier i {width:clamp(16px,3vw,27px);height:24px;background:var(--run-snow)}
+.runner-barrier[data-result=hit]{outline:2px solid #cf5476}
+.runner-controls>.runner-option {padding:var(--space-2);border:1px solid var(--rim);border-radius:var(--control-radius);background:var(--surface)}
+.runner-controls .icy-pill:not([data-result]) {background:var(--glaze)}
+.runner-icy[data-pass=true]{animation:runner-hop .7s var(--ease-ui) both}
+@keyframes runner-hop {40%{transform:translateY(-30px) rotate(-6deg)}}
+@media(prefers-reduced-motion:reduce){.runner-icy[data-pass=true]{animation:none}}
+
+.runner-path {
+ position:absolute;inset:25% 0 0;
+ clip-path:polygon(44% 0,56% 0,96% 100%,4% 100%);
+ background:var(--run-ice);
+}
+
+/* Night uses the same surface hierarchy as daylight, with a cool focus accent. */
+:root[data-theme=dark] {
+ color-scheme:dark;
+ --surface:#191c21; --icy-page:var(--surface); --glaze:#24282f;
+ --text:#edf1f6; --muted:#bdc5cf; --rim:#434b57; --inset:#303640;
+ --rail-solid:#2b3038; --accent-line:#a8c9eb; --contrast:#c5dbf1;
+ --on-contrast:#172536; --calendar-accent:#405367; --track:#414b58;
+ --shine:#2b3038; --depth:#12151a;
+ --buddy-fill:var(--glaze); --progress-fill:var(--glaze);
+ --shop-fill:#2c333d; --shop-alt:#2c333d;
+ --run-sky:#2a3038; --run-ice:#424f60; --run-line:#9cb4ce;
+ --run-snow:#dbe7f3; --run-shadow:#202935;
+ --icy-blue:#86acd4;
+}
+:root[data-theme=dark] body .board .buddy::before {content:none}
+:root[data-theme=dark] .energy i {background:#8baed4}
+:root[data-theme=dark] .runner-start {background:var(--contrast);color:var(--on-contrast)}
+:root[data-theme=dark] .theme-slide::before {background:var(--inset)}
+
+:root[data-theme=dark] body .board .buddy {background:var(--glaze)}
+
+:root[data-theme=dark] .icy-board>header strong {background:var(--inset);color:var(--text)}
+:root[data-theme=dark] {
+ --paper:var(--glaze); --ink:var(--text); --soft:var(--inset); --deep:var(--accent-line);
+}
+:root[data-theme=dark] body .board section {border-color:var(--rim)}

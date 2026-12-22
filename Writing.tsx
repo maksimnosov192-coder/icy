@@ -1,0 +1,23 @@
+import {useEffect,useState} from 'react'
+import data3 from './writing-data-3.json'
+import data4 from './writing-data-4.json'
+import TestWords from './TestWords'
+import './reading.css'
+import './writing.css'
+type Attempt={answers:string[];deadline:number|null;finished:boolean}
+export default function Writing({test,back}:{test:number;back:()=>void}){
+ const key='icy-writing-21-'+test
+ const data=test===3?data3:data4
+ const [attempt,set]=useState<Attempt>(()=>{try{const a=JSON.parse(localStorage.getItem(key)||'null');if(a&&Array.isArray(a.answers))return a}catch{}return {answers:['',''],deadline:null,finished:false}})
+ const [task,choose]=useState(0),[now,time]=useState(Date.now())
+ const expired=!!attempt.deadline&&now>=attempt.deadline
+ const finished=attempt.finished||expired
+ useEffect(()=>{try{localStorage.setItem(key,JSON.stringify(attempt))}catch{}},[attempt,key])
+ useEffect(()=>{if(!attempt.deadline||attempt.finished)return;const tick=()=>{const t=Date.now();time(t);if(t>=attempt.deadline!)set(a=>({...a,finished:true}))};tick();const id=setInterval(tick,250);window.addEventListener('focus',tick);return()=>{clearInterval(id);window.removeEventListener('focus',tick)}},[attempt.deadline,attempt.finished])
+ const count=(s:string)=>s.trim()?s.trim().split(/\s+/).length:0
+ const left=Math.max(0,Math.ceil(((attempt.deadline||now+3600000)-now)/1000))
+ const clock=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')
+ return <main className={"desk reading writing"+(attempt.deadline?" test-session":"")}><header><button onClick={back}>← Writing Tests</button><h1>Cambridge IELTS 21 · Writing Test {test}</h1>{attempt.deadline&&!finished&&<strong className="reading-timer" role="timer">{clock}</strong>}</header>
+ {!attempt.deadline?<section className="reading-start"><small>ACADEMIC WRITING</small><h1>Writing Test {test}</h1><p>2 задания · 60 минут</p><p>Task 1 — минимум 150 слов, ориентир 20 минут. Task 2 — минимум 250 слов, ориентир 40 минут. Таймер общий и продолжает идти после выхода из теста.</p><button onClick={()=>{time(Date.now());set({answers:['',''],deadline:Date.now()+3600000,finished:false})}}>Начать тест</button></section>:finished?<section className="reading-results"><h2>{expired?'Время вышло':'Тест завершён'}</h2><p>Твои ответы сохранены. Автоматическая оценка Writing пока недоступна.</p>{attempt.answers.map((text,i)=><div key={i}><h3>Task {i+1} · {count(text)} слов</h3><p>{count(text)>=(i===0?150:250)?'Минимальный объём достигнут':'Объём меньше рекомендованного минимума'}</p><pre>{text||'Ответ не введён'}</pre></div>)}<button onClick={()=>{choose(0);set({answers:['',''],deadline:null,finished:false})}}>Пройти ещё раз</button></section>:<><nav aria-label="Задания Writing">{[0,1].map(i=><button key={i} aria-pressed={i===task} onClick={()=>choose(i)}>Task {i+1}</button>)}</nav><div className="reading-columns writing-columns"><section><div className="writing-instructions"><h2>Part {task+1} · Task {task+1}</h2><p lang="en"><TestWords text={task===0?"You should spend about 20 minutes on this task. Write at least 150 words.":"You should spend about 40 minutes on this task. Write at least 250 words."}/></p><p lang="ru">{task===0?"Отведите на это задание около 20 минут. Напишите не менее 150 слов.":"Отведите на это задание около 40 минут. Напишите не менее 250 слов."}</p><small>Пишите ответ на английском языке.</small></div><h3>Задание · English</h3><pre lang="en"><TestWords text={data.tasks[task]}/></pre><div className="writing-translation"><h3>Перевод задания</h3><pre lang="ru">{data.tasksRu[task]}</pre></div>{task===0&&<img className="writing-figure" src={data.image} alt={test===3?'Схема образования дождевой тени':'Категории пользователей библиотеки и таблица удовлетворённости'}/>}</section><section><label htmlFor="writing-answer"><strong>Твой ответ · Task {task+1}</strong></label><p className="writing-count" aria-live="polite">{count(attempt.answers[task]||'')} слов · минимум {task===0?150:250}</p><textarea id="writing-answer" aria-label={'Ответ Task '+(task+1)} value={attempt.answers[task]||''} spellCheck={false} placeholder="Write your answer here…" onChange={e=>{const text=e.target.value;set(a=>{if(a.deadline&&Date.now()>=a.deadline)return {...a,finished:true};const answers=[...a.answers];answers[task]=text;return {...a,answers}})}}/><small>Черновик сохраняется в этом браузере.</small></section></div><footer><button onClick={()=>choose(task===0?1:0)}>Перейти к Task {task===0?2:1}</button><button onClick={()=>set(a=>({...a,finished:true}))}>Завершить тест</button></footer></>}
+ </main>
+}

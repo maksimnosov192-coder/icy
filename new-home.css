@@ -1,0 +1,211 @@
+.nh-greeting-copy>small{font-size:10px;letter-spacing:.16em;color:#7686a2}.nh-greeting h1{font-size:clamp(28px,3.8vw,52px);font-weight:850;letter-spacing:-.05em;line-height:1.15;margin:7px 0}.nh-greeting p{font-size:19px}.nh-exam{display:flex;gap:30px;background:#075df5;border-radius:20px;color:white;padding:16px 28px;align-items:center;box-shadow:0 4px 12px #2365e410}.nh-exam-main{flex:1;align-self:stretch}.nh-exam-title{display:flex;align-items:center;gap:12px}.nh-exam h2{font-size:clamp(20px,2.4vw,32px);font-weight:800;letter-spacing:-.03em}.nh-exam-title>small{font-size:9px;color:#d4e5ff;border:1px solid #ffffff40;border-radius:20px;padding:3px 7px}.nh-target{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.nh-target strong{font-size:clamp(55px,6.5vw,88px);font-weight:850;letter-spacing:-.06em}.nh-target span{font-size:12px;letter-spacing:.12em;margin-top:3px;font-weight:700}.nh-score-track{position:relative;height:70px;margin-top:5px}.nh-track-line{position:absolute;left:0;right:0;top:38px;height:7px;background:#ffffff48;border-radius:20px}.nh-track-line:before{content:"";position:absolute;inset:0 47% 0 0;background:#91d1ff;border-radius:20px}.nh-current{position:absolute;left:53%;top:0;transform:translateX(-50%);z-index:1;display:grid;justify-items:center}.nh-current b{font-size:28px;line-height:1;font-weight:800}.nh-current i{width:24px;height:24px;border:4px solid white;border-radius:50%;background:#075df5;margin:2px}.nh-current small{font-size:10px;font-weight:700;letter-spacing:.15em}.nh-score-track>em{position:absolute;top:33px;width:3px;height:18px;background:#d4e5ff;border-radius:4px}.nh-score-track time{position:absolute;right:0;top:54px;font-size:10px;font-weight:700}.nh-plan{background:#fff;border:1px solid #e4eafb;border-radius:22px;padding:16px 22px;min-height:0;box-shadow:0 2px 6px #1e50a508}.nh-plan>header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.nh-plan h2{font-size:23px;font-weight:800;letter-spacing:-.04em}.nh-plan>header>span{font-size:11px;color:#60718c}.nh-plan-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr) minmax(0,1.2fr);gap:20px;height:calc(100% - 43px);align-items:center}.nh-tasklist{display:flex;flex-direction:column;justify-content:center;gap:4px;height:100%;min-width:0}.nh-tasklist>button{display:flex;align-items:center;gap:9px;text-align:left;padding:6px;border-radius:14px;cursor:pointer;min-height:0}.nh-tasklist>button[aria-pressed=true]{background:color-mix(in srgb,var(--task-color) 11%,white)}.nh-task-number{font-size:12px;width:16px;flex-shrink:0;color:#7a85a0}.nh-task-icon{width:34px;height:34px;background:var(--task-color);color:white;display:grid;place-items:center;border-radius:10px;flex-shrink:0}.nh-tasklist b{display:block;font-size:13px;font-weight:650;line-height:1.25}.nh-tasklist small{display:block;font-size:11px;margin-top:2px;color:#596c8e}.nh-list-controls{display:flex;gap:14px;justify-content:center;margin-top:5px;color:#075df5}.nh-list-controls button{cursor:pointer;padding:3px}.nh-deck{height:90%;max-height:300px;position:relative;min-width:0;margin-right:20px}.nh-front-card,.nh-back-card{position:absolute;inset:0;border-radius:20px;color:#fff;padding:17px;background:var(--task-color);box-shadow:0 12px 20px #1b305b15}.nh-front-card{z-index:3;transform:rotate(-3deg);display:flex;flex-direction:column;align-items:flex-start}.nh-front-card>small{font-size:10px}.nh-front-card h3{font-size:clamp(18px,2vw,29px);font-weight:800;line-height:1.05;letter-spacing:-.04em}.nh-front-card p{font-size:12px;margin-top:auto;margin-bottom:8px}.nh-large-icon{position:absolute;right:13px;top:38%;width:clamp(35px,5vw,65px)}.nh-front-card button{display:flex;align-items:center;gap:8px;background:white;color:#075df5;border-radius:24px;padding:10px 15px;font-size:13px;font-weight:750;cursor:pointer}.nh-back-first{background:#ffb800;transform:translate(12px,10px) rotate(2deg);z-index:2;display:flex;justify-content:flex-end;align-items:flex-end}.nh-back-second{background:#00c8b2;transform:translate(23px,20px) rotate(5deg);z-index:1;display:flex;justify-content:flex-end;align-items:flex-end}.nh-back-card>svg{position:absolute;top:20px;right:10px}.nh-back-card>span{font-size:10px}.nh-calendar>header{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-bottom:3px}.nh-calendar h3{text-transform:capitalize;font-size:16px;font-weight:750}.nh-calendar header button{display:grid;place-items:center;padding:3px;cursor:pointer;background:#f2f6fd;border-radius:50%}.nh-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(17px,1fr);gap:2px;flex:1;text-align:center}.nh-calendar-grid>small{font-size:10px;align-self:center}.nh-calendar-grid>button{position:relative;background:#f5f8fe;border-radius:6px;font-size:11px;line-height:1;cursor:pointer}.nh-calendar-grid>button[aria-pressed=true]{background:#075df5;color:#fff}.nh-calendar-grid i{position:absolute;width:4px;height:4px;background:#075df5;border-radius:50%;bottom:1px;left:calc(50% - 2px)}.nh-calendar-grid [aria-pressed=true] i{background:white}.nh-calendar-note{font-size:9px;color:#8390a6;margin-top:4px;text-align:center}.nh-skill-shortcuts{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}.nh-skill-shortcuts button{display:flex;gap:5px;align-items:center;font-size:10px;padding:7px 10px;border-radius:11px;background:white;color:#5a6e8f;cursor:pointer}.nh-skill-shortcuts button[aria-pressed=true]{color:var(--task-color);background:color-mix(in srgb,var(--task-color) 9%,white)}@media(max-height:760px){.nh-greeting h1{font-size:35px}.nh-greeting p{font-size:16px}.nh-exam{padding:10px 22px}.nh-exam h2{font-size:24px}.nh-target strong{font-size:65px}.nh-plan{padding:12px 16px}.nh-plan h2{font-size:20px}.nh-tasklist>button{padding:4px}.nh-task-icon{width:28px;height:28px;border-radius:8px}.nh-task-icon svg{width:19px}.nh-tasklist b{font-size:12px}.nh-tasklist small{font-size:10px}.nh-plan-content{gap:15px}.nh-front-card{padding:12px}.nh-front-card h3{font-size:23px}}@media(max-width:1000px){.nh-plan-content{grid-template-columns:1fr 1fr}.nh-deck{display:none}.nh-greeting h1{font-size:32px}.nh-skill-shortcuts{gap:3px}.nh-skill-shortcuts button{font-size:9px;padding:6px}}@media(max-width:760px){.nh-greeting h1{font-size:25px}.nh-greeting-copy>small{font-size:8px}.nh-greeting p{font-size:13px}.nh-exam{padding:12px;gap:12px}.nh-exam h2{font-size:18px}.nh-exam-title{flex-wrap:wrap;gap:4px}.nh-target strong{font-size:40px}.nh-plan-content{grid-template-columns:1fr;gap:10px;height:auto}.nh-plan{padding:12px}.nh-plan>header{align-items:flex-start;flex-direction:column;margin-bottom:8px}.nh-plan h2{font-size:18px}.nh-skill-shortcuts{display:none}.nh-plan{overflow:auto}}:root[data-theme=dark] body .desk.new-home{background:#162234;color:#eef4ff}:root[data-theme=dark] body .nh-plan{background:#1e2d43;border-color:#30415b}:root[data-theme=dark] body .nh-tasklist>button[aria-pressed=true]{background:#34425a}:root[data-theme=dark] body .nh-calendar-grid>button{background:#293a52}:root[data-theme=dark] body .nh-calendar-grid>button[aria-pressed=true]{background:#075df5}:root[data-theme=dark] body .nh-skill-shortcuts button{background:#1e2d43;color:#c5d2e7}
+.nh-deck{height:80%;max-height:270px}
+
+body:has(.new-home) .utilities {
+  display: none !important;
+}
+
+:root body .desk.new-home {
+  top: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-rows: minmax(196px, 1fr) minmax(135px, .75fr) minmax(280px, 1.6fr);
+  gap: 16px;
+  padding: 18px 24px;
+  overflow: auto;
+  background: #edf3ff;
+  color: #101c3d;
+}
+
+.nh-greeting {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(240px, 1.2fr);
+  align-items: center;
+  gap: 20px;
+  padding: 0 16px 0 30px;
+}
+
+.nh-calendar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 196px;
+  padding: 7px 10px;
+  background: #fff;
+  border: 1px solid #e4eafb;
+  border-radius: 18px;
+}
+
+.nh-mascot {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 222px);
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+
+.nh-mascot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 5px #213c6120);
+}
+
+.nh-cap,
+.nh-mascot>i {
+  position: absolute;
+  line-height: 1;
+}
+
+.nh-cap {
+  top: 0;
+  left: 40%;
+  font-size: 15cqi;
+  transform: rotate(-10deg);
+}
+
+.nh-mascot>i {
+  top: 24%;
+  right: 3%;
+  color: #1d5ff2;
+  font-size: 21cqi;
+  transform: rotate(-20deg);
+}
+
+:root[data-theme=dark] body .nh-calendar {
+  background: #1e2d43;
+  border-color: #30415b;
+}
+
+:root[data-theme=dark] body .nh-calendar header button {
+  background: #293a52;
+}
+
+@media (max-height: 760px) {
+  :root body .desk.new-home {
+    grid-template-rows: minmax(196px, 1fr) minmax(125px, .65fr) minmax(260px, 1.5fr);
+    gap: 12px;
+    padding-block: 12px;
+  }
+
+  .nh-tasklist {
+    gap: 2px;
+  }
+
+  .nh-deck {
+    height: 74%;
+  }
+
+  .nh-mascot {
+    width: min(100%, 195px);
+  }
+}
+
+@media (max-width: 760px) {
+  :root body .desk.new-home {
+    grid-template-rows: auto minmax(125px, auto) auto;
+    align-content: start;
+    gap: 12px;
+    padding: 12px 10px;
+  }
+
+  .nh-greeting {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 0;
+  }
+
+  .nh-calendar {
+    height: auto;
+  }
+
+  .nh-mascot {
+    width: min(100%, 175px);
+  }
+}
+/* The calendar fills every remaining pixel of the plan's right column. */
+.nh-plan-content{grid-template-columns:minmax(210px,.9fr) minmax(210px,.85fr) minmax(0,1.4fr);align-items:stretch}
+.nh-calendar{width:100%;height:100%;align-self:stretch;justify-self:stretch;padding:10px 14px;min-width:0}
+.nh-calendar-grid{width:100%;height:100%;align-content:stretch;grid-template-rows:24px;grid-auto-rows:minmax(0,1fr);gap:5px}
+.nh-calendar-grid>button{width:100%;height:100%;font-size:14px}
+.nh-calendar>header{margin-bottom:10px}
+.nh-deck{align-self:center}
+@media(max-width:1000px){.nh-plan-content{grid-template-columns:minmax(180px,.85fr) minmax(0,1.4fr)}}
+@media(max-width:760px){.nh-plan-content{grid-template-columns:1fr}.nh-calendar{height:260px}.nh-calendar-grid{grid-auto-rows:minmax(25px,1fr)}}
+/* Revised composition: calendar above, Icy alongside the daily card deck. */
+:root body .desk.new-home{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:minmax(100px,.65fr) minmax(145px,.85fr) minmax(290px,1.8fr);gap:14px;padding:24px 26px 18px;overflow:hidden}
+.nh-greeting{grid-column:1;grid-row:1;padding:0 24px;min-width:0}
+.nh-greeting h1{font-size:clamp(28px,3vw,44px)}
+.nh-greeting p{font-size:18px}
+.nh-exam{grid-column:1;grid-row:2;padding:16px 22px;gap:14px;min-width:0}
+.nh-exam h2{font-size:clamp(19px,2.1vw,28px)}
+.nh-exam-title{gap:8px;flex-wrap:wrap}
+.nh-target strong{font-size:clamp(45px,5vw,70px)}
+.nh-current{left:28%}
+.nh-track-line:before{right:72%}
+:root body .new-home>.nh-calendar{grid-column:2;grid-row:1/3;background:#fff;border:1px solid #dfe8ff;border-radius:24px;padding:16px 25px;height:100%;margin:0}
+.new-home>.nh-calendar h3{font-size:24px}
+.new-home>.nh-calendar .nh-calendar-grid{grid-template-rows:24px;gap:5px 8px}
+.new-home>.nh-calendar .nh-calendar-grid>button{font-size:17px;background:#f3f6fd;border-radius:14px}
+.new-home>.nh-calendar .nh-calendar-grid>button[aria-pressed=true]{background:#075df5;color:#fff}
+.nh-plan{grid-column:1/-1;grid-row:3;min-height:0;padding:16px 20px}
+.nh-plan-content{height:calc(100% - 42px);grid-template-columns:minmax(0,.9fr) minmax(0,.9fr) minmax(0,1.35fr);gap:20px;align-items:stretch}
+.nh-plan-content>.nh-mascot{width:100%;height:100%;max-height:100%;min-height:0;align-self:stretch;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+.nh-plan-content>.nh-mascot img{width:100%;height:100%;max-height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 10px 12px #174c9d18)}
+.nh-plan-content>.nh-mascot>i{right:7%;top:25%;font-size:40px}
+.nh-deck{height:82%;max-height:290px;align-self:center;margin-right:22px}
+@media(max-height:760px) and (min-width:761px){:root body .desk.new-home{grid-template-rows:100px 145px minmax(265px,1fr);padding:16px 22px;gap:12px}.nh-greeting h1{font-size:32px}.nh-greeting p{font-size:16px}.new-home>.nh-calendar h3{font-size:20px}.new-home>.nh-calendar .nh-calendar-grid>button{font-size:15px}.nh-plan-content>.nh-mascot img{height:100%;width:100%}.nh-exam h2{font-size:22px}}
+@media(max-width:1000px){.nh-deck{display:block}.nh-plan-content{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:14px}.nh-greeting{padding:0 8px}.nh-greeting h1{font-size:28px}.nh-target strong{font-size:45px}.nh-exam h2{font-size:18px}.nh-front-card h3{font-size:20px}.nh-large-icon{width:38px;right:9px}}
+@media(max-width:760px){:root body .desk.new-home{grid-template-columns:1fr;grid-template-rows:110px 150px 250px minmax(340px,auto);overflow:auto;padding:14px 10px}.nh-greeting{grid-column:1;grid-row:1}.nh-exam{grid-column:1;grid-row:2}:root body .new-home>.nh-calendar{grid-column:1;grid-row:3;padding:12px}.nh-plan{grid-column:1;grid-row:4}.nh-plan-content{grid-template-columns:1fr 1fr;height:300px}.nh-plan-content>.nh-mascot{grid-column:2;grid-row:1}.nh-deck{display:none}.nh-calendar-note{font-size:9px}}
+/* Clear greeting and taller daily lesson rows. */
+.nh-greeting h1{font-size:clamp(34px,3.8vw,58px);line-height:1.08;margin:0;font-weight:850}
+.nh-tasklist{gap:7px;justify-content:space-between}
+.nh-tasklist>button{flex:1;padding:9px 10px;gap:12px;min-height:0}
+.nh-task-icon{width:42px;height:42px;border-radius:12px}
+.nh-task-icon svg{width:27px;height:27px}
+.nh-tasklist b{font-size:16px;line-height:1.2}
+.nh-tasklist small{font-size:12px;margin-top:4px}
+@media(max-height:760px) and (min-width:761px){.nh-greeting h1{font-size:40px}.nh-tasklist{gap:5px}.nh-tasklist>button{padding:7px 8px;gap:9px}.nh-task-icon{width:34px;height:34px;border-radius:10px}.nh-task-icon svg{width:23px;height:23px}.nh-tasklist b{font-size:14px}.nh-tasklist small{font-size:11px;margin-top:2px}}
+@media(max-width:760px){.nh-greeting h1{font-size:32px}.nh-tasklist>button{padding:6px;gap:7px}.nh-task-icon{width:30px;height:30px}.nh-tasklist b{font-size:12px}.nh-tasklist small{font-size:10px}}
+.nh-greeting-copy{width:100%;min-width:0;container-type:inline-size}
+.nh-greeting-copy h1{white-space:nowrap;font-size:clamp(24px,8.2cqw,58px)}
+@media(max-height:760px) and (min-width:761px){.nh-greeting-copy h1{font-size:clamp(24px,8.2cqw,48px)}}
+@media(max-width:760px){.nh-greeting-copy h1{font-size:clamp(18px,8.2cqw,32px)}}
+.nh-greeting{padding-left:12px;padding-right:12px}
+.nh-greeting-copy h1{font-size:clamp(28px,10.5cqw,76px);letter-spacing:-.055em;white-space:nowrap}
+@media(max-height:760px) and (min-width:761px){.nh-greeting-copy h1{font-size:clamp(28px,10.5cqw,68px)}}
+@media(max-width:760px){.nh-greeting-copy h1{font-size:clamp(20px,10.5cqw,46px)}}
+/* Swap the compact calendar with the larger blue exam panel. */
+:root body .new-home>.nh-calendar{grid-column:1;grid-row:2;background:#fff;padding:10px 18px;border-radius:20px;display:flex;flex-direction:column;min-height:0;gap:0}
+:root body .new-home>.nh-calendar>header{margin-bottom:4px;flex-shrink:0}
+:root body .new-home>.nh-calendar h3{font-size:18px}
+:root body .new-home>.nh-calendar .nh-calendar-grid{height:auto;min-height:0;grid-template-rows:16px;grid-auto-rows:minmax(0,1fr);gap:2px 6px}
+:root body .new-home>.nh-calendar .nh-calendar-grid>small{font-size:9px}
+:root body .new-home>.nh-calendar .nh-calendar-grid>button{font-size:12px;border-radius:7px;min-height:0}
+:root body .new-home>.nh-calendar .nh-calendar-note{display:none}
+:root body .new-home>.nh-exam{grid-column:2;grid-row:1/3;background:#075df5;color:#fff;padding:28px 30px;border-radius:24px;align-items:center;gap:24px}
+.nh-exam-main{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.nh-exam .nh-score-track{margin:28px 0 25px;height:90px;flex-shrink:0}
+.nh-exam .nh-exam-title h2{font-size:clamp(24px,2.7vw,40px)}
+.nh-exam .nh-target strong{font-size:clamp(68px,8vw,116px)}
+.nh-exam .nh-target span{font-size:16px}
+.nh-exam .nh-current b{font-size:34px}
+.nh-exam .nh-current small{font-size:12px}
+.nh-exam .nh-score-track time{top:64px;font-size:13px}
+@media(max-height:760px) and (min-width:761px){:root body .new-home>.nh-exam{padding:22px 26px}.nh-exam .nh-exam-title h2{font-size:28px}.nh-exam .nh-target strong{font-size:78px}.nh-exam .nh-score-track{margin:18px 0 15px}}
+@media(max-width:1000px){:root body .new-home>.nh-exam{padding:22px;gap:12px}.nh-exam .nh-exam-title h2{font-size:24px}.nh-exam .nh-target strong{font-size:65px}}
+@media(max-width:760px){:root body .new-home>.nh-calendar{grid-column:1;grid-row:2}:root body .new-home>.nh-exam{grid-column:1;grid-row:3;padding:22px}.nh-exam .nh-exam-title h2{font-size:25px}.nh-exam .nh-target strong{font-size:70px}}
+
+/* One week, with generous day tiles and a persistent today highlight. */
+:root body .new-home>.nh-calendar{padding:12px 18px}
+:root body .new-home>.nh-calendar>header{margin-bottom:10px}
+:root body .new-home>.nh-calendar h3{font-size:18px;text-transform:none}
+:root body .new-home>.nh-calendar .nh-week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:8px;flex:1;height:auto}
+:root body .new-home>.nh-calendar .nh-week-grid>button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;border-radius:13px;font-size:23px;background:#f3f6fd;color:#101a3c;border:1px solid transparent}
+:root body .new-home>.nh-calendar .nh-week-grid>button small{font-size:11px;color:#7181a0;text-transform:capitalize}
+:root body .new-home>.nh-calendar .nh-week-grid>button b{font-weight:750;line-height:1}
+:root body .new-home>.nh-calendar .nh-week-grid>button[aria-pressed=true]{border-color:#b9cdf5}
+:root body .new-home>.nh-calendar .nh-week-grid>button[aria-current=date]{background:#075df5;color:white;border-color:#075df5;box-shadow:0 4px 10px #075df529}
+:root body .new-home>.nh-calendar .nh-week-grid>button[aria-current=date] small{color:#ffffffce}
+@media(max-width:1000px){:root body .new-home>.nh-calendar .nh-week-grid{gap:4px}:root body .new-home>.nh-calendar .nh-week-grid>button{font-size:20px;border-radius:10px}}

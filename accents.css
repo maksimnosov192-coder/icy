@@ -1,0 +1,257 @@
+/* ICY's glass surfaces take their color from the study and wardrobe accents. */
+:root {
+ --icy-blue:#4da2ff; --icy-mint:#55db9c; --icy-lilac:#e9ccff;
+ --icy-gold:#ffd731; --icy-violet:#5c4ade;
+ --surface:#eff7fb; --text:#152b3f; --muted:#405b70;
+ --glaze:linear-gradient(145deg,#ffffffb8,#edf8ff68 68%,#d3eafa7a);
+ --rim:#ffffffd9; --shine:#fffc; --depth:#224e7824;
+ --inset:#f6fbff96; --contrast:#244d77; --on-contrast:#fff; --track:#a8c7dd;
+ --icy-page:radial-gradient(ellipse at 2% 96%,#fbf9f3 0%,transparent 57%),
+ radial-gradient(ellipse at 90% -12%,#f9fbfe 0%,transparent 64%),
+ radial-gradient(ellipse at 74% 50%,#98c8ed 0%,transparent 65%),
+ linear-gradient(147deg,#c1e8f5 4%,#badff3 42%,#a1d9e5 84%,#c7edf0);
+}
+:root[data-theme=dark] {
+ --surface:#152739; --text:#f0f7fb; --muted:#c7daea;
+ --glaze:linear-gradient(145deg,#536f8c9e,#1b344be0 78%);
+ --rim:#c2e1f34a; --shine:#e6f6ff29; --depth:#07152258;
+ --inset:#95b9da24; --contrast:#cce9f9; --on-contrast:#142739; --track:#45617b;
+ --icy-page:radial-gradient(ellipse at 0% 95%,#527c9b 0%,transparent 52%),
+ radial-gradient(ellipse at 91% 74%,#365e89 0%,transparent 53%),
+ radial-gradient(ellipse at 24% 13%,#294d78 0%,transparent 56%),
+ linear-gradient(135deg,#172f4a,#101820 75%);
+}
+:root body:has(.start.with-rail),
+:root body .with-rail .cutout,
+:root body .with-rail .cutout::before,
+:root body .with-rail .cutout::after {background:var(--icy-page);background-attachment:fixed}
+:root body:has(.start.with-rail) {min-height:100dvh}
+:root body .start.with-rail {background:transparent}
+:root body .with-rail .cutout {
+ transform:none!important;
+ top:calc(3px + var(--active-offset, 0px));
+ transition:top .4s cubic-bezier(.23,.78,.24,1);
+}
+:root body .with-rail .cutout::before {mask-image:radial-gradient(circle at 0 0,transparent 21px,#000 22px)}
+:root body .with-rail .cutout::after {
+ transform:none;
+ mask-image:radial-gradient(circle at 0 100%,transparent 21px,#000 22px);
+}
+@media(prefers-reduced-motion:reduce){:root body .with-rail .cutout{transition:none}}
+.board h1 {font-weight:800}
+:root body .board .buddy {background:radial-gradient(ellipse at 50% 18%,#90c3ee60,transparent 75%),var(--glaze)}
+:root body .icy-stage {background:radial-gradient(ellipse at 47% 45%,#91dcf16b,transparent 68%),var(--glaze)}
+.icy-board>header strong {
+ padding:7px 13px;border-radius:999px;background:#fff0a5;color:#382b05;
+ box-shadow:inset 0 1px 1px #fff,0 3px 0 #b9954445;
+}
+.icy-shop article,.games li {--sticker:var(--icy-blue);--sticker-tilt:-7deg}
+.icy-shop article:nth-child(2),.games li:nth-child(2) {--sticker:var(--icy-mint);--sticker-tilt:7deg}
+.icy-shop article:nth-child(3),.games li:nth-child(3) {--sticker:var(--icy-lilac)}
+.icy-shop article:nth-child(4),.games li:nth-child(4) {--sticker:var(--icy-gold);--sticker-tilt:7deg}
+.icy-shop article>span {
+ display:grid;place-items:center;justify-self:center;width:52px;height:47px;margin:4px 0;
+ border-radius:16px;border:1px solid #24304762;transform:rotate(var(--sticker-tilt));
+ background:radial-gradient(ellipse at 28% 10%,#fff9,transparent 65%),var(--sticker);
+ box-shadow:inset 0 -4px 6px #20254124,0 4px 7px #15172322;
+}
+.icy-buy {background:var(--icy-violet);color:white}
+.games li span {filter:none;background-color:var(--sticker)!important}
+:root body .gf .glass {backdrop-filter:blur(17px) saturate(1.25)}
+.gf .print,.gf .back {filter:saturate(.85)}
+@media(prefers-reduced-motion:no-preference){
+ .board>header,.board>section,.icy-details>section,.icy-shop article {
+  animation:icy-pop .45s cubic-bezier(.18,.8,.27,1) both;
+ }
+ .board>section:nth-child(2),.icy-shop article:nth-child(2){animation-delay:45ms}
+ .board>section:nth-child(3),.icy-details>section:nth-child(2),.icy-shop article:nth-child(3){animation-delay:90ms}
+ .board>section:nth-child(4),.icy-shop article:nth-child(4){animation-delay:135ms}
+ .board>section:nth-child(5){animation-delay:180ms}
+ .lessons .gf,.games li {animation-name:icy-pop;animation-duration:.5s}
+ .icy-shop article>span {transition:transform .3s cubic-bezier(.2,1.55,.5,1)}
+ .icy-shop article:is(:hover,:focus-within)>span {transform:translateY(-3px) rotate(0) scale(1.09)}
+}
+@keyframes icy-pop {
+ 0% {opacity:0;transform:translateY(13px) scale(.95)}
+ 70% {opacity:1;transform:translateY(-2px) scale(1.012)}
+ 100% {opacity:1;transform:none}
+}
+
+:root body .with-rail .rail.rail {
+ background:linear-gradient(155deg,#e7f7ff78,transparent 70%),var(--glaze);
+}
+:root[data-theme=dark] body .with-rail .rail.rail {background:var(--glaze)}
+:root body .board .buddy::before {
+ background:radial-gradient(ellipse at 52% 32%,#bce9f969,transparent 70%);
+}
+
+/* A deep blue canvas and quiet glass keep the focus on study. */
+:root {
+ --surface:#e4ebf3; --text:#15263b; --muted:#435770;
+ --glaze:linear-gradient(145deg,#f1f5fbd9,#dce7f3b8);
+ --rim:#ecf3ffb5; --shine:#ffffff7a; --depth:#0a224b28;
+ --inset:#f2f7fd88; --contrast:#254671; --on-contrast:#fff; --track:#bccbe0;
+ --icy-violet:#384f79; --icy-blue:#668bb8;
+ --icy-page:radial-gradient(ellipse at 0% 0%,#103673 0%,transparent 66%),
+ radial-gradient(ellipse at 95% 100%,#ced6e2 0%,transparent 61%),
+ linear-gradient(145deg,#132a54 16%,#42628d 55%,#a6b6cc);
+}
+:root[data-theme=dark] {
+ --surface:#16283f; --text:#edf3fc; --muted:#c2cfdf;
+ --glaze:linear-gradient(150deg,#385276e8,#182b45e8);
+ --rim:#9fb9de4d; --shine:#cbdfff24; --depth:#07132650;
+ --inset:#a5bdd525; --contrast:#d3e1f2; --on-contrast:#192e49; --track:#526781;
+ --icy-page:radial-gradient(ellipse at 12% 0%,#173e79 0%,transparent 67%),
+ radial-gradient(ellipse at 97% 100%,#64768d 0%,transparent 60%),
+ linear-gradient(145deg,#0c1830 8%,#162b49 61%,#354b68);
+}
+:root body .with-rail {font-family:"Helvetica Neue",system-ui,sans-serif;color:#f3f7ff}
+.board>header>h1,.skill-board>h1,.pending h1 {color:#f7f9fd;font-weight:620;letter-spacing:-.035em;text-shadow:0 1px 8px #081d4a4d}
+:root body .board section,.skill-board .skill-folder {border-radius:20px}
+:root body .board .buddy,:root body .icy-stage {background:var(--glaze)}
+:root body .board .buddy::before {background:radial-gradient(ellipse at 52% 38%,#adc6df55,transparent 72%)}
+:root body .with-rail .rail.rail {background:var(--glaze)}
+:root body .rail.rail nav button[aria-current] {color:#f7faff;text-shadow:0 1px 6px #10295299}
+.icy-board>header strong {background:var(--glaze);color:var(--text);border:1px solid var(--rim);box-shadow:none}
+.icy-shop article>span {transform:none;background:var(--inset);border-color:var(--rim);box-shadow:none}
+.icy-shop article:is(:hover,:focus-within)>span {transform:translateY(-2px)}
+:root body .skill-board .skill-folder {background:var(--glaze);color:var(--text)}
+.icy-buy,.runner-start {background:var(--contrast);color:var(--on-contrast)}
+.energy strong,[data-theme=dark] .energy strong {color:var(--text)}
+.energy i {background:linear-gradient(105deg,#9cb8dc,#567bac)}
+.skill-open,.skill-card-value {font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){
+ .board>header,.board>section,.icy-details>section,.icy-shop article,.skill-folder,.lessons .gf,.games li {
+  animation-name:icy-enter;animation-duration:.25s;animation-timing-function:ease-out
+ }
+}
+@keyframes icy-enter {from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+/* Solid study surfaces; the folder artwork retains its glass. */
+:root {
+ --surface:#edf2f6; --text:#202d3c; --muted:#516174;
+ --glaze:#f9fafb; --rim:#cbd5df; --shine:#f9fafb; --depth:#dce4ec;
+ --inset:#e9eff5; --contrast:#304960; --on-contrast:#fff; --track:#d6e0ea;
+ --icy-page:#edf2f6; --rail-solid:#b1c9dd; --calendar-accent:#c1d6e8;
+}
+:root[data-theme=dark] {
+ --surface:#192431; --text:#e9f0f7; --muted:#bdcbd9;
+ --glaze:#243344; --rim:#43566b; --shine:#243344; --depth:#172230;
+ --inset:#304258; --contrast:#c8deef; --on-contrast:#1a2a38; --track:#41566e;
+ --icy-page:#192431; --rail-solid:#324b62; --calendar-accent:#415e79;
+}
+:root body .with-rail {color:var(--text)}
+:root body :is(.board section,.utilities>button,.utilities section,.utilities .language,.liquid button,.rail.rail,.rail-toggle,.start .house) {
+ background:var(--glaze);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;
+}
+:root body .with-rail .rail.rail,:root[data-theme=dark] body .with-rail .rail.rail {background:var(--rail-solid)}
+:root body .rail.rail nav button[aria-current] {color:var(--text);text-shadow:none}
+:root body :is(.board .buddy,.icy-stage,.skill-board .skill-folder) {background:var(--glaze);box-shadow:none;backdrop-filter:none}
+:root body .board .buddy::before {content:none}
+.board>header>h1,.skill-board>h1,.pending h1 {color:var(--text);text-shadow:none}
+:root body :is(.days button[aria-pressed=true],.liquid button[aria-pressed=true],.agenda [aria-pressed=true] i) {background:var(--contrast);color:var(--on-contrast)}
+.energy,.vtools label,.vtools div,.lookup-popup,.lookup-popup::after {background:var(--inset);backdrop-filter:none;box-shadow:none}
+.energy i,.runner-track,.runner-barrier i {background:#789bbb}
+[data-theme=dark] .runner-track {background:#314b65}
+.runner-road {background:#a9bfd6}
+.icy-board>header strong {box-shadow:none}
+.calendar-expand {align-self:flex-start;margin:4px 0 8px;padding:6px 10px;border-radius:8px;background:var(--calendar-accent);font-size:13px;font-weight:600}
+.calendar-board {grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}
+.calendar-board>h1 {grid-column:1/-1}
+.calendar-board .days {gap:0;border:1px solid var(--rim);border-radius:12px;overflow:hidden}
+.calendar-board .days :is(button,small) {border-right:1px solid var(--rim);border-bottom:1px solid var(--rim);border-radius:0}
+.calendar-board .days button {min-height:clamp(35px,6vh,62px)}
+.calendar-board .days small {padding:9px 0;background:var(--inset)}
+.calendar-board .days button[aria-pressed=true] {font-weight:700}
+@media(max-width:760px){.calendar-board .month{order:0}}
+
+.board .month .days {
+ gap:0;border:1px solid var(--rim);border-radius:14px;overflow:hidden;
+}
+.month .days :is(button,small) {
+ border-right:1px solid var(--rim);border-bottom:1px solid var(--rim);border-radius:0;
+}
+.month .days :nth-child(7n) {border-right:0}
+.month .days :nth-last-child(-n+7) {border-bottom:0}
+.month .days small {background:var(--inset);padding:7px 0;font-size:10px}
+:root body .month .days button {
+ display:flex;justify-content:flex-end;align-items:flex-start;padding:3px;
+ min-height:36px;line-height:1;background:var(--glaze);color:var(--text);outline:none;
+}
+:root body .calendar-board .month .days button {min-height:clamp(47px,8vh,78px);padding:5px}
+.month .days button span {display:grid;place-items:center;width:23px;height:23px;border-radius:50%;font-size:12px}
+.month .days button[data-outside=true] span {color:var(--muted);opacity:.7}
+.month .days button[aria-current] span {box-shadow:inset 0 0 0 1px var(--calendar-accent)}
+.month .days button[aria-pressed=true] span {background:var(--calendar-accent);font-weight:700}
+:root body .month .days button:hover {background:var(--inset)}
+:root body .month .days button:focus-visible {outline:2px solid var(--contrast);outline-offset:-2px}
+.month .days button i {left:auto;right:12px;bottom:5px}
+
+.calendar-board {
+ max-width:1240px;grid-template-columns:minmax(0,2fr) minmax(245px,1fr);gap:18px;
+ font-family:"Helvetica Neue",Arial,sans-serif;letter-spacing:0;
+}
+.calendar-board>h1 {font-size:clamp(22px,3vw,32px);margin:0;font-weight:700}
+:root body .calendar-board .month {padding:0;border:0;border-radius:0;background:none}
+.calendar-board .month header {justify-content:flex-start;margin:9px 0 7px;gap:6px}
+.calendar-board .month h2 {margin:0;font-size:14px;letter-spacing:.015em;text-transform:uppercase}
+:root body .calendar-board .month header button {padding:3px;background:var(--calendar-accent)!important;box-shadow:none}
+.calendar-board .month header svg {width:14px;height:14px}
+.calendar-modes {display:flex;gap:7px}
+.calendar-modes button {
+ min-width:66px;padding:4px 9px;border:1px solid var(--rim);border-radius:5px;
+ background:var(--glaze);font-size:11px;text-transform:uppercase;
+}
+.calendar-modes button[aria-pressed=true] {background:var(--calendar-accent);border-color:var(--rail-solid);font-weight:650}
+.calendar-board .days {margin:8px 0 12px}
+:root body .calendar-board .days button {min-height:clamp(58px,10vh,100px);padding:7px}
+.calendar-board .days[data-single=true] {grid-template-columns:1fr}
+.calendar-board .days[data-single=true] :is(button,small) {border-right:0}
+.calendar-board .days[data-single=true] small {border-bottom:1px solid var(--rim)}
+:root body .calendar-board .agenda {border-color:var(--rim);border-radius:18px;padding:16px}
+.calendar-board .agenda h2 {font-size:16px;letter-spacing:0}
+:root body .calendar-board .agenda>button {box-shadow:none;border:1px solid var(--rim)}
+@media(max-width:760px){
+ .calendar-board {gap:12px}
+ :root body .calendar-board .days button {min-height:54px;padding:3px}
+}
+
+.board .open-card {position:relative}
+.card-open {
+ position:absolute;inset:0;z-index:3;width:100%;border-radius:inherit;
+ background:transparent;border:0;cursor:pointer;
+}
+.board .open-card:has(.card-open:hover),
+.board .open-card:has(.card-open:focus-visible) {
+ outline:1px solid var(--contrast);outline-offset:1px;
+ box-shadow:0 5px 14px var(--depth);
+}
+.card-open:focus-visible {outline:2px solid var(--contrast);outline-offset:3px}
+.calendar-screen .calendar-content .today {width:100%}
+
+/* Daylight palette for the study space. */
+:root:not([data-theme=dark]) {
+ --surface:#ebf5ff; --icy-page:#ebf5ff; --glaze:#fafdff;
+ --text:#152032; --muted:#4b5c72; --inset:#e7eff8; --rim:#cedceb;
+ --rail-solid:#c7dff3; --calendar-accent:#b7daf6; --contrast:#202938;
+ --accent-line:#2169ad; --buddy-fill:#e4efff; --progress-fill:#e9edf9;
+ --shop-fill:#f1e6ff; --shop-alt:#d3f6e3;
+}
+:root[data-theme=dark] {
+ --accent-line:#9acbff; --buddy-fill:#293e59; --progress-fill:#2d3652;
+ --shop-fill:#3a344f; --shop-alt:#253f44;
+}
+:root body .board .buddy,:root body .icy-stage {background:var(--buddy-fill)}
+:root body .board .skills {background:var(--progress-fill)}
+.icy-shop article {background:var(--shop-fill)}
+.icy-shop article:nth-child(even) {background:var(--shop-alt)}
+:root body .board .open-card:has(.card-open:is(:hover,:focus-visible)) {outline-color:var(--accent-line)}
+:root body .month .days button[aria-pressed=true] span {box-shadow:0 0 0 1px var(--accent-line)}
+@media(prefers-reduced-motion:no-preference){
+ .board .open-card,.skill-folder {transition:translate .25s ease,box-shadow .25s ease}
+ .board .open-card:has(.card-open:is(:hover,:focus-visible)),.skill-folder:hover {translate:0 -3px}
+ .buddy .pet .trail,.icy-hero .trail {animation:icy-drift 4.6s ease-in-out infinite}
+ .board>section,.icy-details>section,.skill-folder {animation-name:icy-reveal;animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.7,.25,1)}
+}
+@keyframes icy-drift {50%{transform:translateY(-5px)}}
+@keyframes icy-reveal {from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}

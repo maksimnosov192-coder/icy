@@ -1,0 +1,60 @@
+/* One shared workspace frame, including navigation and utility controls. */
+:root body:has(.start.with-rail){--shell-gap:clamp(16px,2.4vw,36px);background:linear-gradient(125deg,#bce7f3 0%,#c9b8fa 46%,#f3d9d2 100%)!important;overflow:hidden}
+:root body #root:has(.start.with-rail):before{content:"";position:fixed;inset:var(--shell-gap);border:1px solid #ffffff99;border-radius:34px;background:linear-gradient(115deg,#ece6fcbd,#f8f8fcf0 48%,#fff9);box-shadow:0 20px 70px #62608024,inset 0 1px 2px #fff;pointer-events:none;z-index:0}
+:root body .start.with-rail{top:var(--shell-gap);height:calc(100dvh - var(--shell-gap)*2);min-height:0;margin-right:var(--shell-gap);background:transparent!important;z-index:1}
+:root body .rail.rail{inset:var(--shell-gap) auto var(--shell-gap) var(--shell-gap);height:auto;max-height:none;width:200px;border-radius:30px 0 0 30px;background:transparent!important;border:0;box-shadow:none!important;--bg:#f4f4fa}
+:root body .rail.rail[data-open=false]{width:76px}
+:root body .rail.rail header{height:80px}
+:root body .rail.rail nav{margin-top:30px}
+:root body .rail.rail nav button{height:49px;font-size:13px}
+:root body .rail.rail .cutout{height:44px;background:#f4f4fa}
+:root body .utilities{top:calc(var(--shell-gap) + 18px);right:calc(var(--shell-gap) + 22px);z-index:30}
+:root body .desk:has(>.study-board){top:76px;bottom:16px;padding:12px 22px 18px;background:#f4f4fa;border-radius:26px;margin-right:16px}
+:root body .study-board{gap:16px;grid-template-rows:34px minmax(0,1.1fr) minmax(0,1fr)}
+:root body .study-board section{background:#fff!important;border:1px solid #ffffffc9!important;box-shadow:0 9px 24px #404c7410,0 2px 6px #454e7106,inset 0 1px 1px #fff!important;border-radius:21px}
+:root body .study-board .month{background:#fefeff!important}
+:root body .study-board .buddy{background:linear-gradient(145deg,#f8faff,#edf4fc)!important}
+:root body .study-board .skills{background:#fff!important}
+:root body .study-board .agenda>button{background:#f2f5fc!important;box-shadow:0 3px 8px #5865850a!important;border-color:#e8edf5}
+:root body .study-board .energy{background:#ffffffa8;box-shadow:0 4px 12px #51648109,inset 0 1px 1px white;border-color:#e2e8f0}
+:root body .study-board .buddy:before{content:none}
+:root body .study-board .days{border-color:#e8edf5}
+@media(min-width:1040px){:root body .start.with-rail{margin-left:calc(var(--shell-gap) + 200px)}:root body .start.with-rail:has(aside[data-open=false]){margin-left:calc(var(--shell-gap) + 76px)}}
+:root[data-theme=dark] body:has(.start.with-rail){background:linear-gradient(125deg,#172e41,#302c4e 50%,#493b49)!important}
+:root[data-theme=dark] body #root:has(.start.with-rail):before{background:#182637e8;border-color:#ffffff18;box-shadow:0 20px 70px #0005}
+:root[data-theme=dark] body .rail.rail{--bg:#1e2b3d}
+:root[data-theme=dark] body .rail.rail .cutout,:root[data-theme=dark] body .desk:has(>.study-board){background:#1e2b3d}
+:root[data-theme=dark] body .study-board section{background:#27384b!important;border-color:#ffffff0b!important;box-shadow:0 10px 24px #0002,inset 0 1px 1px #ffffff08!important}
+:root[data-theme=dark] body .study-board .buddy{background:linear-gradient(140deg,#293b50,#2b4057)!important}
+:root[data-theme=dark] body .study-board .agenda>button,:root[data-theme=dark] body .study-board .energy{background:#30445b!important;border-color:#ffffff10}
+:root body:has(:is(.test-session,.game-session)) #root:before{display:none}
+:root body .start.with-rail:has(:is(.test-session,.game-session)){top:0;height:100dvh;margin:0!important}
+@media(max-height:700px){:root body .desk:has(>.study-board){top:66px;bottom:10px;padding:9px 16px 12px}:root body .study-board{gap:10px}:root body .rail.rail nav{margin-top:14px}:root body .rail.rail nav button{height:45px}}
+@media(max-width:1039px){:root body .start.with-rail{margin-left:var(--shell-gap)}:root body .desk:has(>.study-board){margin:0 10px;top:78px}:root body .utilities{right:calc(var(--shell-gap) + 16px);top:calc(var(--shell-gap) + 15px)}}
+@media(max-width:760px){:root body:has(.start.with-rail){--shell-gap:10px}:root body #root:has(.start.with-rail):before{border-radius:25px}:root body .desk:has(>.study-board){padding:10px;bottom:10px;border-radius:20px}:root body .study-board{gap:9px}:root body .study-board section{border-radius:17px}}
+/* The reference frames the content only; the sidebar sits on the blue canvas. */
+:root body:has(.start.with-rail){background:linear-gradient(125deg,#d9f4fc 0%,#b5daf6 48%,#c7e9f8 100%)!important}
+:root body #root:has(.start.with-rail):before{left:calc(var(--shell-gap) + 200px);background:#f7f9fc;border:1px solid #ffffffb3;border-radius:30px;box-shadow:0 12px 40px #48779a14,inset 0 1px 1px white}
+:root body #root:has(.rail[data-open=false]):before{left:calc(var(--shell-gap) + 76px)}
+:root body .desk:has(>.study-board){background:transparent;border-radius:0;margin-right:0;bottom:0;padding-bottom:22px}
+:root body .rail.rail{--bg:#f7f9fc}
+:root body .rail.rail .cutout{background:#f7f9fc}
+:root[data-theme=dark] body:has(.start.with-rail){background:linear-gradient(125deg,#153047,#254f73 55%,#1d3d59)!important}
+:root[data-theme=dark] body #root:has(.start.with-rail):before{background:#1e2b3d;border-color:#ffffff12}
+:root[data-theme=dark] body .desk:has(>.study-board){background:transparent}
+:root[data-theme=dark] body .rail.rail{--bg:#1e2b3d}
+@media(max-width:1039px){:root body #root:has(.start.with-rail):before,:root body #root:has(.rail[data-open=false]):before{left:var(--shell-gap)}}
+/* Continuous, flat sidebar canvas. */
+:root body:has(.start.with-rail){background:#c9eaf8!important}
+:root body .rail.rail{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+:root[data-theme=dark] body:has(.start.with-rail){background:#20415c!important}
+/* Use the panel fill on both reverse corners, without the old page gradient. */
+:root body .with-rail .rail.rail{--nav-row:49px;--selection-fill:#f7f9fc}
+:root[data-theme=dark] body .with-rail .rail.rail{--selection-fill:#1e2b3d}
+:root body .with-rail .rail.rail .cutout{top:calc(3px + var(--active-index,0)*var(--nav-row));height:calc(var(--nav-row) - 6px);background:var(--selection-fill)!important;background-attachment:scroll;box-shadow:none;border:0}
+:root body .with-rail .rail.rail .cutout::before,:root body .with-rail .rail.rail .cutout::after{background:var(--selection-fill)!important;background-image:none!important;background-attachment:scroll;box-shadow:none;border:0}
+@media(max-height:700px){:root body .with-rail .rail.rail{--nav-row:45px}}
+/* No border or shadow may bisect the continuous selection-to-panel fill. */
+:root body #root:has(.start.with-rail):before{border:0!important;box-shadow:none!important;background:#f7f9fc}
+:root[data-theme=dark] body #root:has(.start.with-rail):before{background:#1e2b3d}
+:root body .with-rail .rail.rail .cutout{right:-1px}
