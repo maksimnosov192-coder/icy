@@ -1,0 +1,17 @@
+.dive{--p:0;height:200svh}
+.scene{position:sticky;top:0;overflow:hidden;height:100svh;background:linear-gradient(#7dc6fc,#e9fbff 51%,#fff7db 65%)}
+.sky{position:absolute;width:100%;text-align:center;color:#062c54;top:12%;transform:translateY(calc(-45svh * var(--p))) scale(calc(1 + var(--p)*.45))}
+.sky p{font:600 clamp(12px,1.25vw,20px) system-ui;letter-spacing:.04em}
+.sky h1{font:900 min(18vw,23svh)/1.12 Arial,sans-serif;letter-spacing:-.075em;padding-right:.075em}
+.sea{position:absolute;top:64%;width:100%;height:160%;background:linear-gradient(#21cee5,#0675b3 22%,#021d4a 58%);transform:translateY(calc(-115svh * var(--p)))}
+.ice{position:absolute;left:50%;width:min(103vw,99svh);transform:translate(-50%,-34.09%) scale(calc(1 + var(--p)*.42));transform-origin:50% 34.09%}
+.water{position:absolute;inset:0;border-top:3px solid #dcfeff;background:linear-gradient(#00d9ef44,#00599c88 20%,#001840 58%),repeating-conic-gradient(from 152deg at 50% -10%,#fff0 0deg,#ffffff29 4deg,#fff0 8deg);box-shadow:inset 0 8px 21px #befcff}
+.sea i{position:absolute;aspect-ratio:1;border-radius:50%;border:1px solid white;box-shadow:inset 1px 1px white}
+.mist{position:absolute;inset:0;background:linear-gradient(transparent,#f6f6f4 98%);opacity:calc(3 * var(--p) - 2)}
+.jump,.osmo-credits{position:absolute;color:white;bottom:6%;left:50%;translate:-50% 0}
+.jump{display:flex;align-items:center;gap:12px;background:#042959bf;border:1px solid #fff7;border-radius:50px;padding:13px 22px;white-space:nowrap}
+.jump:hover{background:#062c54}
+.osmo-credits{bottom:1.5%;font-size:11px;color:white;text-shadow:0 1px 4px #001740}
+.osmo-credits a{text-decoration:underline}
+@media(max-aspect-ratio:3/4){.sky{top:23%}.ice{width:135vw}}
+@media(prefers-reduced-motion:reduce){.dive{height:100svh}.scene{--p:0}}
