@@ -1,10 +1,20 @@
 import {useState,useRef,useLayoutEffect} from "react"
-import {savedWords} from "./WordHelp"
-export default function TestWords({text}:{text:string}){
+import {savedWords,savedWordsKey,wordTranslation} from "./WordHelp"
+import {saveTestContext} from "./vocab-store"
+export default function TestWords({text,emphasis=[],language="ru"}:{text:string;emphasis?:string[];language?:"ru"|"en"}){
  const [word,setWord]=useState("")
  const [saved,setSaved]=useState(false)
  const [point,setPoint]=useState({left:8,top:8})
  const panel=useRef<HTMLDivElement>(null)
  useLayoutEffect(()=>{if(word&&panel.current&&!panel.current.matches(":popover-open"))panel.current.showPopover()},[word,point])
- return <>{text.split(/([A-Za-z]+(?:['’][A-Za-z]+)*)/).map((s,i)=>i%2?<span key={i} className="test-word" role="button" tabIndex={0} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.currentTarget.click()}}} onClick={e=>{const r=e.currentTarget.getBoundingClientRect();setPoint({left:Math.max(8,Math.min(r.left,window.innerWidth-290)),top:Math.max(8,r.top-145)});setSaved(savedWords().includes(s.toLowerCase()));setWord(s)}}>{s}</span>:s)}<div ref={panel} popover="auto" className="lookup-popup test-word-popup" style={{left:point.left,top:point.top}}><header><strong>{word}</strong><button onClick={()=>panel.current?.hidePopover()} aria-label="Закрыть">×</button></header><button disabled={saved} onClick={()=>{localStorage.setItem('icy-saved-words-v1',JSON.stringify([...new Set([...savedWords(),word.toLowerCase()])]));setSaved(true)}}>{saved?'В словаре':'Добавить в словарь'}</button></div></>
+ const marks = emphasis.flatMap(phrase => {
+  const pattern = phrase.split(/\s+/).map(word => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+')
+  return Array.from(text.matchAll(new RegExp(pattern, 'gi')), match => [match.index, match.index + match[0].length])
+ })
+ let offset = 0
+ return <>{text.split(/([A-Za-z]+(?:['’][A-Za-z]+)*)/).map((s,i)=>{
+  const marked = marks.some(([start,end]) => offset >= start && offset + s.length <= end)
+  offset += s.length
+  const label = marked ? <em>{s}</em> : s
+  return i%2?<span key={i} className="test-word" role="button" tabIndex={0} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.currentTarget.click()}}} onClick={e=>{const r=e.currentTarget.getBoundingClientRect();setPoint({left:Math.max(8,Math.min(r.left,window.innerWidth-290)),top:Math.max(8,r.top-145)});setSaved(savedWords().includes(s.toLowerCase()));setWord(s)}}>{label}</span>:marked?<em key={i}>{s}</em>:s})}<div ref={panel} popover="auto" className="lookup-popup test-word-popup" style={{left:point.left,top:point.top}}><header><strong>{word}</strong><button onClick={()=>panel.current?.hidePopover()} aria-label={language==="en"?"Close":"Закрыть"}>×</button></header><p>{(language==="en"?undefined:wordTranslation(word.toLowerCase(),0))??(language==="en"?"Add a translation in Vocabulary":"Добавь перевод в словаре")}</p><button disabled={saved} onClick={()=>{localStorage.setItem(savedWordsKey(),JSON.stringify([...new Set([...savedWords(),word.toLowerCase()])]));saveTestContext(word,text);setSaved(true)}}>{language==='en'?(saved?'Saved':'Save to Vocabulary'):(saved?'В словаре':'Добавить в словарь')}</button></div></>
 }

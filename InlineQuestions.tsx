@@ -1,19 +1,49 @@
-import {Fragment} from 'react'
+import format21 from "./reading-21-1-format.json"
+import {Fragment} from "react"
 import WordHelp from './TestWords'
-export default function InlineQuestions({text,start,end,answers,onAnswer,onFocus}:{text:string;start:number;end:number;answers:string[];onAnswer:(n:number,value:string)=>void;onFocus:(n:number)=>void}){
- const seen=new Set<number>()
- const groups=text.trim().split(/(?=Questions \d+[-–]\d+)/)
- return <div className="inline-questions">{groups.map((raw,g)=>{
-  const heading=raw.match(/^Questions (\d+)[-–](\d+)/)
-  const body=raw.replace(/^Questions \d+[-–]\d+\s*/, '')
-   .replace(/\b[A-C]\s*\n?\s*(TRUE|FALSE|NOT GIVEN|YES|NO)(?=\s|$)/g,'')
-  const choices=/\bTRUE\b/.test(raw)?['TRUE','FALSE','NOT GIVEN']:/\bYES\b/.test(raw)?['YES','NO','NOT GIVEN']:null
-  const tokens=body.split(/(?<!\d)(\d{1,2})(?!\d)/g)
-  return <section className="question-group" key={g}>{heading&&<h2><WordHelp text={heading[0]}/></h2>}<div className="question-copy">{tokens.map((token,i)=>{
-   const n=Number(token)-1
-   if(i%2===0||n<start||n>=end||seen.has(n))return <WordHelp key={i} text={token}/>
-   seen.add(n)
-   return <Fragment key={i}><label className="inline-answer" id={'question-'+(n+1)}><b>{n+1}</b>{choices?<select aria-label={'Ответ '+(n+1)} value={answers[n]||''} onFocus={()=>onFocus(n)} onChange={e=>onAnswer(n,e.target.value)}><option value="">Выбрать</option>{choices.map(c=><option key={c}>{c}</option>)}</select>:<input aria-label={'Ответ '+(n+1)} value={answers[n]||''} autoComplete="off" onFocus={()=>onFocus(n)} onChange={e=>onAnswer(n,e.target.value)}/>}</label></Fragment>
-  })}</div></section>
- })}</div>
+import {questionGroups, type QuestionType} from './lib/questionGroups'
+
+type Props = {
+  formatted?: boolean
+  text: string
+  start: number
+  end: number
+  answers: string[]
+  type?: QuestionType
+  emphasis?: string[]
+  onAnswer: (question: number, value: string) => void
+  onFocus: (question: number) => void
+}
+
+export default function InlineQuestions({formatted=false,text, start, end, answers, type, emphasis, onAnswer, onFocus}: Props) {
+  const groups = questionGroups(text, start, end)
+  return <div className="inline-questions">{groups.map(({heading, body, from, to, type: groupType}, groupIndex) => {
+    if (type && type !== groupType) return null
+    const copy = body.replace(/^\s*[A-C]\s*\n?\s*(TRUE|FALSE|NOT GIVEN|YES|NO)\s*$/gm, '')
+    const choices = groupType === 'statements'
+      ? (/\bTRUE\b/.test(body) ? ['TRUE', 'FALSE', 'NOT GIVEN'] : ['YES', 'NO', 'NOT GIVEN'])
+      : null
+    const seen = new Set<number>()
+    const compactCopy = copy.replace(/\n(?:[\t \r]*\n)+/g, '\n')
+    return <section className="question-group" data-question-type={groupType} key={groupIndex}>
+      {heading && <h2>{heading}</h2>}
+      <div className={"question-copy"+(formatted?" formatted-question-copy":"")}>{(formatted?compactCopy.split("\n").filter(line=>line.trim()):[compactCopy]).map((line,lineIndex)=>{
+        const title=formatted&&format21.headings.includes(line.trim())
+        const bullet=formatted&&from===0&&/^(their |they |the first |were not)/.test(line)
+        return <div key={lineIndex} className={formatted?(title?"exam-note-heading":bullet?"exam-note-item":"exam-copy-line"):undefined}>{title?<strong><WordHelp text={line}/></strong>:<Fragment>{line.split(/(?<!\d)(\d{1,2})(?!\d)/g).map((token, i) => {
+        const question = Number(token) - 1
+        if (i % 2 === 0 || question < from || question >= to || seen.has(question)) {
+          return <WordHelp key={i} text={token} emphasis={emphasis}/>
+        }
+        seen.add(question)
+        return <label className="inline-answer" id={'question-' + (question + 1)} key={i}>
+          <b>{question + 1}</b>
+          {choices ? <select aria-label={'Ответ ' + (question + 1)} value={answers[question] || ''} onFocus={() => onFocus(question)} onChange={event => onAnswer(question, event.target.value)}>
+            <option value="">Выбрать</option>{choices.map(choice => <option key={choice}>{choice}</option>)}
+          </select> : <input aria-label={'Ответ ' + (question + 1)} value={answers[question] || ''} autoComplete="off" onFocus={() => onFocus(question)} onChange={event => onAnswer(question, event.target.value)}/>}
+        </label>
+      })}</Fragment>}</div>
+      })}</div>
+    </section>
+  })}</div>
 }

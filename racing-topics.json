@@ -1,0 +1,162 @@
+[
+  {
+    "title": "Describe a place where you find it easy to study.",
+    "translation": "Опиши место, где тебе удобно учиться.",
+    "prompts": [
+      "Where is this place?",
+      "What do you usually study there?",
+      "What is the place like?",
+      "Why is it easy to study there?"
+    ],
+    "ruPrompts": [
+      "Где находится это место?",
+      "Что ты обычно там изучаешь?",
+      "Как оно выглядит и какая там обстановка?",
+      "Почему тебе удобно там заниматься?"
+    ]
+  },
+  {
+    "title": "Describe a useful piece of advice you gave someone.",
+    "translation": "Расскажи о полезном совете, который ты кому-то дал.",
+    "prompts": [
+      "Who did you give the advice to?",
+      "What was the advice?",
+      "Why did you give it?",
+      "What happened afterwards?"
+    ],
+    "ruPrompts": [
+      "Кому ты дал совет?",
+      "В чём заключался совет?",
+      "Почему ты решил его дать?",
+      "Что произошло потом?"
+    ]
+  },
+  {
+    "title": "Describe a time you complained and were happy with the result.",
+    "translation": "Расскажи о случае, когда ты пожаловался и остался доволен результатом.",
+    "prompts": [
+      "What was the problem?",
+      "Who did you complain to?",
+      "How was the problem solved?",
+      "How did you feel about the result?"
+    ],
+    "ruPrompts": [
+      "В чём была проблема?",
+      "Кому ты пожаловался?",
+      "Как проблему решили?",
+      "Что ты почувствовал после этого?"
+    ]
+  },
+  {
+    "title": "Describe something you did with another person or a group.",
+    "translation": "Расскажи о том, что ты сделал вместе с другим человеком или группой людей.",
+    "prompts": [
+      "What did you do?",
+      "Who did you do it with?",
+      "How long did it take?",
+      "How did you feel about working together?"
+    ],
+    "ruPrompts": [
+      "Что вы делали?",
+      "С кем ты это делал?",
+      "Сколько времени это заняло?",
+      "Что тебе понравилось или не понравилось в совместной работе?"
+    ]
+  },
+  {
+    "title": "Describe a photo you took that you are proud of.",
+    "translation": "Опиши фотографию, которую ты сделал и которой гордишься.",
+    "prompts": [
+      "What is in the photo?",
+      "Where and when did you take it?",
+      "Why did you take it?",
+      "Why are you proud of it?"
+    ],
+    "ruPrompts": [
+      "Что изображено на фотографии?",
+      "Где и когда ты её сделал?",
+      "Почему ты решил сфотографировать именно это?",
+      "Почему ты гордишься этой фотографией?"
+    ]
+  },
+  {
+    "title": "Describe a comedy film you enjoyed.",
+    "translation": "Расскажи о комедийном фильме, который тебе понравился.",
+    "prompts": [
+      "What is the film about?",
+      "When did you watch it?",
+      "Which part did you find funny?",
+      "Why would you recommend it?"
+    ],
+    "ruPrompts": [
+      "О чём этот фильм?",
+      "Когда ты его посмотрел?",
+      "Какой момент показался тебе смешным?",
+      "Почему ты бы посоветовал этот фильм?"
+    ]
+  },
+  {
+    "title": "Describe a person you taught a skill to.",
+    "translation": "Расскажи о человеке, которого ты научил какому-либо навыку.",
+    "prompts": [
+      "Who is this person?",
+      "What did you teach them?",
+      "How did you teach them?",
+      "How did you feel about the experience?"
+    ],
+    "ruPrompts": [
+      "Кто этот человек?",
+      "Чему ты его научил?",
+      "Как проходило обучение?",
+      "Что ты почувствовал, когда помог ему научиться?"
+    ]
+  },
+  {
+    "title": "Describe someone you know who wears unusual clothes.",
+    "translation": "Опиши знакомого человека, который носит необычную одежду.",
+    "prompts": [
+      "Who is this person?",
+      "What kind of clothes do they wear?",
+      "What makes their style unusual?",
+      "What do you think about their style?"
+    ],
+    "ruPrompts": [
+      "Кто этот человек?",
+      "Какую одежду он носит?",
+      "Что необычного в его стиле?",
+      "Что ты думаешь об этом стиле?"
+    ]
+  },
+  {
+    "title": "Describe a useful device you own, other than a phone.",
+    "translation": "Опиши полезное устройство, которое у тебя есть, кроме телефона.",
+    "prompts": [
+      "What is the device?",
+      "How did you get it?",
+      "What do you use it for?",
+      "Why is it useful to you?"
+    ],
+    "ruPrompts": [
+      "Что это за устройство?",
+      "Как оно у тебя появилось?",
+      "Для чего ты его используешь?",
+      "Почему оно тебе полезно?"
+    ]
+  },
+  {
+    "title": "Describe a party you attended.",
+    "translation": "Расскажи о вечеринке, на которой ты побывал.",
+    "prompts": [
+      "When and where was the party?",
+      "Who was there?",
+      "What did you do there?",
+      "How did you feel about the party?"
+    ],
+    "ruPrompts": [
+      "Когда и где проходила вечеринка?",
+      "Кто на ней был?",
+      "Что вы там делали?",
+      "Какие впечатления у тебя остались?"
+    ]
+  }
+]

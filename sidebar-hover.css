@@ -1,0 +1,104 @@
+/* Compact desktop rail that resizes the page on hover or keyboard focus. */
+@media (width > 760px) {
+  :root body .with-rail .rail.rail {
+    width: 56px;
+    background: white !important;
+    border-right: 1px solid #e3e8f1;
+    overflow: hidden auto;
+    z-index: 90;
+    transition: width 200ms ease-out, box-shadow 200ms ease-out;
+  }
+  :root body .with-rail .rail.rail:is(:hover, :focus-within) {
+    width: 220px;
+    box-shadow: 8px 0 24px #152b5010 !important;
+  }
+  :root body .with-rail .rail.rail .rail-surface,
+  :root body .with-rail .rail.rail .cutout { display: none; }
+  :root body .with-rail .rail.rail header {
+    height: 64px;
+    padding: 0 8px;
+    border-bottom: 1px solid #e3e8f1;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  :root body .with-rail .rail.rail strong {
+    width: 40px;
+    font-size: 15px;
+    text-align: center;
+    flex: none;
+  }
+  :root body .with-rail .rail.rail nav {
+    padding: 12px 8px;
+    margin: 0;
+    gap: 5px;
+  }
+  :root body .with-rail .rail.rail nav button {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    width: 100%;
+    height: 40px;
+    min-height: 40px;
+    padding: 8px;
+    margin: 0;
+    gap: 10px;
+    border-radius: 8px;
+    color: #64728a !important;
+    background: transparent !important;
+  }
+  :root body .with-rail .rail.rail nav button[aria-current] {
+    background: #edf3ff !important;
+    color: #1658da !important;
+  }
+  :root body .with-rail .rail.rail nav button:not(:disabled):hover {
+    background: #f0f3f8 !important;
+    color: #1748ba !important;
+  }
+  :root body .with-rail .rail.rail .disc {
+    width: 23px;
+    height: 23px;
+    flex: 0 0 23px;
+  }
+  :root body .with-rail .rail.rail .disc svg { width: 19px; height: 19px; }
+  :root body .with-rail .rail.rail .item-name,
+  :root body .with-rail .rail.rail small {
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 140ms ease-out, transform 180ms ease-out;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  :root body .with-rail .rail.rail .item-name,
+  :root body .with-rail .rail.rail nav button[aria-current] .item-name {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  :root body .with-rail .rail.rail:is(:hover, :focus-within) :is(.item-name, small) {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  :root body .start.with-rail {
+    margin-left: 56px !important;
+    min-width: 0;
+    transition: margin-left 200ms ease-out;
+  }
+  :root body .start.with-rail:has(> .rail:is(:hover, :focus-within)) {
+    margin-left: 220px !important;
+  }
+  :root body #root:has(.start.with-rail)::before {
+    left: 56px;
+    transition: left 200ms ease-out;
+  }
+  :root body #root:has(.start.with-rail > .rail:is(:hover, :focus-within))::before {
+    left: 220px;
+  }
+  :root body .start.with-rail:has(:is(.test-session, .game-session)) { margin-left: 0 !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root body .start.with-rail,
+    :root body #root:has(.start.with-rail)::before,
+    :root body .with-rail .rail.rail,
+    :root body .with-rail .rail.rail :is(.item-name, small) { transition: none; }
+  }
+}

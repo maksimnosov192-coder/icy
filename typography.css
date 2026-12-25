@@ -1,0 +1,69 @@
+/* One UI family and one hierarchy. Days One is reserved for the ICY identity. */
+:root {
+  --font-ui:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --type-page:32px;
+  --type-section:22px;
+  --type-title:18px;
+  --type-body:16px;
+  --type-label:14px;
+  --type-caption:12px;
+}
+:root:root:root:root body,
+:root:root:root:root body :is(.start.with-rail,.register-screen,.welcome-screen,.calendar-board,.desk,.exam-review,.test-exit-dialog,.answer-review-dialog) {font-family:var(--font-ui);font-optical-sizing:auto;}
+:root:root:root:root body :is(button,input,textarea,select) {font-family:var(--font-ui);}
+:root:root:root:root body .new-home :where(*) {font-family:var(--font-ui);}
+:root:root:root:root body :is(.tests-wrap>header h1,.vocab-top h1,.game-library-heading h1,.study-board>header h1,.knowledge-heading h1) {font-family:var(--font-ui);font-size:var(--type-page);font-weight:600;line-height:1.2;letter-spacing:-.03em;}
+:root:root:root:root body :is(.nh-plan>header h2,.nh-progress h2,.vocab-intro h2,.vocab-modal h2,.vg-header h1,.register-copy h1,.test-exit-dialog h2,.answer-review-dialog h2) {font-family:var(--font-ui);font-size:var(--type-section);font-weight:600;line-height:1.3;letter-spacing:-.025em;}
+:root:root:root:root body :is(.test-card h2,.reading-start h1,.reading-title h1,.writing>header h1,.speaking>header h1) {font-family:var(--font-ui);font-size:24px;font-weight:600;line-height:1.25;letter-spacing:-.025em;}
+:root:root:root:root body :is(.question-group h2,.writing-instructions h2,.writing-prompt h3,.listening-review>h3) {font-family:var(--font-ui);font-size:20px;font-weight:600;line-height:1.35;letter-spacing:-.015em;}
+:root:root:root:root body :is(.reading-passage pre,.question-copy,.writing-prompt pre,.writing-instructions p,.listening-transcript,.writing-response textarea) {font-family:var(--font-ui);font-size:17px;font-weight:400;line-height:1.7;letter-spacing:0;}
+:root:root:root:root body .test-word {font-family:inherit;font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit;}
+:root:root:root:root body :is(.reading .inline-answer input,.reading .inline-answer select) {font-family:var(--font-ui);font-size:16px;font-weight:400;letter-spacing:0;}
+:root:root:root:root body .speaking-card>pre {font-family:var(--font-ui);font-size:clamp(24px,2.4vw,32px);line-height:1.4;font-weight:500;letter-spacing:-.015em;}
+:root:root:root:root body :is(.test-card>p,.reading-start>p,.register-copy>p,.vocab-word>strong,.vg-card) {font-family:var(--font-ui);font-size:var(--type-body);line-height:1.6;font-weight:400;}
+:root:root:root:root body :is(.tests header p,.reading-title p,.vocab-intro p,.vocab-word>small,.nh-tasklist small,.nh-plan>header>span,.vocab-modal header p) {font-family:var(--font-ui);font-size:var(--type-caption);line-height:1.5;font-weight:400;letter-spacing:0;}
+:root:root:root:root body :is(.test-card>button,.vocab-actions>button,.nh-tasklist b,.reading-top>button,.exam-review-retry,.answer-explanation-button,.vocab-modal>button) {font-family:var(--font-ui);font-size:var(--type-label);line-height:1.35;font-weight:500;letter-spacing:0;}
+:root:root:root:root body :is(.reading-timer,.vocab-level b,.vg-summary-stats b,.dash-stats,.racing-score strong) {font-family:var(--font-ui);font-variant-numeric:tabular-nums;}
+:root:root:root:root body :is(.rail header strong,.nh-exam-title h2,.nh-score-values strong) {font-family:'ICY Days One',var(--font-ui);font-weight:400;}
+:root:root:root:root body .nh-card-content h3 {font-family:var(--font-ui);font-weight:600;letter-spacing:-.025em;}
+/* Blue action opens a native modal; reading the explanation is a separate focused task. */
+:root:root:root:root body .reading .answer-explanation-button {display:inline-flex;align-items:center;justify-content:center;justify-self:start;min-height:44px;width:fit-content;margin:6px 0 0;padding:11px 18px;border:1px solid #ffffff38;border-radius:999px;background:var(--lg-blue);color:#fff;font-size:14px;font-weight:500;box-shadow:inset 0 1px 0 #ffffff40,0 4px 10px #0769ef20;cursor:pointer;}
+:root:root:root:root body .answer-review-dialog {width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 40px);margin:auto;padding:28px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--lg-rim);border-radius:28px;background:color-mix(in srgb,var(--lg-paper) 94%,transparent);color:var(--lg-ink);box-shadow:0 24px 80px #10223c30,inset 0 1px 0 var(--lg-rim);-webkit-backdrop-filter:blur(28px) saturate(145%);backdrop-filter:blur(28px) saturate(145%);text-align:left;}
+.answer-review-dialog::backdrop {background:#172b4d40;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);}
+:root:root:root:root body .answer-review-dialog>header {display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 12px;}
+:root:root:root:root body .answer-review-dialog>header p {font-size:12px;line-height:1.4;color:var(--lg-secondary);margin:0;}
+:root:root:root:root body .answer-review-dialog>header>button {display:grid;place-items:center;flex:none;width:36px;height:36px;min-height:36px;margin:0;padding:8px;border:0;border-radius:50%;background:var(--lg-canvas);color:var(--lg-secondary);box-shadow:none;}
+:root:root:root:root body .answer-review-dialog>h2 {margin:0 0 20px;}
+.answer-review-key {display:grid;gap:6px;margin-bottom:20px;padding:14px 16px;border:1px solid var(--lg-line);border-radius:16px;background:var(--lg-canvas);}
+.answer-review-key>span {font-size:12px;color:var(--lg-secondary);}
+:root:root:root:root body .answer-review-key>strong {font-size:17px;font-weight:500;color:var(--lg-ink);}
+:root:root:root:root body .answer-review-copy :is(p,blockquote) {margin:0;font:400 16px/1.7 var(--font-ui);color:var(--lg-ink);white-space:pre-wrap;}
+:root:root:root:root body .answer-review-dialog .answer-reveal-transcript {margin:20px 0 0;min-height:44px;padding:10px 16px;background:var(--lg-blue);color:white;border:0;border-radius:999px;font-size:14px;font-weight:500;}
+.transcript-answer-label {margin:0;font-size:14px;font-weight:500;}
+.listening-explanations>article {padding:16px 0;border-bottom:1px solid var(--lg-line);}
+/* A route selection and its visible state commit together, without staggered cards. */
+:root:root:root:root body :is(.test-grid>.test-card,.vocab-shell>.vocab-top,.vocab-shell>.vocab-panel,.runner-catalog>article) {animation:none!important;}
+:root:root:root:root body .rail.rail nav>button:not(:disabled):hover {background:transparent!important;}
+:root:root:root:root body .rail.rail nav>button:not(:disabled):active {background:#809bbc16!important;}
+:root:root:root:root body .nh-deck>.nh-deck-card {transition:transform 160ms cubic-bezier(.2,.8,.2,1),filter 160ms ease;}
+:root:root:root:root body .nh-deck-card .nh-card-content {transition:none;}
+@media (width <= 760px) {
+  :root {--type-page:26px;--type-section:21px;}
+  :root:root:root:root body :is(.test-card h2,.reading-start h1) {font-size:23px;}
+  :root:root:root:root body :is(.reading-title h1,.writing>header h1,.speaking>header h1) {font-size:18px;}
+  :root:root:root:root body :is(.reading-passage pre,.question-copy,.writing-prompt pre,.writing-instructions p,.listening-transcript,.writing-response textarea) {font-size:16px;line-height:1.65;}
+  :root:root:root:root body .answer-review-dialog {padding:22px;border-radius:24px;}
+  :root:root:root:root body .nh-tasklist small {font-size:11px;}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .answer-review-dialog[open] {animation:lg-materialize 160ms var(--lg-ease);}
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+  :root:root:root:root body .answer-review-dialog {background:var(--lg-paper);border-color:var(--lg-line);-webkit-backdrop-filter:none;backdrop-filter:none;}
+}
+@media (prefers-reduced-motion:reduce) {
+  :root:root:root:root body .nh-deck>.nh-deck-card {transition:none;}
+}
+/* The deck accommodates its text and action instead of letting the button escape. */
+:root:root:root:root body .nh-plan-content>.nh-deck {min-height:300px;}
+:root:root:root:root body .racing-banner-copy h2 {font-family:'ICY Days One',var(--font-ui);font-weight:400;}

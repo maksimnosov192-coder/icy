@@ -133,3 +133,42 @@
 :root body .desk.tests .test-art{position:absolute;right:5%;top:50%;transform:translateY(-28%);width:19%;height:46%;color:white;stroke-width:1.8;pointer-events:none;z-index:0}
 @media(max-height:700px){:root body .desk.tests .test-card{padding:18px 24px}:root body .desk.tests .test-card .test-icon{width:30px;height:30px;margin-bottom:7px}:root body .desk.tests .test-card .test-icon svg{width:29px;height:29px}:root body .desk.tests .test-card>small{top:22px;font-size:12px}:root body .desk.tests .test-card h2{font-size:clamp(23px,2.5vw,36px)}:root body .desk.tests .test-card>button{padding:9px 18px;font-size:13px}}
 @media(max-width:760px){:root body .desk.tests .test-card{padding:18px}:root body .desk.tests .test-card>small{position:static;margin-bottom:6px;font-size:10px}:root body .desk.tests .test-card h2{font-size:23px}:root body .desk.tests .test-card>p{font-size:12px}:root body .desk.tests .test-art{width:18%;right:4%}}
+/* Larger catalogue cards, sized to fill the available workspace. */
+:root body .desk.tests .tests-wrap{max-width:none;width:100%}
+:root body .desk.tests .test-grid{gap:20px}
+:root body .desk.tests .test-card{padding:clamp(22px,3vh,36px);border-radius:26px;container-type:inline-size}
+:root body .desk.tests .test-card h2{font-size:clamp(23px,6.1cqw,46px);margin-bottom:14px}
+:root body .desk.tests .test-card>p{font-size:clamp(13px,3.55cqw,22px);max-width:76%;font-weight:650;line-height:1.4;margin-bottom:16px}
+:root body .desk.tests .test-card>small{font-size:clamp(10px,2.4cqw,17px);top:29px;right:30px}
+:root body .desk.tests .test-card>button{padding:12px 24px;font-size:clamp(12px,2.8cqw,19px)}
+:root body .desk.tests .test-art{width:21%;right:5%;top:54%;height:43%}
+@media(max-height:700px){:root body .desk.tests .test-grid{gap:15px}:root body .desk.tests .test-card{padding:18px 24px}:root body .desk.tests .test-card h2{font-size:clamp(22px,5.7cqw,38px);margin-bottom:9px}:root body .desk.tests .test-card>p{font-size:clamp(12px,3cqw,18px);margin-bottom:12px}:root body .desk.tests .test-card>small{top:22px}:root body .desk.tests .test-card>button{padding:10px 20px}}
+@media(max-width:760px){:root body .desk.tests .test-card{padding:16px;border-radius:20px}:root body .desk.tests .test-card h2{font-size:clamp(20px,7cqw,30px)}:root body .desk.tests .test-card>p{font-size:12px}:root body .desk.tests .test-card>small{position:static;font-size:10px}}
+/* Featured Speak Racing banner and compact Icy Dash card. */
+:root body .desk.runner-library{top:78px;bottom:0;padding:16px clamp(20px,2.8vw,42px) 24px;display:flex;flex-direction:column;overflow:hidden;color:#101a3c;background:white}
+.game-library-heading{flex-shrink:0;margin-bottom:25px}.game-library-heading h1{font-size:clamp(32px,3.5vw,52px);font-weight:850;letter-spacing:-.05em;line-height:1.05}.game-library-heading p{margin-top:10px;color:#7a87a1;font-size:clamp(14px,1.5vw,21px);line-height:1.4}
+:root body .runner-library .runner-catalog{display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(110px,.33fr);gap:18px;flex:1;min-height:0;width:100%}
+:root body .runner-library .racing-catalog-card{position:relative;isolation:isolate;overflow:hidden;border:0;border-radius:32px;background:#0753fa;box-shadow:none;padding:clamp(24px,3vw,50px);display:flex;align-items:center;backdrop-filter:none;color:white;min-height:0}
+.racing-banner-copy{position:relative;z-index:2;width:56%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:0;height:100%}
+:root body .runner-library .racing-banner-copy h2{font-size:clamp(37px,5.4vw,86px);font-weight:850;line-height:1.05;letter-spacing:-.045em;margin:0 0 24px;white-space:nowrap;color:white}
+:root body .runner-library .racing-banner-copy p{font-size:clamp(18px,2.4vw,38px);font-weight:650;line-height:1.22;letter-spacing:-.025em;white-space:pre-line;color:white;margin:0}
+:root body .runner-library .racing-banner-copy button{display:flex;align-items:center;justify-content:center;gap:14px;background:white;color:#075df5;border-radius:40px;padding:14px 34px;margin-top:auto;font-size:clamp(19px,2.2vw,32px);font-weight:800;cursor:pointer;min-height:50px}
+.racing-banner-copy button svg{width:27px;height:27px;flex-shrink:0}
+.racing-banner-art{position:absolute;right:0;bottom:-2%;height:106%;width:54%;object-fit:contain;object-position:right bottom;z-index:1;pointer-events:none;filter:drop-shadow(0 10px 9px #052d9628)}
+:root body .runner-library .dash-catalog-card{display:flex;align-items:center;gap:25px;background:#f4f7ff;border:1px solid #e5ebf7;padding:15px 24px;border-radius:24px;min-height:0;backdrop-filter:none}
+:root body .dash-catalog-card .dash-preview{height:100%;width:140px;min-width:100px;max-height:120px;flex-shrink:0;border-radius:17px}
+:root body .dash-catalog-card .dash-preview img{height:90%;max-width:95%;object-fit:contain}
+:root body .dash-catalog-card h2{font-size:26px;font-weight:800;letter-spacing:-.035em;margin:0 0 7px}
+:root body .dash-catalog-card p{font-size:13px;line-height:1.45;max-width:580px;color:#7a87a1}
+:root body .dash-catalog-card>button{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 0 0 auto;white-space:nowrap;font-size:15px;font-weight:700;flex-shrink:0;padding:12px 24px;border-radius:28px;background:#075df5;color:white;cursor:pointer}
+@media(max-height:760px){.game-library-heading{margin-bottom:19px}.game-library-heading h1{font-size:34px}.game-library-heading p{font-size:15px;margin-top:8px}:root body .runner-library .racing-catalog-card{padding:28px 32px;border-radius:28px}:root body .runner-library .racing-banner-copy h2{font-size:clamp(38px,5vw,70px);margin-bottom:17px}:root body .runner-library .racing-banner-copy p{font-size:clamp(19px,2.2vw,29px)}:root body .runner-library .racing-banner-copy button{padding:11px 29px;font-size:23px;margin-top:auto;min-height:47px}:root body .dash-catalog-card h2{font-size:23px}:root body .dash-catalog-card p{font-size:12px}:root body .runner-library .runner-catalog{gap:15px;grid-template-rows:minmax(0,1fr) 115px}}
+@media(max-width:1000px){.racing-banner-art{width:52%;height:100%;right:-2%}:root body .runner-library .racing-banner-copy h2{font-size:clamp(32px,4.7vw,55px)}:root body .runner-library .racing-banner-copy p{font-size:clamp(16px,2vw,25px)}:root body .dash-catalog-card .dash-preview{width:100px}:root body .dash-catalog-card p{font-size:11px}:root body .runner-library .dash-catalog-card{gap:16px;padding:13px 18px}}
+@media(max-width:760px){:root body .desk.runner-library{padding:14px 12px 18px;overflow:auto}:root body .runner-library .runner-catalog{grid-template-rows:330px auto;flex:none;gap:15px}:root body .runner-library .racing-catalog-card{padding:24px;border-radius:24px;align-items:flex-start}.racing-banner-copy{width:100%;height:auto}:root body .runner-library .racing-banner-copy h2{font-size:36px;margin-bottom:13px}:root body .runner-library .racing-banner-copy p{font-size:18px}:root body .runner-library .racing-banner-copy button{font-size:18px;padding:11px 23px;margin-top:24px}.racing-banner-art{height:62%;width:65%;right:-6%;bottom:-3%}:root body .runner-library .dash-catalog-card{flex-wrap:wrap;padding:16px;gap:15px}:root body .dash-catalog-card .dash-preview{width:85px;height:85px;min-width:85px}:root body .dash-catalog-card>div:nth-child(2){flex:1}:root body .dash-catalog-card>button{margin:0 0 0 auto}:root body .dash-catalog-card h2{font-size:21px}}
+:root body .runner-library .racing-banner-copy{height:auto}
+:root body .runner-library .racing-banner-copy button{margin-top:30px}
+:root body .runner-library .racing-banner-art{height:98%;bottom:1%}
+:root body .desk.tests .test-card>button{margin-top:auto}
+@media(max-width:760px){:root body .runner-library .racing-banner-art{height:62%;bottom:-3%}:root body .runner-library .racing-banner-copy button{margin-top:24px}}
+/* The catalogue contains the single available game. */
+:root body .runner-library .runner-catalog{grid-template-rows:minmax(0,1fr)}
+@media(max-width:760px){:root body .runner-library .runner-catalog{grid-template-rows:330px}}

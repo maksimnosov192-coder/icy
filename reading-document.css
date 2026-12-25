@@ -1,0 +1,13 @@
+:root:root:root:root body .reading-document {font-family:var(--font-ui);font-size:var(--type-exam,17px);line-height:1.75;white-space:normal;overflow-wrap:break-word;}
+:root:root:root:root body .reading-document p {margin:0 0 1.15em;font:inherit;line-height:inherit;}
+:root:root:root:root body .reading-document h2 {margin:1em 0 .85em;font-family:inherit;font-size:24px;line-height:1.35;font-weight:600;letter-spacing:-.025em;}
+:root:root:root:root body .reading-document .exam-passage-instruction {margin-bottom:1.4em;}
+:root:root:root:root body .reading-document .exam-footnote {font-size:14px;line-height:1.6;margin-bottom:.6em;}
+.reading-document sup {font-size:.7em;line-height:0;vertical-align:super;}
+.exam-section-letter {font-weight:600;margin-right:.35em;}
+:root:root:root:root body .formatted-question-copy {white-space:normal;}
+:root:root:root:root body .formatted-question-copy .exam-copy-line {margin-bottom:.8em;white-space:normal;}
+:root:root:root:root body .formatted-question-copy .exam-note-heading {margin:1.2em 0 .65em;line-height:1.45;}
+:root:root:root:root body .formatted-question-copy .exam-note-heading strong {font-weight:600;}
+:root:root:root:root body .formatted-question-copy .exam-note-item {position:relative;padding-left:1.15em;margin-bottom:.55em;}
+.formatted-question-copy .exam-note-item::before {content:'•';position:absolute;left:0;top:0;}

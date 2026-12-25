@@ -1,6 +1,6 @@
 import {createContext,useContext,useEffect,useState} from "react"
 import {Lang} from "./language"
-import Berg from "./Berg"
+import mascot from "./graduate-mascot.json"
 import "./icy.css"
 
 const items=[
@@ -39,18 +39,8 @@ export function IcyProvider({children}:{children:React.ReactNode}){
  return <Wallet.Provider value={useWallet()}>{children}</Wallet.Provider>
 }
 export const useIcy=()=>useContext(Wallet)!
-const outfitImage=(id:string)=>import.meta.env.BASE_URL+"icy-outfits/"+id+".png"
 export function Outfit({ids}:{ids:string[]}){
- const head=ids.includes("hat")?"hat":ids.includes("cap")?"cap":null
- const scarf=ids.includes("scarf")
- const glasses=ids.includes("glasses")
- const base=head??(scarf?"scarf":glasses?"glasses":null)
- if(!base)return <Berg/>
- return <span className="icy-photo" aria-hidden="true">
-  <img src={outfitImage(base)} className={"icy-photo-base photo-"+base} alt="" draggable={false}/>
-  {scarf&&base!=="scarf"&&<img src={outfitImage("scarf")} className="icy-photo-scarf" alt="" draggable={false}/>}
-  {glasses&&base!=="glasses"&&<img src={outfitImage("glasses")} className={"icy-photo-glasses glasses-on-"+base} alt="" draggable={false}/>}
- </span>
+ return <span className="icy-new-character" aria-hidden="true"><img src={mascot.image} alt="" draggable={false}/><span className="icy-outfit">{ids.includes('cap')&&<span className="cap">🧢</span>}{ids.includes('hat')&&<span className="hat"/>}{ids.includes('glasses')&&<span className="glasses">👓</span>}{ids.includes('scarf')&&<span className="scarf">🧣</span>}</span></span>
 }
 export default function Icy({xp,close}:{xp:number;close:()=>void}){
  const lang=useContext(Lang)
@@ -69,7 +59,7 @@ export default function Icy({xp,close}:{xp:number;close:()=>void}){
   </section><section><h2>{t("Гардероб","Wardrobe","Киімдер")}</h2><div className="icy-shop">{items.map(item=>{
    const owned=wallet.owned.includes(item.id)
    const worn=wallet.worn.includes(item.id)
-   return <article key={item.id}><img className="icy-item-thumb" src={outfitImage(item.id)} alt=""/><strong>{item.name[lang]}</strong>
+   return <article key={item.id}><span className="icy-item-thumb icy-item-icon" aria-hidden="true">{({cap:'🧢',glasses:'👓',scarf:'🧣',hat:'🧶'} as Record<string,string>)[item.id]}</span><strong>{item.name[lang]}</strong>
     <button className="icy-pill" aria-pressed={preview===item} onClick={()=>tryOn(preview===item?undefined:item)}>{t("Примерить","Try on","Киіп көру")}</button>
     <button className="icy-pill icy-buy" disabled={!owned&&wallet.balance<item.price} onClick={()=>{wallet.equip(item);tryOn(undefined)}}>{owned?(worn?t("Снять","Remove","Шешу"):t("Надеть","Equip","Кию")):t("Купить","Buy","Сатып алу")+" · "+item.price+" ❄"}</button>
    </article>

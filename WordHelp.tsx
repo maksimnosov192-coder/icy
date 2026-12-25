@@ -1,5 +1,6 @@
 import {useContext,useEffect,useId,useRef,useState} from "react"
 import {Lang} from "./language"
+import {profileStorageKey} from "./profile"
 import "./word-help.css"
 
 const lexicon:Record<string,[string,string]>={
@@ -16,9 +17,9 @@ const lexicon:Record<string,[string,string]>={
  listening:["аудирование","тыңдалым"],reading:["чтение","оқылым"],writing:["письмо","жазылым"],speaking:["устная речь","айтылым"],
  true:["верно","дұрыс"],false:["неверно","қате"],not:["не","емес"],found:["найден","табылған"],do:["делать; вспомогательный глагол","істеу; көмекші етістік"],you:["ты; вы","сен; сіз"],prefer:["предпочитать","қалау"],studying:["учёба; изучение","оқу"],alone:["в одиночку","жалғыз"],or:["или","немесе"],with:["с","бірге"],other:["другой","басқа"],people:["люди","адамдар"]
 }
-const key="icy-saved-words-v1"
+export const savedWordsKey=()=>profileStorageKey("icy-saved-words-v1")
 export function savedWords():string[]{
- try{return JSON.parse(localStorage.getItem(key)??"[]")}catch{return []}
+ try{return JSON.parse(localStorage.getItem(savedWordsKey())??"[]")}catch{return []}
 }
 export function wordTranslation(word:string,lang:number){
  if(lang===1)return word
@@ -61,7 +62,7 @@ function Word({value}:{value:string}){
     <header><strong lang="en">{value}</strong><button type="button" className="icy-pill" onClick={()=>popup.current?.hidePopover()} aria-label={t("Закрыть","Close","Жабу")}>×</button></header>
     <p>{translation??t("Перевод пока недоступен","Translation unavailable","Аудармасы әзірге қолжетімсіз")}</p>
     <button type="button" className="icy-pill" disabled={saved} onClick={()=>{
-     try{localStorage.setItem(key,JSON.stringify([...new Set([...savedWords(),word])])) ;setSaved(true)}catch{}
+     try{localStorage.setItem(savedWordsKey(),JSON.stringify([...new Set([...savedWords(),word])])) ;setSaved(true)}catch{}
     }}>{saved?t("В словаре","In vocabulary","Сөздікте"):t("Добавить в словарь","Add to vocabulary","Сөздікке қосу")}</button>
   </div></>
 }

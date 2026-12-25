@@ -1,7 +1,9 @@
 import {createContext,useContext,useState,useEffect} from "react"
 import {flushSync} from "react-dom"
-import {Globe,Sun,Moon,Bell,UserRound} from "lucide-react"
+import {Globe,Sun,Moon,Bell,UserRound,Settings} from "lucide-react"
 const words:Record<string,string[]>={
+ "Назад":["Back","Артқа"],
+ "Настройки":["Settings","Баптаулар"],"Язык интерфейса":["Interface language","Интерфейс тілі"],
  "База знаний":["Knowledge base","Білім қоры"],
  "Награда получена":["Reward claimed","Сыйлық алынды"],"Отметить демоурок":["Mark demo lesson complete","Демосабақты белгілеу"],
  "Тёмная":["Dark","Қараңғы"],"Светлая":["Light","Жарық"],"Уведомления":["Notifications","Хабарландырулар"],
@@ -27,6 +29,7 @@ const words:Record<string,string[]>={
  "Закрыть":["Close","Жабу"],"Открыть":["Open","Ашу"]
 }
 const languages=["ru","en","kk"]
+export const LanguageControl=createContext({language:0,setLanguage:(_i:number)=>{}})
 export const Lang=createContext(0)
 export function useText(){
   const i=useContext(Lang)
@@ -41,54 +44,22 @@ export function LanguageProvider({children}:{children:React.ReactNode}){
     try{localStorage.setItem("berg-lang",languages[i])}catch{}
   },[i])
   return <Lang.Provider value={i}>
-    {children}
-    <Tools language={i} setLanguage={set}/>
+    <LanguageControl.Provider value={{language:i,setLanguage:set}}>{children}</LanguageControl.Provider>
   </Lang.Provider>
 }
 
-function Tools({language,setLanguage}:{language:number;setLanguage:(i:number)=>void}){
+export function NavigationSettings({onSettings,active}:{onSettings:()=>void;active:boolean}){
+ const {language,setLanguage}=useContext(LanguageControl)
  const t=useText()
- const [dark,setDark]=useState(()=>{
-   try{return localStorage.getItem("isee-theme")==="dark"}catch{return false}
- })
  useEffect(()=>{
-   document.documentElement.dataset.theme=dark?"dark":"light"
-   try{localStorage.setItem("isee-theme",dark?"dark":"light")}catch{}
- },[dark])
- function toggleTheme(event:React.MouseEvent<HTMLButtonElement>){
-   const root=document.documentElement
-   if(!document.startViewTransition||matchMedia("(prefers-reduced-motion: reduce)").matches){
-     setDark(value=>!value)
-     return
-   }
-   if(root.hasAttribute("data-theme-transition"))return
-   const rect=event.currentTarget.getBoundingClientRect()
-   const x=rect.left+rect.width/2,y=rect.top+rect.height/2
-   root.style.setProperty("--theme-x",x+"px")
-   root.style.setProperty("--theme-y",y+"px")
-   root.style.setProperty("--theme-radius",Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+"px")
-   root.setAttribute("data-theme-transition","")
-   const transition=document.startViewTransition(()=>{
-     flushSync(()=>setDark(!dark))
-     root.dataset.theme=dark?"light":"dark"
-   })
-   void transition.finished.catch(()=>{}).finally(()=>root.removeAttribute("data-theme-transition"))
- }
- return <div className="utilities">
-   <button className="theme-slide" role="switch" aria-label={t("Тёмная")} aria-checked={dark} onClick={toggleTheme}>
-     <span><Moon/></span>
-     <span><Sun/></span>
-   </button>
-   <button className="language-trigger" aria-label={t("Язык")+": "+["Русский","English","Қазақша"][language]} popoverTarget="site-languages"><Globe aria-hidden="true"/><span>{["RU","EN","ҚАЗ"][language]}</span></button>
-   <button aria-label={t("Уведомления")} popoverTarget="alerts"><Bell/></button>
-   <button aria-label={t("Личный кабинет")} popoverTarget="profile"><UserRound/></button>
-   <section id="site-languages" popover="auto" aria-label={t("Язык")}>
-     {["Русский","English","Қазақша"].map((name,i)=><button key={name} lang={languages[i]} aria-pressed={language===i} onClick={event=>{
-       setLanguage(i)
-       event.currentTarget.closest("section")?.hidePopover()
-     }}>{name}</button>)}
-   </section>
-   <section id="alerts" popover="auto"><b>{t("Уведомления")}</b><p>{t("Новых уведомлений нет")}</p></section>
-   <section id="profile" popover="auto"><b>{t("Личный кабинет")}</b><p>{t("Демо-профиль")}</p></section>
+   document.documentElement.dataset.theme="light"
+   try{localStorage.setItem("isee-theme","light")}catch{}
+ },[])
+ return <div className="rail-settings">
+   <button className="rail-settings-trigger" aria-current={active?"page":undefined} aria-label={t("Настройки")} onClick={onSettings}><span className="disc"><Settings size={20}/></span><span className="item-name">{t("Настройки")}</span></button>
  </div>
+}
+export function SettingsPage({onBack}:{onBack:()=>void}){
+ const t=useText(),{language,setLanguage}=useContext(LanguageControl)
+ return <main className="desk settings-page"><button className="icy-pill" onClick={onBack}>← {t("Назад")}</button><h1>{t("Настройки")}</h1><section className="settings-panel"><h2>{t("Язык интерфейса")}</h2><div className="settings-languages">{["Русский","English","Қазақша"].map((name,i)=><button key={name} lang={languages[i]} aria-pressed={language===i} onClick={()=>setLanguage(i)}>{name}<span aria-hidden="true">{language===i?"✓":""}</span></button>)}</div></section></main>
 }

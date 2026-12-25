@@ -1,0 +1,78 @@
+.mobile-reading-switch{display:none}
+@media (max-width:760px){
+ html,body,#root{width:100%;min-width:0;height:100%;margin:0}
+ :root body .start.with-rail,:root body .start.with-rail:has(aside[data-open=false]),:root body .start.with-rail:has(.is-reading){position:relative;display:block;top:0;width:100%;height:100dvh;min-height:0;margin:0!important;overflow:hidden}
+ :root body #root:has(.start.with-rail):before{display:none}
+ :root body .with-rail .rail.rail{position:fixed;z-index:90;inset:auto 0 0 0;display:block;width:100%;height:calc(64px + env(safe-area-inset-bottom,0px));max-height:none;margin:0;padding:0 6px env(safe-area-inset-bottom,0px);border:0;border-top:1px solid #e6ecf5;border-radius:0;background:#fff!important;box-shadow:0 -4px 20px #1a3b6b0d!important;overflow:visible}
+ :root body .rail.rail header,:root body .rail.rail .cutout,:root body .rail.rail:before,:root body .rail.rail:after{display:none}
+ :root body .rail.rail nav,:root body .rail.rail[data-open=true] nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:0;height:64px;align-items:center}
+ :root body .rail.rail nav button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;min-width:0;width:100%;height:54px;padding:4px 1px;border-radius:13px;font-size:10px;line-height:1.1}
+ :root body .rail.rail nav button:disabled{display:none}
+ :root body .rail.rail .disc{display:grid;place-items:center;flex:none;width:24px;height:24px;background:transparent!important}
+ :root body .rail.rail .disc svg{width:20px;height:20px}
+ :root body .rail.rail .item-name{display:block;font-size:10px;line-height:1.15;white-space:nowrap}
+ :root body .start.with-rail:has(:is(.test-session,.game-session))>.rail{display:none!important}
+ :root body .start.with-rail>.desk:not(.test-session):not(.game-session){position:absolute;inset:0 0 calc(64px + env(safe-area-inset-bottom,0px));width:100%;height:auto;min-width:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+ /* Home: an easy vertical flow, with the full card below the task list. */
+ :root body .desk.new-home{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto max-content max-content;grid-auto-rows:auto;align-content:start;gap:12px;padding:12px 12px 20px;overflow-x:hidden;overflow-y:auto}
+ :root body .new-home>.nh-exam{grid-column:1;grid-row:1;min-height:190px;padding:18px;border-radius:22px}
+ :root body .new-home>.nh-greeting{grid-column:1;grid-row:2;height:190px;padding:0 12px;border-radius:22px}
+ :root body .new-home>.nh-plan{grid-column:1;grid-row:3;min-height:max-content;height:auto;padding:17px;border-radius:22px;overflow:visible}
+ :root body .new-home>.nh-calendar{grid-column:1;grid-row:4;height:auto;min-height:340px;padding:16px;border-radius:22px}
+ :root body .new-home .nh-exam-title h2{font-size:clamp(19px,5.1vw,25px);line-height:1.25;overflow-wrap:anywhere}
+ .nh-score-values strong{font-size:clamp(26px,7vw,34px)}.nh-score-values>div:last-child strong{font-size:clamp(31px,8vw,40px)}
+ .nh-score-dates{font-size:11px}
+ .nh-plan>header{display:flex;flex-direction:row;align-items:center;gap:8px;min-height:0;margin-bottom:12px}.nh-plan>header>span{font-size:10px;white-space:nowrap}.nh-plan>header>span svg{width:13px}
+ :root body .new-home .nh-plan>header h2{font-size:clamp(18px,4.7vw,22px)}
+ .nh-plan-content{height:auto;display:flex;flex-direction:column;gap:10px}.nh-tasklist{height:auto;gap:4px}.nh-tasklist>button{flex:none;min-height:54px;padding:7px 8px;gap:9px}.nh-task-icon{width:38px;height:38px}.nh-task-icon svg{width:23px;height:23px}.nh-tasklist b{font-size:14px}.nh-tasklist small{font-size:11px}.nh-task-number{font-size:13px}
+ .nh-plan-content>.nh-deck{display:block;align-self:stretch;width:100%;height:270px;max-height:none;margin:0}
+ .nh-deck>.nh-deck-card{inset:7px 35px 20px 7px}.nh-deck-card .nh-card-content{padding:18px}.nh-deck-card .nh-card-content h3{font-size:23px}.nh-card-description{font-size:13px;max-width:90%}.nh-deck-card .nh-card-content p{font-size:13px}.nh-deck-card .nh-large-icon{width:32px;top:15px;right:15px}
+ :root body .new-home>.nh-calendar .nh-week-grid{flex:0 0 70px;gap:4px}:root body .new-home>.nh-calendar .nh-week-grid>button{font-size:17px}.nh-progress-row{min-height:65px}
+ /* Catalogues scroll naturally instead of squeezing four tiles into a fixed frame. */
+ :root body .start.with-rail>.desk.tests{padding:20px 14px 24px;overflow:auto}
+ :root body .tests-wrap{height:auto;min-height:0;display:flex;flex-direction:column}
+ :root body .test-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;flex:none;gap:12px}
+ :root body .desk.tests .test-card{min-height:210px;padding:20px;border-radius:22px}
+ :root body .desk.tests .test-card h2{font-size:clamp(24px,6.8vw,32px)}
+ :root body .desk.tests .test-card>p{font-size:14px;max-width:75%}
+ :root body .desk.tests .test-card>button{font-size:14px;padding:11px 16px}
+ :root body .desk.tests .test-card>small{position:absolute;top:24px;right:22px;font-size:11px}
+ .test-years{flex-wrap:wrap}.test-years button{min-height:42px}
+ :root body .desk.runner-library{padding:20px 14px 24px;overflow:auto}
+ :root body .runner-library .runner-catalog{display:grid;grid-template-columns:1fr;grid-template-rows:minmax(380px,auto);flex:none}
+ :root body .runner-library .racing-catalog-card{min-height:380px;padding:24px;align-items:flex-start}
+ .racing-banner-copy{width:100%;height:auto}:root body .runner-library .racing-banner-copy h2{font-size:clamp(31px,9vw,42px);white-space:normal;margin-bottom:12px}:root body .runner-library .racing-banner-copy p{font-size:17px;max-width:75%;line-height:1.3}:root body .runner-library .racing-banner-copy button{font-size:17px;margin-top:18px;padding:10px 19px}
+ .racing-banner-art{height:58%;width:72%;right:-4%;bottom:0}
+ :root body .desk.vocab-page{padding:22px 14px 24px}.vocab-top{gap:12px;margin-bottom:18px}.vocab-top h1{font-size:32px}.vocab-actions{gap:8px}.vocab-actions button{min-height:46px;padding:10px;font-size:12px}.vocab-panel{padding:18px 14px}.vocab-item{min-height:58px}.vocab-modal{padding:20px}.vocab-modal input,.vocab-modal textarea{font-size:16px}
+ /* Registration scrolls when the on-screen keyboard reduces usable height. */
+ .register-screen{overflow-y:auto;overscroll-behavior:contain}.register-content{min-height:calc(100dvh - 61px);overflow:hidden}.register-copy input,.register-copy select{font-size:16px}.register-figure{width:min(145vw,110vh)}
+ /* Reading shows one independently scrollable pane at a time. */
+ :root body .desk.reading-workspace{inset:0!important;height:100dvh;min-height:0;overflow:hidden;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+ :root body .reading-workspace .reading-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;margin:0 0 8px}
+ :root body .reading-workspace .reading-top>button{grid-column:1;grid-row:1;padding:8px 11px;font-size:12px}
+ :root body .reading-workspace .reading-title{grid-column:1/-1;grid-row:2;order:initial;min-width:0}
+ :root body .reading-workspace .reading-title h1{font-size:18px;line-height:1.2}.reading-title p{font-size:12px;margin-top:3px}
+ :root body .reading-workspace .reading-status{grid-column:2;grid-row:1;justify-self:end;margin:0;padding:7px 10px;gap:8px}.reading-status>span{font-size:11px}:root body .reading-workspace .reading-timer{font-size:17px;padding-right:8px}
+ :root body .reading-workspace nav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0 0 8px;scrollbar-width:none}:root body .reading-workspace nav button{flex:none;white-space:nowrap;font-size:11px;padding:8px 11px}
+ .mobile-reading-switch{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0 0 8px;padding:4px;border-radius:14px;background:#dfeafa;flex-shrink:0}
+ :root body .reading-workspace .mobile-reading-switch button{min-height:37px;border:0;border-radius:11px;background:transparent;color:#5a6c88;padding:7px;font-size:13px}
+ :root body .reading-workspace .mobile-reading-switch button[aria-pressed=true]{background:white;color:#1d5ff2;box-shadow:0 2px 6px #19396b12}
+ :root body .reading-workspace .reading-columns{display:block;flex:1;min-height:0;overflow:hidden}
+ :root body .reading-workspace .reading-columns>section{height:100%;max-height:none;min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px;border-radius:18px}
+ :root body .reading-workspace .reading-columns[data-mobile-pane="passage"]>.reading-question-panel,:root body .reading-workspace .reading-columns[data-mobile-pane="questions"]>.reading-passage{display:none}
+ :root body .reading-workspace .listening-columns>.reading-passage{display:none}
+ :root body .reading-workspace .reading-passage pre,.question-copy{font-size:15px;line-height:1.65}
+ :root body .reading-workspace .inline-answer input,:root body .reading-workspace .inline-answer select{font-size:16px;height:38px}
+ :root body .reading-workspace footer{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding:8px;border-radius:16px}
+ .reading-question-nav{flex-basis:100%;gap:5px;scrollbar-width:none}:root body .reading-question-nav button{min-width:35px;min-height:36px;padding:5px}
+ :root body .reading-workspace footer>button{flex:1;font-size:11px;padding:9px 5px}
+ :root body .reading-workspace .listening-player{padding:10px 12px;margin:0 0 8px;border-radius:16px}.listening-player audio{height:36px;margin:6px 0}.listening-player p{font-size:10px;line-height:1.25}
+ :root body .reading-workspace .reading-results{height:auto;flex:1;padding:18px;overflow:auto}
+ :root body .desk.reading:not(.test-session){padding:18px 14px 24px}:root body .reading-start{margin:18px auto;padding:22px}.reading-start h1{font-size:28px}.reading-start p{font-size:14px;line-height:1.5}
+ :root body .desk.writing.test-session,:root body .desk.speaking.test-session{overflow-y:auto;overflow-x:hidden;height:100dvh;min-height:0;padding:14px 12px calc(20px + env(safe-area-inset-bottom,0px))}
+ .writing-columns{display:grid;grid-template-columns:1fr;gap:12px}.writing-columns>section{max-height:none;padding:17px}.writing textarea{min-height:240px;font-size:16px}.writing-figure{max-width:100%;height:auto}
+ .speaking.test-session .speaking-card{padding:16px 12px;min-height:0}.speaking.test-session .speaking-card>pre{font-size:19px;line-height:1.35}.speaking.test-session .voice-conversation{height:clamp(270px,48vh,400px)}.speaking.test-session .voice-conversation .speaking-companion img{width:100%;height:100%;object-fit:contain}.speaking.test-session .speaking-questions{gap:5px}
+ :root body .desk.game-session.vocab-game{padding:14px 12px calc(14px + env(safe-area-inset-bottom,0px));min-height:0;overflow:auto}.vg-shell{min-height:100%}.vg-body{padding:14px 0}.vg-heading{margin-bottom:14px}.vg-card{padding:18px}.vg-options button,.vg-pairs button{min-height:46px}.vg-form input{font-size:16px}
+ :root body .desk.game-session.speak-racing{height:100dvh;overflow-y:auto;overflow-x:hidden}.sr-header{padding:10px 12px;gap:8px}.sr-brand{font-size:21px}.sr-brand h1{font-size:17px}.sr-actions button{width:40px;height:40px}.sr-hud>span{padding:8px 6px}.sr-layout{padding:8px;gap:10px}.sr-circuit{height:clamp(330px,52vh,480px);min-height:330px}.sr-topic{padding:18px}.sr-topic ul{grid-template-columns:1fr}.sr-overlay>div{max-width:100%;padding:20px}.sr-overlay h2{font-size:30px}.sr-overlay p{font-size:13px}.sr-track-caption{max-width:90%;white-space:normal;text-align:center}
+}
+@media(max-width:360px){:root body .new-home>.nh-exam{min-height:205px}.nh-plan>header{align-items:flex-start}.nh-plan>header>span{font-size:9px}.vocab-actions{flex-direction:column}.vocab-actions button{width:100%}.sr-hud>span{font-size:10px}.sr-hud b{font-size:16px}.reading-status>span{font-size:10px}}

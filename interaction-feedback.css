@@ -1,0 +1,21 @@
+/* Visible pointer feedback without changing text metrics or selected states. */
+@media (hover:hover) and (pointer:fine) {
+  :root:root:root:root body button:not(:disabled):not(.lookup-word):not([aria-current]):not([aria-pressed=true]):not([aria-checked=true]):hover {
+    background-image:linear-gradient(#64748b14,#64748b14)!important;
+    text-shadow:.25px 0 currentColor;
+  }
+  :root:root:root:root body .icy-pill:not(:disabled):hover {
+    background-color:color-mix(in srgb,var(--lg-secondary) 10%,var(--lg-paper))!important;
+  }
+  :root:root:root:root body .desk.tests .test-card {
+    transition:transform 180ms var(--lg-ease),box-shadow 180ms ease,border-color 180ms ease;
+  }
+  :root:root:root:root body .desk.tests .test-card:is(:hover,:focus-within) {
+    transform:translateY(-2px) scale(1.012);
+    border-color:color-mix(in srgb,var(--lg-secondary) 27%,var(--lg-paper))!important;
+    box-shadow:0 12px 30px #203b611a,inset 0 1px 0 var(--lg-rim)!important;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  :root:root:root:root body .desk.tests .test-card:is(:hover,:focus-within) {transform:none;}
+}

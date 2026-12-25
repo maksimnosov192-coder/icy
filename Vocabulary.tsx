@@ -1,41 +1,24 @@
-import WordHelp,{savedWords,wordTranslation} from "./WordHelp"
-import {useState,useContext} from "react"
-import {Search} from "lucide-react"
-import {Lang,useText} from "./language"
-import "./vocabulary.css"
-
-const words = [
- ["sustainable","устойчивый","səˈsteɪnəbl",80],
- ["evidence","доказательство","ˈevɪdəns",100],
- ["mitigate","смягчать","ˈmɪtɪɡeɪt",35],
- ["significant","значительный","sɪɡˈnɪfɪkənt",65],
- ["approach","подход","əˈprəʊtʃ",100],
- ["outcome","результат","ˈaʊtkʌm",45],
- ["inevitable","неизбежный","ɪnˈevɪtəbl",20],
- ["assess","оценивать","əˈses",75],
- ["benefit","польза","ˈbenɪfɪt",90],
- ["gradually","постепенно","ˈɡrædʒuəli",55]
-] as const
+import {Lang} from './language'
+import {useState,useEffect,useContext} from 'react'
+import {BookOpen,Plus,Search,Sparkles,X} from 'lucide-react'
+import VocabGame from './VocabGame'
+import {allEntries,readProgress,saveEntry,type VocabEntry} from './vocab-store'
+import './vocabulary.css'
+const blank:VocabEntry={word:'',translation:'',example:'',phrase:''}
 export default function Vocabulary(){
- const t=useText(), lang=useContext(Lang)
- const [q,setQ]=useState("")
- const [filter,setFilter]=useState(0)
- const added=savedWords().filter(word=>!words.some(([existing])=>existing===word))
- const entries:[string,string,string,number][]=words.map(([word,ru,ipa,percent])=>[word,lang===0?ru:wordTranslation(word,lang)??"—",ipa,percent])
- for(const word of added)entries.push([word,wordTranslation(word,lang)??"—","",0])
- const list=entries.filter(([w,r,,p])=>(w+" "+r).includes(q.trim().toLowerCase())&&(!filter||(filter===1?p<100:p===100)))
- const [all,learning,done,search,word,translation,ipa,progress,empty]=[
- ["Все","Учу","Выучено","Найти слово или перевод","Слово","Перевод","Транскрипция","Прогресс","Ничего не найдено"],
- ["All","Learning","Learned","Find a word or translation","Word","Translation","Transcription","Progress","No matches"],
- ["Барлығы","Үйреніп жүрмін","Меңгердім","Сөзді немесе аударманы іздеу","Сөз","Аударма","Транскрипция","Үлгерім","Ештеңе табылмады"]
- ][lang]
- return <main className="desk"><div className="board vocab">
- <header><h1>{t("Словарь")} <small>{entries.length}</small></h1></header>
- <section>
- <div className="vtools"><label><Search size={17}/><input type="search" aria-label={search} placeholder={search} value={q} onChange={e=>setQ(e.target.value)}/></label>
- <div>{[all,learning,done].map((s,i)=><button key={s} aria-pressed={filter===i} onClick={()=>setFilter(i)}>{s}</button>)}</div></div>
- <div className="vrow vhead"><span>{word}</span><span>{translation}</span><span>{ipa}</span><span>{progress}</span></div>
- {list.map(([w,r,a,p])=><div className="vrow" key={w}><strong lang="en"><WordHelp text={w}/></strong><span>{r}</span><span>{a?"/"+a+"/":"—"}</span><b aria-label={progress+" "+p+"%"}><i><i style={{width:p+"%"}}/></i>{p}%</b></div>)}
- {!list.length&&<p role="status">{empty}</p>}
- </section></div></main>
+ const [entries,setEntries]=useState(allEntries),[q,setQ]=useState(''),[filter,setFilter]=useState(0),[form,setForm]=useState<VocabEntry|null>(null),[game,setGame]=useState(false),[notice,setNotice]=useState('')
+ const lang=useContext(Lang),[suggestion,setSuggestion]=useState(''),[lookup,setLookup]=useState('')
+ useEffect(()=>{
+  setSuggestion('');setLookup('');const word=form?.word.trim();if(!word||form?.translation)return;const controller=new AbortController();const timer=setTimeout(async()=>{setLookup(lang===2?'Аударма ізделуде…':'Ищем перевод…');try{const source=/[а-яәіңғүұқөһ]/i.test(word)?'kk':'en';const target=lang===2?'kk':'ru';const pair=source+'|'+target;if(source===target){setLookup('');return};const response=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(word)+'&langpair='+encodeURIComponent(pair),{signal:controller.signal});const data=await response.json();if(controller.signal.aborted)return;if(data.responseStatus!==200||!data.responseData?.translatedText)throw Error();setSuggestion(data.responseData.translatedText);setLookup('')}catch(error){if(!controller.signal.aborted)setLookup(lang===2?'Аударма қолжетімсіз. Қолмен енгізуге болады.':'Перевод недоступен. Можно ввести вручную.')}},500);return()=>{clearTimeout(timer);controller.abort()}
+ },[form?.word,form?.translation,lang])
+ const progress=readProgress(),ready=entries.filter(w=>w.translation),due=ready.filter(w=>!progress[w.word]||progress[w.word].nextReview<=Date.now()).length
+ const dueLabel=due%10===1&&due%100!==11?"слово":due%10>=2&&due%10<=4&&(due%100<12||due%100>14)?"слова":"слов"
+ const list=entries.filter(e=>normalize(e.word+' '+e.translation).includes(normalize(q))&&(!filter||(filter===1?(progress[e.word]?.confidence||0)<.8:(progress[e.word]?.confidence||0)>=.8)))
+ function normalize(s:string){return s.toLowerCase().trim()}
+ function start(){if(!ready.length){setNotice(entries.length?'Добавь перевод хотя бы к одному слову, чтобы начать тренировку.':'Добавь первое слово, чтобы начать тренировку.');return}setNotice('');setGame(true)}
+ if(game)return <VocabGame words={ready} onExit={()=>{setEntries(allEntries());setGame(false)}}/>
+ return <main className="desk vocab-page"><div className="vocab-shell"><header className="vocab-top"><div><h1>Словарь <small>{entries.length}</small></h1></div><div className="vocab-actions"><button className="vocab-add" onClick={()=>setForm({...blank})}><Plus size={19}/> Добавить слово</button><button className="vocab-review" onClick={start}><Sparkles size={18}/> {due?`Повторить ${due} ${dueLabel}`:"Повторить слова"}</button></div></header>
+ <section className="vocab-panel"><div className="vocab-intro"><div><h2>Мои слова</h2><p>{due?`К повторению: ${due}`:'Пока нет слов для обязательного повторения'}</p></div><span>{ready.length} с переводом</span></div>{notice&&<p className="vocab-notice" role="status">{notice}</p>}<div className="vtools"><label><Search size={17}/><input type="search" aria-label="Найти слово или перевод" placeholder="Найти слово или перевод" value={q} onChange={e=>setQ(e.target.value)}/></label><div>{['Все','Учу','Выучено'].map((s,i)=><button key={s} aria-pressed={filter===i} onClick={()=>setFilter(i)}>{s}</button>)}</div></div><div className="vocab-list">{list.map((entry,index)=>{const p=progress[entry.word],percent=Math.round((p?.confidence||0)*100);return <button key={entry.word} className="vocab-item" onClick={()=>setForm(entry)}><span className="vocab-word-number">{index+1}</span><span className="vocab-word"><strong lang="en">{entry.word}</strong><small>{entry.translation||'Добавь перевод'}</small>{entry.example&&<em>{entry.example}</em>}</span><span className="vocab-level"><b>{percent}%</b><i><i style={{width:percent+'%'}}/></i></span><span className="vocab-edit">Изменить</span></button>})}{!list.length&&<div className="vocab-empty"><BookOpen size={28}/><strong>{entries.length?'Ничего не найдено':'Здесь появятся твои слова'}</strong><p>{entries.length?'Попробуй изменить поиск или фильтр.':'Добавь слово вручную или сохрани его из теста.'}</p>{!entries.length&&<button onClick={()=>setForm({...blank})}>Добавить слово</button>}</div>}</div></section></div>
+ {form&&<div className="vocab-modal-bg" onClick={()=>setForm(null)}><form className="vocab-modal" role="dialog" aria-modal="true" aria-labelledby="vocab-form-title" onClick={e=>e.stopPropagation()} onSubmit={e=>{e.preventDefault();if(saveEntry(form)){setEntries(allEntries());setForm(null);setNotice('')}}}><header><div><h2 id="vocab-form-title">{entries.some(e=>e.word===form.word)?'Изменить слово':'Добавить слово'}</h2><p>Сохрани перевод и контекст для повторения.</p></div><button type="button" aria-label="Закрыть" onClick={()=>setForm(null)}><X/></button></header><label>Слово или выражение (английский / қазақша)<input required lang="en" readOnly={entries.some(e=>e.word===form.word)} value={form.word} onChange={e=>setForm({...form,word:e.target.value})} placeholder={lang===2?"Мысалы, evidence":"Например, evidence"}/></label>{lookup&&<p role="status">{lookup}</p>}{suggestion&&<button type="button" className="translation-suggestion" onClick={()=>setForm({...form,translation:suggestion})}>{lang===2?'Аударманы қосу':'Добавить перевод'}: {suggestion}</button>}<label>{lang===2?'Қазақша аудармасы':'Перевод на русский'}<input required value={form.translation} onChange={e=>setForm({...form,translation:e.target.value})} placeholder={lang===2?"дәлел":"доказательство"}/></label><label>Пример <small>необязательно</small><textarea rows={2} value={form.example} onChange={e=>setForm({...form,example:e.target.value})} placeholder="The evidence supports this conclusion."/></label><label>Устойчивое выражение <small>необязательно</small><input value={form.phrase} onChange={e=>setForm({...form,phrase:e.target.value})} placeholder="strong evidence"/></label><button className="vocab-review" type="submit">Сохранить слово</button></form></div>}
+ </main>
 }

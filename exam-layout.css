@@ -1,0 +1,57 @@
+/* Balanced header: equal side tracks keep the clock at the viewport centre. */
+:root:root:root:root body .reading-workspace .reading-top {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;min-height:48px;margin:0 0 10px;}
+.reading-heading-group {grid-column:1;display:flex;align-items:center;gap:12px;min-width:0;}
+:root:root:root:root body .reading-heading-group>.icy-pill {flex:none;min-height:40px;padding:10px 15px;white-space:nowrap;}
+:root:root:root:root body .reading-heading-group>.reading-skill-icon {width:44px;height:44px;border-radius:15px;}
+:root:root:root:root body .reading-heading-group>.reading-skill-icon svg {width:27px;height:27px;}
+:root:root:root:root body .reading-heading-group .reading-title h1 {font-size:22px;line-height:1.2;}
+:root:root:root:root body .reading-heading-group .reading-title p {margin-top:2px;font-size:12px;line-height:1.4;}
+:root:root:root:root body .reading-top>.reading-timer {grid-column:2;grid-row:1;justify-self:center;align-self:center;margin:0;font-size:28px;line-height:1.2;}
+.reading-header-actions {grid-column:3;grid-row:1;display:flex;align-items:center;justify-content:flex-end;gap:16px;min-width:0;}
+:root:root:root:root body .reading-header-actions .reading-status {flex:none;margin:0;padding:0;white-space:nowrap;}
+:root:root:root:root body .reading-header-actions .reading-status>span {font-size:13px;}
+:root:root:root:root body .reading-header-actions>.test-submit-top {min-height:40px;padding:10px 16px;font-size:13px;font-weight:500;white-space:nowrap;}
+/* Forty-four pixels for both question circles and the complete part control. */
+:root:root:root:root body .reading>.compact-test-toolbar {min-height:48px;margin:0 0 10px;}
+:root:root:root:root body .reading>.compact-test-toolbar.has-question-list {gap:16px;}
+:root:root:root:root body .compact-test-toolbar>.reading-question-nav {gap:6px;padding:2px!important;}
+:root:root:root:root body .compact-test-toolbar .reading-question-nav button {display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:1px solid var(--lg-line);border-radius:50%;background:var(--lg-glass);color:var(--lg-ink);box-shadow:0 2px 5px #18335208;font-size:14px;font-weight:500;}
+:root:root:root:root body .compact-test-toolbar .reading-question-nav button[aria-current=step] {border-color:var(--lg-blue);background:var(--lg-paper);color:var(--lg-blue);box-shadow:0 0 0 1px color-mix(in srgb,var(--lg-blue) 18%,transparent);}
+:root:root:root:root body .compact-test-toolbar .reading-question-nav button[data-answered=true] {background:color-mix(in srgb,var(--lg-secondary) 22%,var(--lg-paper));color:var(--lg-ink);}
+:root:root:root:root body .compact-test-toolbar .reading-question-nav button[data-answered=true][aria-current=step] {color:var(--lg-blue);}
+:root:root:root:root body .reading .compact-test-toolbar .part-segments {height:44px;padding:3px;gap:2px;border-radius:18px;}
+:root:root:root:root body .reading .compact-test-toolbar .part-segments>button {height:36px;min-height:36px;min-width:72px;padding:3px 10px!important;gap:1px;border-radius:14px;}
+:root:root:root:root body .reading .compact-test-toolbar .part-segments .test-progress-label {font-size:13px;line-height:1.15;}
+:root:root:root:root body .reading .compact-test-toolbar .part-segments button small {font-size:10px;line-height:1.1;}
+:root:root:root:root body .part-segments>.glass-nav-lens {border-radius:14px;}
+/* A blue selection and neutral hover are distinct states, as in the main menu. */
+:root:root:root:root body .question-type-menu>button[aria-checked=true] {background:color-mix(in srgb,var(--lg-blue) 9%,var(--lg-paper));color:var(--lg-blue);}
+:root:root:root:root body .question-type-menu>button[aria-checked=true] strong {color:var(--lg-blue);}
+:root:root:root:root body .question-type-menu>button[aria-checked=true] small {color:color-mix(in srgb,var(--lg-blue) 65%,var(--lg-secondary));}
+@media (hover:hover) {
+  :root:root:root:root body .question-type-menu>button:not([aria-checked=true]):hover {background:color-mix(in srgb,var(--lg-secondary) 9%,var(--lg-paper));color:var(--lg-ink);}
+  :root:root:root:root body .question-type-menu>button[aria-checked=true]:hover {background:color-mix(in srgb,var(--lg-blue) 9%,var(--lg-paper));color:var(--lg-blue);}
+  :root:root:root:root body .compact-test-toolbar .reading-question-nav button[aria-current=step]:hover {background:var(--lg-paper);color:var(--lg-blue);}
+  :root:root:root:root body .compact-test-toolbar .reading-question-nav button[data-answered=true]:hover {background:color-mix(in srgb,var(--lg-secondary) 22%,var(--lg-paper));}
+}
+@media (760px < width <= 1050px) {
+  :root:root:root:root body .reading-heading-group>.reading-skill-icon {display:none!important;}
+  :root:root:root:root body .reading-heading-group .reading-title h1 {font-size:20px;}
+  :root:root:root:root body .reading-header-actions {gap:10px;}
+  :root:root:root:root body .reading-header-actions>.test-submit-top {padding-inline:12px;font-size:12px;}
+}
+@media (width <= 760px) {
+  :root:root:root:root body .reading-workspace .reading-top {grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px 6px;margin-bottom:8px;}
+  .reading-heading-group,.reading-header-actions {display:contents;}
+  :root:root:root:root body .reading-heading-group>.icy-pill {grid-column:1;grid-row:1;justify-self:start;min-height:36px;padding:8px 10px;font-size:11px;}
+  :root:root:root:root body .reading-heading-group>.reading-skill-icon {display:none!important;}
+  :root:root:root:root body .reading-heading-group>.reading-title {grid-column:1/3;grid-row:2;min-width:0;}
+  :root:root:root:root body .reading-heading-group .reading-title h1 {font-size:18px;}
+  :root:root:root:root body .reading-heading-group .reading-title p {font-size:11px;}
+  :root:root:root:root body .reading-top>.reading-timer {grid-column:2;grid-row:1;font-size:24px;}
+  :root:root:root:root body .reading-header-actions>.reading-status {grid-column:3;grid-row:1;justify-self:end;}
+  :root:root:root:root body .reading-header-actions .reading-status>span {font-size:10px;}
+  :root:root:root:root body .reading-header-actions>.test-submit-top {grid-column:3;grid-row:2;justify-self:end;min-height:36px;padding:8px 10px;font-size:11px;}
+  :root:root:root:root body .reading>.compact-test-toolbar.has-question-list {gap:6px;}
+  :root:root:root:root body .reading .compact-test-toolbar .part-segments>button {min-width:64px;}
+}

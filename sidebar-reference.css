@@ -1,0 +1,255 @@
+/* Desktop navigation: the active slot opens into the page canvas. */
+@media (width > 760px) {
+  :root body .with-rail .rail.rail {
+    --rail-step: 56px;
+    --rail-curve: 24px;
+    border-right: 0;
+    overflow: auto;
+  }
+
+  :root body .with-rail .rail.rail header {
+    position: relative;
+    height: 80px;
+    padding-left: 23px;
+  }
+
+  :root body .with-rail .rail.rail nav {
+    margin: 0;
+    padding-inline: 20px 12px;
+    gap: 0;
+  }
+
+  :root body .with-rail .rail.rail nav button {
+    flex: none;
+    height: calc(var(--rail-step) - 14px);
+    margin-block: 7px;
+    padding-inline: 9px;
+    gap: 8px;
+    border-radius: 20px;
+    color: #3e5076 !important;
+  }
+
+  :root body .with-rail .rail.rail nav button[aria-current] {
+    background: transparent !important;
+    color: #fff !important;
+  }
+
+  :root body .with-rail .rail.rail nav button[aria-current] .item-name {
+    font-size: 15px;
+    font-weight: 750;
+  }
+
+  :root body .with-rail .rail.rail .cutout {
+    display: block;
+    inset: 0 0 auto 13px;
+    height: var(--rail-step);
+    border-radius: 28px 0 0 28px;
+    background: var(--icy-section-canvas) !important;
+    transform: translateY(calc(var(--active-index, 0) * var(--rail-step))) !important;
+    transition: transform 300ms cubic-bezier(.22,.78,.28,1.055);
+  }
+
+  :root body .with-rail .rail.rail .rail-selection {
+    position: absolute;
+    inset: 7px 12px 7px 7px;
+    background: #075df5;
+    border-radius: 20px;
+  }
+
+  :root body .with-rail .rail.rail .cutout::before,
+  :root body .with-rail .rail.rail .cutout::after {
+    mask-image: none;
+    width: var(--rail-curve);
+    height: var(--rail-curve);
+    background: radial-gradient(circle at 0 0, transparent calc(var(--rail-curve) - .5px), var(--icy-section-canvas) var(--rail-curve)) !important;
+  }
+
+  :root body .with-rail .rail.rail .cutout::after {
+    transform: none;
+    background: radial-gradient(circle at 0 100%, transparent calc(var(--rail-curve) - .5px), var(--icy-section-canvas) var(--rail-curve)) !important;
+  }
+
+  :root[data-theme=dark] body .with-rail .rail.rail nav button { color: #a7b6cd !important; }
+  :root[data-theme=dark] body .with-rail .rail.rail nav button[aria-current] { color: #fff !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root body .with-rail .rail.rail .cutout { transition: none; }
+  }
+}
+
+/* The phone bar uses the same moving selection, opening upward into the page. */
+@media (width <= 760px) {
+  :root body .with-rail .rail.rail {
+    --mobile-nav-circle: 56px;
+    --mobile-nav-notch: 72px;
+    --mobile-nav-curve: 15px;
+    border-top: 0;
+    box-shadow: none !important;
+  }
+
+  :root body .with-rail .rail.rail nav {
+    position: relative;
+    isolation: isolate;
+    gap: 0;
+  }
+
+  :root body .with-rail .rail.rail nav button {
+    z-index: 1;
+    justify-self: center;
+    width: var(--mobile-nav-circle);
+    height: var(--mobile-nav-circle);
+    border-radius: 50%;
+  }
+
+  :root body .with-rail .rail.rail nav button[aria-current] {
+    background: transparent !important;
+    color: #fff !important;
+  }
+
+  :root body .with-rail .rail.rail .cutout {
+    display: block;
+    position: absolute;
+    inset: 0 auto auto calc((var(--active-index, 0) + .5) * 25%);
+    width: var(--mobile-nav-notch);
+    height: 64px;
+    border-radius: 0 0 50% 50%;
+    transform: translateX(-50%) !important;
+    background: var(--icy-section-canvas) !important;
+    transition: left 300ms cubic-bezier(.22,.78,.28,1.055);
+  }
+
+  :root body .with-rail .rail.rail .rail-selection {
+    position: absolute;
+    inset: 4px auto auto 50%;
+    width: var(--mobile-nav-circle);
+    height: var(--mobile-nav-circle);
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: #075df5;
+  }
+
+  :root body .with-rail .rail.rail .cutout::before,
+  :root body .with-rail .rail.rail .cutout::after {
+    width: var(--mobile-nav-curve);
+    height: var(--mobile-nav-curve);
+    mask-image: none;
+    transform: none;
+  }
+
+  :root body .with-rail .rail.rail .cutout::before {
+    inset: 0 100% auto auto;
+    background: radial-gradient(circle at 0 100%, transparent 14.5px, var(--icy-section-canvas) 15px) !important;
+  }
+
+  :root body .with-rail .rail.rail .cutout::after {
+    inset: 0 auto auto 100%;
+    background: radial-gradient(circle at 100% 100%, transparent 14.5px, var(--icy-section-canvas) 15px) !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root body .with-rail .rail.rail .cutout { transition: none; }
+  }
+}
+
+/* The mask removes the navigation surface itself at the selected slot. */
+@property --rail-travel {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.rail-surface { display: none; }
+
+@supports (mask-composite: subtract) {
+  :root body:has(.start.with-rail) {
+    background: var(--icy-section-canvas) !important;
+  }
+
+  :root body .with-rail .rail.rail {
+    --rail-surface-color: #fff;
+    background: transparent !important;
+    transition: --rail-travel 300ms cubic-bezier(.22,.78,.28,1.055);
+  }
+
+  :root[data-theme=dark] body .with-rail .rail.rail {
+    --rail-surface-color: #162234;
+    background: transparent !important;
+  }
+
+  :root body .with-rail .rail.rail .rail-surface {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--rail-surface-color);
+    mask-repeat: no-repeat;
+    /* Subtract the union of the slot, its rounded end, and its two flared corners. */
+    mask-composite: subtract, add, add, add, add;
+  }
+
+  :root body .with-rail .rail.rail .cutout {
+    background: transparent !important;
+    transition: none;
+  }
+
+  :root body .with-rail .rail.rail .cutout::before,
+  :root body .with-rail .rail.rail .cutout::after { display: none; }
+
+  @media (width > 760px) {
+    :root body .with-rail .rail.rail {
+      --rail-travel: calc(var(--active-index, 0) * var(--rail-step));
+    }
+
+    :root body .with-rail .rail.rail .rail-surface {
+      --slot-top: calc(80px + var(--rail-travel));
+      min-height: calc(80px + 7 * var(--rail-step));
+      mask-image: linear-gradient(black, black), linear-gradient(black, black),
+        radial-gradient(circle at 41px calc(var(--slot-top) + 28px), black 27.5px, transparent 28px),
+        radial-gradient(circle at 0 0, transparent 23.5px, black 24px),
+        radial-gradient(circle at 0 100%, transparent 23.5px, black 24px);
+      mask-size: 100% 100%, calc(100% - 41px) 56px, 100% 100%, 24px 24px, 24px 24px;
+      mask-position: 0 0, right 0 top var(--slot-top), 0 0,
+        right 0 top calc(var(--slot-top) - 24px), right 0 top calc(var(--slot-top) + 56px);
+    }
+
+    :root body .with-rail .rail.rail .cutout {
+      transform: translateY(var(--rail-travel)) !important;
+    }
+  }
+
+  @media (width <= 760px) {
+    /* Keep the scrollport behind the rail, with clearance for the last item. */
+    :root body .start.with-rail > .desk:not(.test-session):not(.game-session) {
+      bottom: 0;
+      padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+    }
+
+    :root body .with-rail .rail.rail {
+      --rail-travel: calc((100vw - 12px) * (var(--active-index, 0) + .5) / 4 + 6px);
+      padding-inline: 0;
+    }
+
+    :root body .with-rail .rail.rail nav {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding-inline: 6px;
+    }
+
+    :root body .with-rail .rail.rail .rail-surface {
+      mask-image: linear-gradient(black, black),
+        linear-gradient(to right, transparent calc(var(--rail-travel) - 36px), black calc(var(--rail-travel) - 36px) calc(var(--rail-travel) + 36px), transparent calc(var(--rail-travel) + 36px)),
+        radial-gradient(circle at var(--rail-travel) 28px, black 35.5px, transparent 36px),
+        radial-gradient(circle at 0 100%, transparent 14.5px, black 15px),
+        radial-gradient(circle at 100% 100%, transparent 14.5px, black 15px);
+      mask-size: 100% 100%, 100% 28px, 100% 100%, 15px 15px, 15px 15px;
+      mask-position: 0 0, 0 0, 0 0,
+        calc(var(--rail-travel) - 51px) 0,
+        calc(var(--rail-travel) + 36px) 0;
+    }
+
+    :root body .with-rail .rail.rail .cutout { left: var(--rail-travel); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root body .with-rail .rail.rail { transition: none; }
+  }
+}

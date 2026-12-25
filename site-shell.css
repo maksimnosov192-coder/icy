@@ -1,0 +1,8 @@
+/* The content starts at the top; the former global controls are no longer shown. */
+:root body .utilities{display:none!important}
+:root body .start.with-rail .desk:not(.test-session):not(.game-session){top:0}
+:root body .start.with-rail .liquid{top:18px}
+:root body .start.with-rail .lessons{top:72px}
+:root body .rail.rail nav button{border-radius:14px}
+/* Section changes commit immediately, without staggered entrance delays. */
+@media(max-width:760px){:root body .start.with-rail .liquid{top:14px}:root body .start.with-rail .lessons{top:66px}}

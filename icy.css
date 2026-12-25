@@ -67,3 +67,4 @@
 }
 .icy-stage .icy-hero {align-self:end;margin-top:clamp(24px,5vh,56px)}
 @media(max-width:850px){.icy-stage .icy-hero{margin-top:20px}}
+.icy-new-character{display:block;width:100%;position:relative;aspect-ratio:3/2;container-type:inline-size}.icy-new-character>img{display:block;width:100%;height:100%;object-fit:contain}.icy-item-icon{display:grid;place-items:center;font-size:30px;background:#edf3ff}

@@ -1,6 +1,10 @@
-import mascot from "./speaking-mascot.json"
+import RecordingPlayer from "./components/ui/recording-player"
+import TestProgress from './components/ui/test-progress'
+import {useTestSession} from './TestSessionGuard'
+import mascot from "./graduate-mascot.json"
 import {useEffect,useRef,useState} from 'react'
-import {Mic,Square} from 'lucide-react'
+import {Mic,Square,Download} from 'lucide-react'
+import newData from './speaking-data-new.json'
 import data3 from './speaking-data-3.json'
 import data4 from './speaking-data-4.json'
 import TestWords from './TestWords'
@@ -8,22 +12,63 @@ import './reading.css'
 import './speaking.css'
 type Clip={id:string;blob:Blob;seconds:number}
 function db():Promise<IDBDatabase>{return new Promise((resolve,reject)=>{const r=indexedDB.open('icy-speaking-recordings',1);r.onupgradeneeded=()=>r.result.createObjectStore('clips',{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
-async function putClip(clip:Clip){const d=await db();await new Promise<void>((resolve,reject)=>{const t=d.transaction('clips','readwrite');t.objectStore('clips').put(clip);t.oncomplete=()=>resolve();t.onerror=()=>reject(t.error)});d.close()}
+async function putClip(clip:Clip){const d=await db();await new Promise<void>((resolve,reject)=>{const t=d.transaction('clips','readwrite');t.objectStore('clips').put(clip);t.oncomplete=()=>resolve();t.onerror=()=>reject(t.error)});d.close();window.dispatchEvent(new CustomEvent('icy-speaking-clips-updated',{detail:clip.id}))}
 async function getClip(id:string){const d=await db();const c=await new Promise<Clip|undefined>((resolve,reject)=>{const q=d.transaction('clips').objectStore('clips').get(id);q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)});d.close();return c}
+function clipName(id: string, mime: string) {
+ const subtype = mime.split(';')[0]
+ const extension = subtype === 'audio/mp4' ? 'm4a' : subtype === 'audio/ogg' ? 'ogg' : 'webm'
+ return id + '.' + extension
+}
+function DownloadableClip({id,label,question}:{id:string;label:string;question:string}) {
+ const [file,setFile]=useState<{url:string;name:string;seconds:number}|null>(null)
+ const [loading,setLoading]=useState(true),[error,setError]=useState(false)
+ useEffect(()=>{
+  let stopped=false,url='',generation=0
+  async function load(){
+   const version=++generation
+   try{
+    const clip=await getClip(id)
+    if(stopped||version!==generation)return
+    if(url)URL.revokeObjectURL(url)
+    url=clip?URL.createObjectURL(clip.blob):''
+    setFile(clip?{url,name:clipName(id,clip.blob.type),seconds:clip.seconds}:null)
+    setError(false)
+   }catch{if(!stopped)setError(true)}finally{if(!stopped)setLoading(false)}
+  }
+  const refresh=(event:Event)=>{if((event as CustomEvent<string>).detail===id)void load()}
+  window.addEventListener('icy-speaking-clips-updated',refresh);void load()
+  return()=>{stopped=true;window.removeEventListener('icy-speaking-clips-updated',refresh);if(url)URL.revokeObjectURL(url)}
+ },[id])
+ return <li className="speaking-answer-recording">
+  <div className="speaking-answer-heading"><strong>{label}</strong>{file&&<span>{Math.floor(file.seconds/60)}:{String(file.seconds%60).padStart(2,'0')}</span>}</div>
+  <p lang="en">{question}</p>
+  {file?<div className="speaking-answer-media"><RecordingPlayer src={file.url} seconds={file.seconds} label={'Запись: '+label}/><a href={file.url} download={file.name}><Download size={16}/>Скачать запись</a></div>:<small role="status">{loading?'Загружаем запись…':error?'Не удалось загрузить запись. Попробуй открыть результат ещё раз.':'Ответ не записан'}</small>}
+ </li>
+}
+function CompanionVideo(){
+ const video=useRef<HTMLVideoElement>(null)
+ const [failed,setFailed]=useState(false)
+ useEffect(()=>{
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  const update=()=>{if(reduced.matches)video.current?.pause();else void video.current?.play().catch(()=>{})}
+  update();reduced.addEventListener('change',update);return()=>reduced.removeEventListener('change',update)
+ },[])
+ return failed?<img src={mascot.image} alt="Айси"/>:<video ref={video} src="./icy-video/graduate.mp4" poster={mascot.image} muted loop playsInline preload="auto" onError={()=>setFailed(true)} aria-label="Айси слушает тебя"/>
+}
 function Recorder({id,onRecording}:{id:string;onRecording:(active:boolean)=>void}){
- const [recording,setRecording]=useState(false),[busy,setBusy]=useState(false),[seconds,setSeconds]=useState(0),[url,setUrl]=useState(''),[error,setError]=useState(''),[stored,setStored]=useState(false)
+ const [recording,setRecording]=useState(false),[busy,setBusy]=useState(false),[seconds,setSeconds]=useState(0),[url,setUrl]=useState(''),[error,setError]=useState('')
  const canvas=useRef<HTMLCanvasElement>(null),context=useRef<AudioContext|null>(null),frame=useRef(0),pending=useRef(false)
  const recorder=useRef<MediaRecorder|null>(null),stream=useRef<MediaStream|null>(null),alive=useRef(true),started=useRef(0),objectUrl=useRef('')
  function stop(){if(recorder.current?.state==='recording')recorder.current.stop()}
  function stopMeter(){cancelAnimationFrame(frame.current);if(context.current){void context.current.close().catch(()=>{});context.current=null}}
  function meter(source:MediaStream){
   try{const c=new AudioContext();context.current=c;void c.resume();const analyser=c.createAnalyser();analyser.fftSize=1024;c.createMediaStreamSource(source).connect(analyser);const values=new Uint8Array(analyser.fftSize)
-   const draw=()=>{const el=canvas.current;if(!el)return;const ctx=el.getContext('2d');if(!ctx)return;analyser.getByteFrequencyData(values);ctx.clearRect(0,0,el.width,el.height);ctx.lineWidth=7;ctx.strokeStyle='#174f83';ctx.lineCap='round';for(let bar=0;bar<31;bar++){const lo=Math.floor(bar*7),hi=lo+7;let total=0;for(let i=lo;i<hi;i++)total+=values[i];const amp=total/7/255;const height=4+amp*(el.height-10);const x=8+bar*(el.width-16)/30;ctx.beginPath();ctx.moveTo(x,el.height/2-height/2);ctx.lineTo(x,el.height/2+height/2);ctx.stroke();}frame.current=requestAnimationFrame(draw)};frame.current=requestAnimationFrame(draw)
+   const draw=()=>{const el=canvas.current;if(!el)return;const ctx=el.getContext('2d');if(!ctx)return;analyser.getByteFrequencyData(values);ctx.clearRect(0,0,el.width,el.height);ctx.lineWidth=4;ctx.strokeStyle='#6b8ebd';ctx.lineCap='round';for(let bar=0;bar<31;bar++){const lo=Math.floor(bar*7),hi=lo+7;let total=0;for(let i=lo;i<hi;i++)total+=values[i];const amp=total/7/255;const height=4+amp*(el.height-10);const x=8+bar*(el.width-16)/30;ctx.beginPath();ctx.moveTo(x,el.height/2-height/2);ctx.lineTo(x,el.height/2+height/2);ctx.stroke();}frame.current=requestAnimationFrame(draw)};frame.current=requestAnimationFrame(draw)
   }catch{setError('Запись работает, но отображение звуковой волны недоступно.')}
  }
  useEffect(()=>{onRecording(recording);return()=>onRecording(false)},[recording,onRecording])
  function show(clip:Clip){if(objectUrl.current)URL.revokeObjectURL(objectUrl.current);objectUrl.current=URL.createObjectURL(clip.blob);setUrl(objectUrl.current);setSeconds(clip.seconds)}
- useEffect(()=>{alive.current=true;getClip(id).then(c=>{if(c&&alive.current){show(c);setStored(true)}}).catch(()=>{});return()=>{alive.current=false;stopMeter();if(recorder.current?.state==='recording')recorder.current.stop();stream.current?.getTracks().forEach(t=>t.stop());if(objectUrl.current)URL.revokeObjectURL(objectUrl.current)}},[id])
+ useEffect(()=>{alive.current=true;getClip(id).then(c=>{if(c&&alive.current){show(c)}}).catch(()=>{});return()=>{alive.current=false;stopMeter();if(recorder.current?.state==='recording')recorder.current.stop();stream.current?.getTracks().forEach(t=>t.stop());if(objectUrl.current)URL.revokeObjectURL(objectUrl.current)}},[id])
  useEffect(()=>{if(!recording)return;const t=setInterval(()=>setSeconds(Math.floor((Date.now()-started.current)/1000)),250);return()=>clearInterval(t)},[recording])
  async function start(){
   if(pending.current||recorder.current?.state==='recording')return;pending.current=true;setError('');setBusy(true)
@@ -33,16 +78,30 @@ function Recorder({id,onRecording}:{id:string;onRecording:(active:boolean)=>void
    const mime=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'].find(t=>MediaRecorder.isTypeSupported(t))
    const r=new MediaRecorder(s,mime?{mimeType:mime}:undefined),chunks:Blob[]=[];recorder.current=r
    r.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)}
-   r.onstop=async()=>{stopMeter();s.getTracks().forEach(t=>t.stop());const clip={id,blob:new Blob(chunks,{type:r.mimeType||'audio/webm'}),seconds:Math.max(1,Math.round((Date.now()-started.current)/1000))};if(alive.current){setRecording(false);if(!clip.blob.size){setError('Запись пуста. Попробуй ещё раз.');return}show(clip);setStored(false)}try{if(clip.blob.size)await putClip(clip);if(alive.current)setStored(true)}catch{if(alive.current)setError('Не удалось сохранить запись в браузере. Она доступна для прослушивания, пока открыт этот вопрос.')}}
+   r.onstop=async()=>{stopMeter();s.getTracks().forEach(t=>t.stop());const clip={id,blob:new Blob(chunks,{type:r.mimeType||'audio/webm'}),seconds:Math.max(1,Math.round((Date.now()-started.current)/1000))};if(alive.current){setRecording(false);if(!clip.blob.size){setError('Запись пуста. Попробуй ещё раз.');return}show(clip)}try{if(clip.blob.size)await putClip(clip);}catch{if(alive.current)setError('Не удалось сохранить запись в браузере. Она доступна для прослушивания, пока открыт этот вопрос.')}}
    r.onerror=()=>{stopMeter();s.getTracks().forEach(t=>t.stop());if(alive.current){setRecording(false);setError('Ошибка записи. Проверь микрофон и попробуй снова.')}}
    started.current=Date.now();r.start();setSeconds(0);setRecording(true);meter(s)
   }catch(e){stream.current?.getTracks().forEach(t=>t.stop());setError(e instanceof DOMException&&e.name==='NotAllowedError'?'Нет доступа к микрофону. Разреши его для сайта в настройках браузера.':e instanceof Error?e.message:'Не удалось запустить микрофон.')}finally{pending.current=false;if(alive.current)setBusy(false)}
  }
- return <div className="speaking-recorder voice-conversation" data-recording={recording}><div className="speaking-companion"><img src={mascot.image} alt="Айси — собеседник для практики Speaking"/><p role="status">{busy?'Подключаем микрофон…':recording?'Идёт запись':'Готов слушать'}</p></div><div className="voice-wave"><canvas ref={canvas} width={600} height={72} aria-label="Звуковая волна микрофона"/><span role="timer">{String(Math.floor(seconds/60)).padStart(2,'0')}:{String(seconds%60).padStart(2,'0')}</span></div><div className="voice-controls">{!recording?<button className="voice-round voice-mic" disabled={busy} aria-label="Начать запись ответа" onClick={start}><Mic size={30}/></button>:<button className="voice-round voice-stop" aria-label="Остановить запись" onClick={stop}><Square size={25} fill="currentColor"/></button>}</div><p className="voice-label">{recording?'Остановить запись':url?'Записать ещё раз':'Записать ответ'}</p>{error&&<p role="alert">{error}</p>}{url&&!recording&&<div className="voice-playback"><audio controls src={url}/><small>{stored?'Ответ сохранён':'Сохраняем ответ…'}</small></div>}</div>
+ return <div className="speaking-recorder voice-conversation" data-recording={recording}>
+  <div className="speaking-companion"><CompanionVideo/><p role="status">{busy?'Подключаем микрофон…':recording?'Слушаю тебя':url?'Ответ записан':'Айси готов слушать'}</p></div>
+  <div className="voice-wave"><canvas ref={canvas} width={600} height={72} aria-label="Звуковая волна микрофона"/><span role="timer">{String(Math.floor(seconds/60)).padStart(2,'0')}:{String(seconds%60).padStart(2,'0')}</span></div>
+  <div className="voice-controls">{!recording?<button className="voice-action voice-mic" disabled={busy} onClick={start}><Mic size={19}/>{busy?'Подключаем…':url?'Записать ещё раз':'Начать разговор'}</button>:<button className="voice-action voice-stop" onClick={stop}><Square size={15} fill="currentColor"/>Остановить запись</button>}</div>
+  {error&&<p role="alert">{error}</p>}{url&&!recording&&<div className="voice-playback"><RecordingPlayer src={url} seconds={seconds} label="Прослушать свой ответ"/></div>}
+ </div>
 
 }
-export default function Speaking({test,back}:{test:number;back:()=>void}){
- const data=test===3?data3:data4
- const [started,start]=useState(false),[part,choose]=useState(0),[q,select]=useState(0),[activeVoice,setActiveVoice]=useState(false)
- return <main className={"desk reading speaking"+(started?" test-session":"")} data-voice-active={activeVoice}><header><button onClick={back}>← Speaking Tests</button><h1>Cambridge IELTS 21 · Speaking Test {test}</h1></header>{!started?<section className="reading-start"><small>ACADEMIC SPEAKING</small><h1>Speaking Test {test}</h1><p>3 части · 11 вопросов</p><p>Поговори с Айси: нажми на круглый микрофон и отвечай на вопрос. Когда закончишь, нажми стоп. При первом запуске разреши доступ к микрофону.</p><button onClick={()=>start(true)}>Начать тест</button></section>:<><nav aria-label="Части Speaking">{[0,1,2].map(i=><button key={i} aria-pressed={i===part} onClick={()=>{choose(i);select(0)}}>Part {i+1}</button>)}</nav><div className="speaking-card" data-voice-active={activeVoice}><div className="speaking-questions">{data[part].map((_,i)=><button key={i} aria-pressed={i===q} onClick={()=>select(i)}>Вопрос {i+1}</button>)}</div><h2>Part {part+1} · Question {q+1}</h2><pre><TestWords text={part===1?data[part][q]:data[part][q].replace(/\s+/g," ")}/></pre>{part===1&&<p className="speaking-hint">Подготовься в течение 1 минуты, затем говори 1–2 минуты.</p>}<Recorder onRecording={setActiveVoice} key={test+':'+part+':'+q} id={'icy-speaking-21-'+test+'-part-'+(part+1)+'-question-'+(q+1)}/><small>Записи хранятся локально. Автоматическая оценка Speaking пока недоступна.</small></div></>}</main>
+export default function Speaking({test,back,year=21}:{test:number;back:()=>void;year?:number}){
+ const data=(newData as Record<string,string[][]>)[year+'-'+test] || (test===3?data3:data4)
+ const sessionKey='icy-speaking-session-'+year+'-'+test
+ const [session,setSession]=useState(()=>{try{const value=JSON.parse(localStorage.getItem(sessionKey)||'null');if(value&&typeof value.started==='boolean')return {started:value.started,finished:!!value.finished,recordingId:typeof value.recordingId==='string'?value.recordingId:''}}catch{}return {started:false,finished:false,recordingId:''}})
+ const {started,finished}=session
+ const answerId=(partIndex:number,questionIndex:number)=>'icy-speaking-'+year+'-'+test+'-part-'+(partIndex+1)+'-question-'+(questionIndex+1)+(session.recordingId?'-'+session.recordingId:'')
+ const [part,choose]=useState(0),[q,select]=useState(0),[activeVoice,setActiveVoice]=useState(false)
+ useEffect(()=>{try{localStorage.setItem(sessionKey,JSON.stringify(session))}catch{}},[session,sessionKey])
+ const complete=()=>{const saved={...session,started:true,finished:true};try{localStorage.setItem(sessionKey,JSON.stringify(saved))}catch{}setSession(saved)}
+ const guard=useTestSession(started&&!finished,'Speaking Test '+test,complete)
+ return <main className={"desk reading speaking"+(started?" test-session":"")} data-voice-active={activeVoice}><header><button onClick={()=>guard.exit(back)}>← К тестам</button><h1>Cambridge IELTS {year} · Speaking Test {test}</h1>{started&&!finished&&<button className="test-submit-top" onClick={guard.finish}>Завершить тест</button>}</header>{!started?<section className="reading-start"><small>ACADEMIC SPEAKING</small><h1>Speaking Test {test}</h1><p>3 части · 11 вопросов</p><p>Нажми «Начать разговор» и ответь на вопрос вслух. Когда закончишь, останови запись. При первом запуске разреши доступ к микрофону.</p><button onClick={()=>setSession({started:true,finished:false,recordingId:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)})}>Начать тест</button></section>:finished?<section className="reading-results"><header className="exam-review-heading"><h2>Тест завершён</h2><button className="exam-review-retry" onClick={()=>{choose(0);select(0);setSession({started:false,finished:false,recordingId:''})}}>Пройти ещё раз</button></header><p>Здесь собраны твои ответы по частям и вопросам. Каждую запись можно прослушать и скачать.</p><div className="speaking-recording-results">
+ {data.map((questions,partIndex)=><section className="speaking-recording-part" key={partIndex}><h3>Часть {partIndex+1}</h3><ul>{questions.map((question,questionIndex)=><DownloadableClip key={answerId(partIndex,questionIndex)} id={answerId(partIndex,questionIndex)} label={'Вопрос '+(questionIndex+1)} question={question}/>)}</ul></section>)}
+ </div></section>:<><TestProgress label="Части Speaking" active={part} steps={[0,1,2].map(i=>({id:i,label:'Часть '+(i+1)}))} onSelect={i=>{choose(i);select(0)}}/><div className="speaking-card" data-voice-active={activeVoice}><div className="speaking-questions">{data[part].map((_,i)=><button key={i} aria-pressed={i===q} onClick={()=>select(i)}>Вопрос {i+1}</button>)}</div><h2>Часть {part+1} · Вопрос {q+1}</h2><pre><TestWords text={part===1?data[part][q]:data[part][q].replace(/\s+/g," ")}/></pre>{part===1&&<p className="speaking-hint">Подготовься в течение 1 минуты, затем говори 1–2 минуты.</p>}<Recorder onRecording={setActiveVoice} key={test+':'+part+':'+q} id={answerId(part,q)}/><small>Записи хранятся в этом браузере.</small></div></>}</main>
 }

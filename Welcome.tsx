@@ -1,7 +1,7 @@
 import {useContext,useEffect,useRef} from 'react'
 import {ArrowRight,Check} from 'lucide-react'
 import {Lang} from './language'
-import mascot from './speaking-mascot.json'
+import mascot from './graduate-mascot.json'
 import {initial,plan,today,skills,mins,topics} from './study-plan'
 import './welcome.css'
 export default function Welcome({leaving,enter,done}:{leaving:boolean;enter:()=>void;done:()=>void}){

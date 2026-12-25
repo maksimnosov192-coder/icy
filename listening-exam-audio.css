@@ -1,0 +1,8 @@
+.listening-exam-audio audio {display:none;}
+.listening-exam-audio:empty {display:none;}
+:root:root:root:root body .listening-exam-audio p {display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0 0;color:var(--lg-secondary);font-family:var(--font-ui);font-size:12px;line-height:1.4;}
+:root:root:root:root body .reading-workspace>.listening-exam-audio.is-active {position:absolute;top:24px;right:26px;max-width:230px;pointer-events:none;}
+@media (width <= 760px) {
+ :root:root:root:root body .reading-workspace>.listening-exam-audio.is-active {top:22px;right:12px;max-width:110px;}
+ :root:root:root:root body .listening-exam-audio p {font-size:10px;gap:5px;text-align:right;}
+}

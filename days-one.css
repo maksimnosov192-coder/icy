@@ -1,0 +1,41 @@
+/* Days One is distributed with its SIL Open Font License in /fonts/OFL.txt. */
+@font-face{font-family:'ICY Days One';src:url('/fonts/DaysOne-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'ICY Days Digits';src:url('/fonts/DaysOne-Regular.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap;unicode-range:U+0030-0039}
+/* A digits-only face lets numbers change while the surrounding text stays in the UI font. */
+:root body .new-home :where(*){font-family:'ICY Days Digits',var(--font-ui)}
+:root body .rail.rail header strong,
+:root body .new-home .nh-exam-title h2,
+:root body .new-home .nh-plan>header h2,
+:root body .new-home .nh-progress h2,
+:root body .new-home .nh-card-content h3,
+:root body .knowledge-heading h1,
+:root body .tests-wrap>header h1,
+:root body .game-library-heading h1,
+:root body .racing-banner-copy h2,
+:root body .vocab-top h1,
+:root body .study-board>header h1,
+:root body .study-board .buddy h2,
+:root body .skill-board>h1,
+:root body .calendar-board>h1{font-family:'ICY Days One',var(--font-ui);font-weight:400;letter-spacing:-.03em}
+:root body .new-home .nh-exam-title h2{font-size:clamp(19px,1.75vw,29px);line-height:1.2}
+:root body .new-home .nh-plan>header h2{font-size:clamp(19px,1.8vw,30px);line-height:1.2}
+:root body .new-home .nh-progress h2{font-size:clamp(18px,1.55vw,25px)}
+:root body .new-home .nh-card-content h3{font-size:clamp(18px,2vw,32px);line-height:1.12;max-width:100%;overflow-wrap:anywhere}
+:root body .new-home :is(.nh-current b,.nh-target strong,.nh-week-grid>button b,.nh-task-number,.nh-progress-row strong,.nh-card-content>small){font-weight:400}
+:root body :is(.skill-card-value b,.ring-caption b,.vocab-level b,.vg-summary-stats b,.dash-stats,.reading-timer,.racing-score strong){font-family:'ICY Days Digits',var(--font-ui)}
+@media(max-width:1000px){:root body .new-home .nh-exam-title h2{font-size:clamp(15px,1.7vw,21px)}:root body .new-home .nh-card-content h3{font-size:clamp(16px,2vw,23px)}}
+@media(max-width:760px){:root body .new-home .nh-exam-title h2{font-size:18px}:root body .new-home .nh-card-content h3{font-size:clamp(16px,3.8vw,22px)}:root body .new-home .nh-plan>header h2{font-size:18px}}
+:root body .new-home .nh-exam-title h2{font-size:clamp(24px,2.3vw,38px);line-height:1.25;padding-right:0;overflow:visible}
+@media(max-width:1000px){:root body .new-home .nh-exam-title h2{font-size:clamp(19px,2.2vw,27px)}}
+@media(max-width:760px){:root body .new-home .nh-exam-title h2{font-size:clamp(19px,4.7vw,25px)}}
+/* Quieter supporting information leaves the three exam scores as the focal point. */
+:root body .new-home .nh-plan>header h2,:root body .new-home .nh-progress h2{font-family:var(--font-ui);font-weight:700;letter-spacing:-.025em}
+:root body .new-home .nh-plan>header h2{font-size:clamp(20px,1.65vw,26px)}
+:root body .new-home .nh-progress h2{font-size:clamp(18px,1.4vw,22px)}
+:root body .new-home>.nh-calendar h3{font-family:var(--font-ui);font-size:clamp(16px,1.35vw,21px);font-weight:700;letter-spacing:-.02em}
+:root body .new-home>.nh-calendar .nh-week-grid>button{font-size:clamp(16px,1.5vw,22px);border-radius:12px}
+:root body .new-home>.nh-calendar .nh-week-grid>button b{font-family:var(--font-ui);font-weight:650}
+/* Calendar numerals use the same Days One face as the score. */
+:root body .new-home>.nh-calendar h3,:root body .new-home>.nh-calendar .nh-week-grid>button b{font-family:'ICY Days Digits',var(--font-ui)}
+/* Long names can wrap without being cut off in the exam card. */
+:root body .new-home .nh-exam-title h2{overflow-wrap:anywhere}
