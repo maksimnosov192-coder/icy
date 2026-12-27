@@ -21,7 +21,7 @@ export default function Sidebar({active,select}:{active:number;select:(id:number
       <GlassSelection instant value={active} selector="button[aria-current=page]"/>
       {menuOrder.map(index=>{
         const [title,Icon]=entries[index]
-        const pending=index===2||index===1||index===4||index===6
+        const pending=index===1||index===4||index===6
         return <button aria-label={t(title)} title={t(title)+(pending?" · "+t("Скоро"):"")} key={title} disabled={pending} aria-current={active===index?"page":undefined}
           onClick={()=>select(index)}>
           <span className="disc"><Icon size={19} strokeWidth={1.8}/></span><span className="item-name">{t(title)}</span>

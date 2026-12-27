@@ -20,6 +20,7 @@ import data2 from './reading-data-2.json'
 import data3 from './reading-data-3.json'
 import ListeningTranscript from './ListeningTranscript'
 import reviewData from './exam-review-data.json'
+import readingExplanations from './reading-explanations.json'
 import readingEmphasis from './reading-emphasis.json'
 import {reading19Test4Data,reading19Test4Rich} from './reading19Test4'
 import {questionGroups,questionTypes,type QuestionType} from './lib/questionGroups'
@@ -47,6 +48,7 @@ export default function Reading({back,test=4,listening=false,year=21,practiceTyp
  const audioRef=useRef<ExamAudioHandle>(null)
  const audioKey=storage+'-audio-full'
  const source: ReviewSource | undefined = (reviewData as Record<string, ReviewSource>)[section.toLowerCase()+'-'+year+'-'+test]
+ const readingReview=(readingExplanations as Record<string,{explanations:Record<string,string>;sources:{title:string;url:string}[]}>)[`reading-${year}-${test}`]
  const emphasis=(readingEmphasis as Record<string,string[]>)[year+'-'+test]
  const bounds=listening?[0,10,20,30,40]:[0,13,26,40]
  const questionsByPart=data.parts.map((item,index)=>{
@@ -60,7 +62,7 @@ export default function Reading({back,test=4,listening=false,year=21,practiceTyp
  const [part,setPart]=useState(availableParts[0]??0)
  const rich=richParts?.[part]
  const [pickedAnswer,setPickedAnswer]=useState<PickedAnswer>(null)
- const [showTranscript,setShowTranscript]=useState(false)
+ const [showTranscript,setShowTranscript]=useState(true)
  const [focused,setFocused]=useState(0)
  const [mobilePane,setMobilePane]=useState<"passage"|"questions">("passage")
  const [reviewFilter,setReviewFilter]=useState<"all"|"wrong"|"skipped">("all")
@@ -125,7 +127,7 @@ export default function Reading({back,test=4,listening=false,year=21,practiceTyp
   <header className="exam-review-summary">
    <div className="exam-review-heading">
     <div><p>{expired?'Время вышло':'Тест завершён'}</p><h2>Результат</h2><strong className="review-score">{correctCount}<small> / {review.length}</small></strong></div>
-    <button className="exam-review-retry" onClick={()=>{setAttempt({answers:[],deadline:null,finished:false});setPart(availableParts[0]??0);setMobilePane('passage');setReviewFilter('all');setShowTranscript(false);setFocused(0);try{localStorage.removeItem(audioKey)}catch{}}}>Пройти ещё раз</button>
+    <button className="exam-review-retry" onClick={()=>{setAttempt({answers:[],deadline:null,finished:false});setPart(availableParts[0]??0);setMobilePane('passage');setReviewFilter('all');setShowTranscript(true);setFocused(0);try{localStorage.removeItem(audioKey)}catch{}}}>Пройти ещё раз</button>
    </div>
    <div className="exam-review-stats">
     <span><b>{correctCount}</b> Верно</span>
@@ -146,9 +148,9 @@ export default function Reading({back,test=4,listening=false,year=21,practiceTyp
    <div className="review-answer-pair"><span>Твой ответ</span><span lang={answer?'en':undefined}>{answer||'Нет ответа'}</span></div>
    <div className="review-answer-pair is-correct-answer"><span>Правильный ответ</span><strong lang="en">{key.replaceAll('|',' / ')}</strong></div>
    {!listening&&<AnswerExplanation question={index+1} answer={key.replaceAll('|',' / ')}>
-    {source?.explanations[index+1]
-     ? <blockquote lang="en">{source.explanations[index+1]}</blockquote>
-     : <p>Для этого вопроса пока нет сверенного объяснения.</p>}
+    {readingReview?.explanations[index+1]
+     ? <><p lang="ru">{readingReview.explanations[index+1]}</p><div className="reading-review-sources">{readingReview.sources.map(item=><a key={item.url} href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a>)}</div></>
+     : source?.explanations[index+1]?<blockquote lang="en">{source.explanations[index+1]}</blockquote>:<p>Для этого вопроса пока нет сверенного объяснения.</p>}
    </AnswerExplanation>}
   </article>)}
  </section>:<><TestProgress leading={<div className="reading-question-nav" role="group" aria-label="Номера вопросов">{questionsByPart[part].map(n=>{return <button key={n} aria-label={'К вопросу '+(n+1)+(answers[n]?.trim()?' — ответ заполнен':'')} aria-current={focused===n?'step':undefined} data-answered={Boolean(answers[n]?.trim())} onClick={()=>{setFocused(n);if(!listening)setMobilePane('questions');requestAnimationFrame(()=>{const el=document.getElementById('question-'+(n+1));el?.scrollIntoView({block:'center',behavior:'smooth'});(el?.querySelector<HTMLElement>('input,select')??el?.parentElement?.querySelector<HTMLElement>('input,select'))?.focus()})}}>{n+1}</button>})}</div>} label="Части теста" active={part} steps={availableParts.map(i=>({id:i,label:'Part '+(i+1),completed:questionsByPart[i].length>0&&questionsByPart[i].every(n=>Boolean(answers[n]?.trim())),detail:listening?(i*10+1)+'–'+(i*10+10):['1–13','14–26','27–40'][i]}))} onSelect={setPart} trailing={<div className="exam-progress-actions"><div className="reading-status"><span>Ответы <b>{questionIndices.filter(index=>answers[index]?.trim()).length}</b> / {questionIndices.length}</span></div>{!result&&<button className="test-submit-top" onClick={guard.finish}>Завершить тест</button>}</div>}/>{!listening&&<div className="mobile-reading-switch" role="group" aria-label="Панель Reading"><button aria-pressed={mobilePane==="passage"} onClick={()=>setMobilePane("passage")}>Текст</button><button aria-pressed={mobilePane==="questions"} onClick={()=>setMobilePane("questions")}>Вопросы</button></div>}<SplitWorkspace resetKey={part} storageKey="icy-reading-split-ratio" disabled={listening} mobilePane={listening?undefined:mobilePane} className={"reading-columns"+(listening?" listening-columns":"")}><section className="reading-passage">{rich?<RichReading picked={pickedAnswer} onPick={setPickedAnswer} part={rich} passage answers={answers} onAnswer={(n,value)=>setAnswers(old=>{const a=[...old];a[n]=value;return a})} onFocus={setFocused} raw={data.parts[part].questions} start={start} end={end}/>:formatted?<ReadingPassage passage={format21.passages[part]}/>:<pre><WordHelp text={data.parts[part].passage} emphasis={emphasis}/></pre>}</section><section className="reading-question-panel">{rich?<RichReading picked={pickedAnswer} onPick={setPickedAnswer} key={part} part={rich} answers={answers} onAnswer={(n,value)=>setAnswers(old=>{const a=[...old];a[n]=value;return a})} onFocus={setFocused} type={practiceType} raw={data.parts[part].questions} start={start} end={end}/>:<InlineQuestions key={part} type={practiceType} emphasis={emphasis} formatted={formatted} text={formatted?format21.questions[part]:data.parts[part].questions} start={start} end={end} answers={answers} onFocus={setFocused} onAnswer={(n,value)=>setAnswers(old=>{const a=[...old];a[n]=value;return a})}/>}</section></SplitWorkspace></>}

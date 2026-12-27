@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from 'react'
 import {Flag,Clock3,Trophy,Pause,Play,Settings,LogOut,Mic,MicOff,RotateCcw,ArrowRight,X,Volume2} from 'lucide-react'
 import topics from './racing-topics.json'
-import {advanceRace,raceRank,RACE_SECONDS,PREP_SECONDS} from './racing-engine'
+import {advanceRace,voiceSignal,IDLE_SPEED,raceRank,RACE_SECONDS,PREP_SECONDS} from './racing-engine'
 import './speak-racing.css'
 const track='M550 800 H260 Q80 800 80 600 V280 C80 100 260 100 260 270 C260 350 200 400 200 480 C200 620 400 620 400 480 C400 390 350 310 350 220 C350 60 550 60 550 220 C550 310 490 360 490 430 Q490 500 560 500 C620 500 620 630 530 630 C420 630 420 710 530 710 H850 C950 710 950 600 850 600 H800 C680 600 680 500 800 500 H850 C950 500 950 380 850 380 H780 C650 380 650 260 780 260 H890 Q1040 260 1040 410 V600 Q1040 800 890 800 Z'
 type Phase='ready'|'connecting'|'prep'|'race'|'result'
@@ -14,10 +14,10 @@ export function RacingTrack({positions=[0,.18,.4,.7],pathRef,carRefs}:{positions
  return <svg className="sr-track" viewBox="0 0 1130 850" role="img" aria-label="Извилистая гоночная трасса с четырьмя машинами"><defs><filter id="sr-shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="7" floodColor="#164c88" floodOpacity=".23"/></filter><linearGradient id="sr-asphalt" x2="0" y2="1"><stop stopColor="#484d58"/><stop offset="1" stopColor="#303743"/></linearGradient><pattern id="sr-checks" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="white"/><path d="M0 0h6v6H0zm6 6h6v6H6z" fill="#263044"/></pattern></defs><g fill="none" strokeLinejoin="round" filter="url(#sr-shadow)"><path d={track} stroke="white" strokeWidth="80"/><path d={track} stroke="#075df5" strokeWidth="74"/><path d={track} stroke="white" strokeWidth="74" strokeDasharray="12 12"/><path d={track} stroke="#bec8d8" strokeWidth="64"/><path ref={pathRef} id="sr-road-path" d={track} stroke="url(#sr-asphalt)" strokeWidth="60"/><path d={track} stroke="#fff" strokeWidth="2.5" strokeDasharray="12 14" strokeOpacity=".85"/></g><path d="M550 768h20v64h-20z" fill="url(#sr-checks)"/><text x="528" y="824" fill="white" fontSize="13" fontWeight="800" textAnchor="end">START</text><text x="582" y="824" fill="white" fontSize="13" fontWeight="800">FINISH</text>{[[80,400,-90],[350,800,0],[1040,480,-90],[815,260,180],[510,305,95]].map(([x,y,a],i)=><g key={i} transform={`translate(${x} ${y}) rotate(${a})`} fill="#22c9ff"><path d="M-15-3H2v-6L17 0 2 9V3h-17z"/></g>)}{['#075df5','#ff3b45','#65c800','#ffb800'].map((color,i)=><g key={color} ref={el=>{if(carRefs)carRefs.current[i]=el}} transform={`translate(${i===0?640:640+i*65} ${i===0?754:785}) rotate(180)`} data-position={positions[i]}><Car color={color} n={i+1} player={i===0}/></g>)}</svg>
 }
 export default function SpeakRacing({back}:{back:()=>void}){
- const [phase,setPhase]=useState<Phase>('ready'),[paused,setPaused]=useState(false),[settings,setSettings]=useState(false),[error,setError]=useState(''),[sensitivity,setSensitivity]=useState(55),[translated,setTranslated]=useState(false)
+ const [phase,setPhase]=useState<Phase>('ready'),[paused,setPaused]=useState(false),[settings,setSettings]=useState(false),[error,setError]=useState(''),[sensitivity,setSensitivity]=useState(50),[translated,setTranslated]=useState(false)
  const [topic,setTopic]=useState(()=>topics[Math.floor(Math.random()*topics.length)]),[hud,setHud]=useState<Hud>(initial),[prep,setPrep]=useState(PREP_SECONDS)
  const path=useRef<SVGPathElement>(null),cars=useRef<(SVGGElement|null)[]>([]),audio=useRef<{stream:MediaStream;ctx:AudioContext;source:MediaStreamAudioSourceNode;analyser:AnalyserNode}|null>(null)
- const running=useRef(false),mounted=useRef(true),request=useRef(0),phaseRef=useRef(phase),pauseRef=useRef(false),gainRef=useRef(sensitivity),sim=useRef({...initial,elapsed:0,speed:.012,boostHold:0,prep:PREP_SECONDS})
+ const running=useRef(false),mounted=useRef(true),request=useRef(0),phaseRef=useRef(phase),pauseRef=useRef(false),gainRef=useRef(sensitivity),sim=useRef({...initial,elapsed:0,speed:IDLE_SPEED,boostHold:0,prep:PREP_SECONDS})
  useEffect(()=>{phaseRef.current=phase},[phase]);useEffect(()=>{pauseRef.current=paused||settings},[paused,settings]);useEffect(()=>{gainRef.current=sensitivity},[sensitivity])
  function releaseMic(){const a=audio.current;audio.current=null;if(a){a.stream.getTracks().forEach(t=>t.stop());a.source.disconnect();void a.ctx.close().catch(()=>{})}}
  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;request.current++;releaseMic()}},[])
@@ -31,7 +31,7 @@ export default function SpeakRacing({back}:{back:()=>void}){
    audio.current={stream,ctx,source,analyser};await ctx.resume()
    if(!mounted.current||id!==request.current){releaseMic();return}
    stream.getAudioTracks()[0].addEventListener('ended',()=>{if(mounted.current&&audio.current?.stream===stream){setPaused(true);setError('Микрофон отключён. Подключи его и начни новый заезд.')}})
-   sim.current={...initial,bots:[0,0,0],elapsed:0,speed:.012,boostHold:0,prep:PREP_SECONDS};setHud(initial);setPrep(PREP_SECONDS);setPhase('prep')
+   sim.current={...initial,bots:[0,0,0],elapsed:0,speed:IDLE_SPEED,boostHold:0,prep:PREP_SECONDS};setHud(initial);setPrep(PREP_SECONDS);setPhase('prep')
   }catch(e){if(mounted.current){setError(e instanceof DOMException?(e.name==='NotAllowedError'?'Разреши доступ к микрофону в браузере и попробуй снова.':e.name==='NotFoundError'?'Микрофон не найден. Подключи его и попробуй снова.':'Не удалось подключить микрофон. Попробуй ещё раз.'):e instanceof Error?e.message:'Не удалось включить микрофон.');setPhase('ready')}releaseMic()}
   finally{running.current=false}
  }
@@ -45,8 +45,7 @@ export default function SpeakRacing({back}:{back:()=>void}){
    if(a&&!pauseRef.current&&(p==='prep'||p==='race')){
     a.analyser.getFloatTimeDomainData(samples)
     let power=0;for(const value of samples)power+=value*value
-    const rms=Math.sqrt(power/samples.length),threshold=.004+(100-gainRef.current)*.0002
-    signal=Math.min(1,Math.max(0,(rms-threshold)/threshold*2))
+    signal=voiceSignal(Math.sqrt(power/samples.length),gainRef.current)
    }
    if(!pauseRef.current){
     if(p==='prep'){s.prep=Math.max(0,s.prep-dt);if(s.prep===0){phaseRef.current='race';setPhase('race')}}
@@ -73,7 +72,7 @@ export default function SpeakRacing({back}:{back:()=>void}){
   return()=>{cancelAnimationFrame(raf);document.removeEventListener('visibilitychange',visibility)}
  },[])
  const isPlaying=phase==='race'||phase==='prep',clock=phase==='prep'?prep:hud.seconds
- return <main className="desk game-session speak-racing"><header className="sr-header"><div className="sr-brand">ICY<span/> <h1>Speak Racing</h1></div><div className="sr-hud"><span><Flag/>Круг <b>{Math.min(3,Math.floor(hud.distance)+1)} / 3</b></span><span><Clock3/><b>{String(Math.floor(clock/60)).padStart(2,'0')}:{String(clock%60).padStart(2,'0')}</b></span><span className="sr-rank"><Trophy/><b>{hud.rank} / 4</b></span></div><div className="sr-actions"><button aria-label={paused?'Продолжить гонку':'Пауза'} disabled={!isPlaying} onClick={()=>setPaused(v=>!v)}>{paused?<Play/>:<Pause/>}</button><button aria-label="Настройки микрофона" onClick={()=>setSettings(v=>!v)}><Settings/></button><button aria-label="Выйти к играм" onClick={back}><LogOut/></button></div></header>
+ return <main className="desk game-session speak-racing"><header className="sr-header"><div className="sr-brand">ICY<span/> <h1>Speaking Race</h1></div><div className="sr-hud"><span><Flag/>Круг <b>{Math.min(3,Math.floor(hud.distance)+1)} / 3</b></span><span><Clock3/><b>{String(Math.floor(clock/60)).padStart(2,'0')}:{String(clock%60).padStart(2,'0')}</b></span><span className="sr-rank"><Trophy/><b>{hud.rank} / 4</b></span></div><div className="sr-actions"><button aria-label={paused?'Продолжить гонку':'Пауза'} disabled={!isPlaying} onClick={()=>setPaused(v=>!v)}>{paused?<Play/>:<Pause/>}</button><button aria-label="Настройки микрофона" onClick={()=>setSettings(v=>!v)}><Settings/></button><button aria-label="Выйти к играм" onClick={back}><LogOut/></button></div></header>
  <div className="sr-layout"><section className="sr-circuit"><RacingTrack pathRef={path} carRefs={cars}/><div className="sr-track-caption"><i className={hud.signal>.05?'active':''}/>{phase==='race'?(hud.signal>.05?'Отлично, продолжай говорить!':'Машина едет медленно. Говори, чтобы ускориться.'):phase==='prep'?'Подготовь ответ. Тема останется на экране.':'Твой голос — твоя скорость'}</div>
  {(phase==='ready'||phase==='connecting')&&<div className="sr-overlay sr-ready"><div><h2>Готов к заезду?</h2><p>30 секунд на подготовку, 60 секунд на гонку. Звук ускоряет синюю машину, тишина замедляет её.</p><button className="sr-primary" disabled={phase==='connecting'} onClick={start}><Mic size={20}/>{phase==='connecting'?'Подключаем микрофон…':'Включить микрофон и начать'}</button><small>Смысл и произношение не оцениваются. Шум тоже может ускорять машину.</small></div></div>}
  {phase==='prep'&&!paused&&!settings&&<div className="sr-prep"><span>Подготовка</span><b>{prep}</b><button onClick={()=>{phaseRef.current='race';setPhase('race')}}>Поехали <ArrowRight size={16}/></button></div>}

@@ -490,3 +490,19 @@
  :root:root:root:root body .with-rail .rail.rail nav>button:not(:disabled){width:100%!important;max-width:none!important;min-width:0!important;justify-self:stretch;box-sizing:border-box;}
  :root:root:root:root body .with-rail .rail.rail nav>button[aria-current=page]{background:var(--lg-paper)!important;box-shadow:0 3px 8px #18335216,inset 0 1px 0 #fff!important;border-radius:24px!important;}
 }
+
+:root:root:root:root body .desk.tests .test-grid{padding-top:6px;padding-bottom:8px;}
+@media(hover:hover) and (pointer:fine){
+ :root:root:root:root body .desk.tests .test-card{transition:transform 240ms ease,box-shadow 240ms ease;}
+ :root:root:root:root body .desk.tests .test-card:is(:hover,:focus-within){transform:translateY(-4px);box-shadow:0 16px 32px #203b611c!important;}
+ :root:root:root:root body .desk.tests .test-card>button{opacity:0;pointer-events:none;transition:opacity 180ms ease;transform:none;}
+ :root:root:root:root body .desk.tests .test-card:is(:hover,:focus-within)>button{opacity:1;pointer-events:auto;}
+}
+@media(prefers-reduced-motion:reduce){:root:root:root:root body .desk.tests .test-card:is(:hover,:focus-within){transform:none;}}
+
+:root:root:root:root body .desk.tests .tests-wrap{box-sizing:border-box;padding:8px 10px 24px;width:100%;overflow:visible;}
+:root:root:root:root body .desk.tests .test-grid{overflow:visible;padding-top:8px;}
+@media(hover:hover) and (pointer:fine){:root:root:root:root body .desk.tests .test-card:is(:hover,:focus-within){transform:translateY(-4px)!important;}}
+@media(prefers-reduced-motion:reduce){:root:root:root:root body .desk.tests .test-card:is(:hover,:focus-within){transform:none!important;}}
+
+.reading-review-sources{margin-top:20px;padding-top:14px;border-top:1px solid var(--lg-line);font-size:12px;line-height:1.6;}.reading-review-sources a{color:var(--lg-blue);text-decoration:none;}.reading-review-sources a:hover{text-decoration:underline;}

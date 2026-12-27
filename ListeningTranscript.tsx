@@ -15,9 +15,9 @@ export default function ListeningTranscript({transcript, marks, explanations, ke
   const numbers = Array.from({length: 10}, (_, index) => firstQuestion + index)
   const activeMarks = new Set(question ? marks[question] : numbers.flatMap(number => marks[number] ?? []))
   return <section className="listening-review">
-    <h3>Transcript</h3>
-    <div className="transcript-parts" role="group" aria-label="Transcript parts">
-      {transcript.map((_, index) => <button key={index} aria-pressed={index === part} onClick={() => {setPart(index);setQuestion(null)}}>Part {index + 1}</button>)}
+    <h3>Транскрипт аудио</h3>
+    <div className="transcript-parts" role="group" aria-label="Части аудиозаписи">
+      {transcript.map((_, index) => <button key={index} aria-pressed={index === part} onClick={() => {setPart(index);setQuestion(null)}}>Часть {index + 1}</button>)}
     </div>
     <div className="transcript-columns">
       <div className="listening-transcript" lang="en" key={part}>
