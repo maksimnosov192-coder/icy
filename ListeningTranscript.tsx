@@ -9,11 +9,13 @@ type Props = {
   explanations: Record<string, string>
   keys: string[]
   test: number
+  sources?: string[]
+  partial?: boolean
   answers: string[]
   statuses: Record<number,string>
 }
 
-export default function ListeningTranscript({transcript, marks, explanations, keys,test,answers,statuses}: Props) {
+export default function ListeningTranscript({transcript, marks, explanations, keys,test,sources,partial,answers,statuses}: Props) {
  const t=useText()
   const [part, setPart] = useState(0)
   const [question, setQuestion] = useState<number | null>(null)
@@ -25,7 +27,8 @@ export default function ListeningTranscript({transcript, marks, explanations, ke
     <div className="transcript-parts" role="group" aria-label={t("Части аудиозаписи")}>
       {transcript.map((_, index) => <button key={index} aria-pressed={index === part} onClick={() => {setPart(index);setQuestion(null)}}>{t("Часть")} {index + 1}</button>)}
     </div>
-    <div className="qa-audio-review"><RecordingPlayer key={part} src={`./listening/test${test}-part${part+1}.mp3`} seconds={0} label={t("Прослушать часть ещё раз")}/></div>
+    <div className="qa-audio-review"><RecordingPlayer key={part} src={sources?.[part]??`./listening/test${test}-part${part+1}.mp3`} seconds={0} label={t("Прослушать часть ещё раз")}/></div>
+    {partial&&part===3&&<p role="note">{t("Транскрипт Part 4 в исходном PDF неполный. Полная аудиозапись доступна.")}</p>}
     <div className="transcript-columns">
       <div className="listening-transcript" lang="en" key={part}>
         {transcript[part].map((sentence, index) => <span key={index} className={/^[A-Z][A-Z ]{1,20}:/.test(sentence)?'qa-speaker-turn':undefined}>{activeMarks.has(index)
@@ -47,3 +50,4 @@ export default function ListeningTranscript({transcript, marks, explanations, ke
     </div>
   </section>
 }
+
