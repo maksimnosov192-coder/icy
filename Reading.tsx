@@ -3,6 +3,7 @@ import importedPairs from './reading-answer-pairs.json'
 import ListeningExamAudio,{type ExamAudioHandle} from "./ListeningExamAudio"
 import listeningRich from "./listening-rich-data.json"
 import listeningImported from "./listening-imported.json"
+import listeningAdded from "./listening-added-18-19.json"
 import RichReading, {type RichPart,type PickedAnswer} from "./RichReading"
 import richData from "./reading-rich-data.json"
 import ReadingPassage from "./ReadingPassage"
@@ -45,7 +46,7 @@ function readAttempt(key:string):Attempt{
 }
 export default function Reading({back,test=4,listening=false,year=21,practiceType}:{back:()=>void;test?:number;listening?:boolean;year?:number;practiceType?:QuestionType}){
  const t=useText()
- const importedListening=listening?(listeningImported as unknown as Record<string,{data:typeof listening3;rich:RichPart[];review:ReviewSource;audio:string[];transcriptPartial:boolean}>)[year+"-"+test]:undefined
+ const importedListening=listening?({...listeningImported,...listeningAdded} as unknown as Record<string,{data:typeof listening3;rich:RichPart[];review:ReviewSource;audio:string[];transcriptPartial:boolean;pairs?:number[]}>)[year+"-"+test]:undefined
  const richParts = importedListening?.rich??(!listening&&year===19&&test===4?reading19Test4Rich:((listening?listeningRich:richData) as unknown as Record<string,RichPart[]>)[year+"-"+test])
  const formatted = !listening && year===21 && test===1
  const data=listening?(importedListening?.data??(test===3?listening3:listening4)):year===19&&test===4?reading19Test4Data:((newReading as Record<string,typeof data2>)[year+'-'+test] || (test===2?data2:test===3?data3:data4))
@@ -111,7 +112,7 @@ export default function Reading({back,test=4,listening=false,year=21,practiceTyp
   }
   if(listening){
    const pairGroups:Record<string,number[]>={"21-1":[20,22],"21-2":[10,12,20,22,24],"20-1":[16,18,20,22,24],"20-2":[],"20-3":[],"20-4":[10,12,20,22]}
-   const pairs=importedListening?pairGroups[year+"-"+test]??[]:test===3?[10,12,20,22]:[10,12]
+   const pairs=importedListening?(importedListening.pairs??pairGroups[year+"-"+test]??[]):test===3?[10,12,20,22]:[10,12]
    const first=pairs.find(i=>n===i||n===i+1)
    if(first!==undefined){const value=norm(answers[n]||'');return data.keys[n].toLowerCase().split('|').includes(value)&&(n===first||value!==norm(answers[first]||''))}
   }
