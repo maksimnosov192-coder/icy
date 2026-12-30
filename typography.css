@@ -67,3 +67,21 @@
 /* The deck accommodates its text and action instead of letting the button escape. */
 :root:root:root:root body .nh-plan-content>.nh-deck {min-height:300px;}
 :root:root:root:root body .racing-banner-copy h2 {font-family:'ICY Days One',var(--font-ui);font-weight:400;}
+
+:root:root:root:root body .answer-review-dialog.has-review-passage {width:min(1120px,calc(100vw - 32px));}
+.has-review-passage .review-dialog-columns {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;}
+.review-passage-pane {height:min(62dvh,640px);overflow:auto;overscroll-behavior:contain;border-radius:18px;background:var(--lg-canvas);padding:20px;line-height:1.75;}
+.review-passage-pane h3 {margin:0 0 1rem;font-size:15px;}
+.review-passage-pane p {margin:0 0 1em;}
+.review-passage-pane mark {color:inherit;background:transparent;text-decoration:underline 2px var(--lg-blue);text-underline-offset:4px;}
+.review-dialog-columns h2 {margin:0 0 20px;}
+@media(max-width:680px){
+ .has-review-passage .review-dialog-columns {grid-template-columns:1fr;gap:16px;}
+ .review-passage-pane {height:32dvh;}
+}
+
+.reading-review-passage p {margin:0 0 1em;color:inherit;font:inherit;}
+:root:root:root:root body .reading-text-review .review-evidence-text {display:inline;margin:0;padding:0;border:0;border-radius:0;background:#fff0a3;box-shadow:none;font:inherit;color:#182544;text-align:inherit;text-decoration:underline;text-decoration-color:#c89e32;text-underline-offset:3px;}
+:root:root:root:root body .reading-text-review .review-question-tag {display:inline-block;margin:0 2px;padding:0 3px;border:0;border-radius:4px;background:transparent;color:var(--lg-secondary);font-size:10px;line-height:1.5;vertical-align:super;}
+:root:root:root:root body .reading-text-review .reading-review-passage p {font:inherit;color:inherit;}
+.reading-review-passage footer h4 {margin:0;}

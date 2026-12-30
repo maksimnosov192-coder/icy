@@ -1,0 +1,126 @@
+.new-home > button.nh-greeting { cursor: pointer; }
+.nh-greeting > .nh-mascot .transparent-mascot { object-position: center; }
+.skin-picker {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: clamp(16px, 3vw, 42px);
+  border: 0;
+  color: var(--lg-ink);
+  background: var(--lg-canvas);
+}
+.skin-picker::backdrop { background: transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  .skin-picker[open] {
+    animation: wardrobe-open 400ms cubic-bezier(.22,.75,.22,1);
+  }
+  .skin-picker[open] > div {
+    animation: wardrobe-content 220ms ease-out 100ms both;
+  }
+  .skin-picker[data-closing] > div { opacity: 0; transition: opacity 130ms ease; }
+  @keyframes wardrobe-open {
+    from { clip-path: var(--origin); }
+    to { clip-path: inset(0 round 0px); }
+  }
+  @keyframes wardrobe-content {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+.skin-picker > div {
+  max-width: 1280px;
+  height: 100%;
+  min-height: 410px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.skin-picker header { display: flex; align-items: center; gap: 18px; }
+.skin-picker header button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+.skin-picker h2 { font-size: clamp(22px, 3vw, 34px); font-weight: 650; letter-spacing: -.03em; }
+.skin-layout {
+  flex: 1;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: clamp(12px, 2vh, 20px);
+}
+.skin-preview {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  background: white;
+  box-shadow: var(--lg-shadow);
+}
+.skin-preview canvas {
+  position: absolute;
+  inset: 5% 0;
+  width: 100%;
+  height: 90%;
+  object-fit: contain;
+}
+.skin-layout section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 18px);
+  width: min(100%, 520px);
+  margin: auto;
+}
+.skin-option {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 8px;
+  padding: 14px 6px;
+  border-radius: 22px;
+  background: white;
+  box-shadow: var(--lg-shadow);
+  cursor: pointer;
+  transition: box-shadow .18s ease, transform .18s ease;
+}
+.skin-option canvas {
+  width: 78%;
+  height: clamp(64px, 12vh, 110px);
+  object-fit: contain;
+}
+.skin-option strong { font-size: clamp(13px, 2.8vw, 16px); font-weight: 600; }
+.skin-option[aria-pressed=true] {
+  box-shadow: inset 0 0 0 2px var(--lg-blue), var(--lg-shadow);
+  color: var(--lg-blue);
+}
+.skin-option span {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: white;
+  background: var(--lg-blue);
+}
+.skin-option:focus-visible { outline: 2px solid var(--lg-blue); outline-offset: 3px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .skin-option:hover { transform: translateY(-3px); }
+}
+@media (width <= 760px) {
+  .skin-picker header { gap: 10px; }
+  .skin-picker header button { padding: 12px; }
+  .skin-picker > div { gap: 14px; }
+  .skin-option span { top: 6px; right: 6px; width: 19px; height: 19px; }
+}

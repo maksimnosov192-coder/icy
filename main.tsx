@@ -1,3 +1,4 @@
+import SelectionLookup from './SelectionLookup'
 import {IcyProvider} from "./Icy"
 import {LanguageProvider} from "./language"
 import Home from "./home"
@@ -24,4 +25,4 @@ import "./interaction-feedback.css"
 import "./exam-toolbar-layout.css"
 import "./speaking-conversation.css"
 
-createRoot(document.getElementById("root")!).render(location.hash === "#dive" ? <><ParallaxComponent/><main id="sections"><Folders /></main></> : location.hash === "#menu" ? <DemoOne /> : <LanguageProvider><IcyProvider><Home /></IcyProvider></LanguageProvider>)
+createRoot(document.getElementById("root")!).render(location.hash === "#dive" ? <><ParallaxComponent/><main id="sections"><Folders /></main></> : location.hash === "#menu" ? <DemoOne /> : <LanguageProvider><IcyProvider><Home /><SelectionLookup/></IcyProvider></LanguageProvider>)

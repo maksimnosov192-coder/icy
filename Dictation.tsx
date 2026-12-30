@@ -76,6 +76,7 @@ function Player({game, lang, back, onComplete}: Props & {game: Game; back: () =>
   const [phase, setPhase] = useState<'ready'|'playing'|'waiting'|'error'>('ready')
   const [showLetters, setShowLetters] = useState(true)
   const [replay, setReplay] = useState(0)
+  const keyAudio = useRef<AudioContext | null>(null)
   const cue = game.cues[index]
   const line = cue?.meaning[1]
   const correct = !!cue && typed.toLowerCase().replace(/’/g, "'") === line.toLowerCase()
@@ -96,6 +97,29 @@ function Player({game, lang, back, onComplete}: Props & {game: Game; back: () =>
     }, 2200)
     return () => clearTimeout(timer)
   }, [phase, correct, index])
+
+  function playKeySound() {
+    try {
+      const AudioContextClass = window.AudioContext
+      if (!AudioContextClass) return
+      const context = keyAudio.current ?? new AudioContextClass()
+      keyAudio.current = context
+      if (context.state === 'suspended') void context.resume()
+      const now = context.currentTime
+      const oscillator = context.createOscillator()
+      const gain = context.createGain()
+      oscillator.type = 'triangle'
+      oscillator.frequency.setValueAtTime(1650 + Math.random() * 350, now)
+      oscillator.frequency.exponentialRampToValueAtTime(720, now + 0.018)
+      gain.gain.setValueAtTime(0.0001, now)
+      gain.gain.exponentialRampToValueAtTime(0.035, now + 0.002)
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.026)
+      oscillator.connect(gain)
+      gain.connect(context.destination)
+      oscillator.start(now)
+      oscillator.stop(now + 0.03)
+    } catch { /* Audio remains optional when browser playback is unavailable. */ }
+  }
 
   function restart() {
     setIndex(0)
@@ -127,7 +151,10 @@ function Player({game, lang, back, onComplete}: Props & {game: Game; back: () =>
             })}</span>
             <input ref={input} value={typed} maxLength={line.length} readOnly={correct} autoComplete="off" autoCorrect="off"
               autoCapitalize="off" spellCheck={false} aria-label={t('Введи реплику', 'Type the line', 'Репликаны жаз')}
-              onChange={event => setTyped(event.target.value)}/>
+              onChange={event => {
+                if (event.target.value.length > typed.length) playKeySound()
+                setTyped(event.target.value)
+              }}/>
           </label>
           <div className="potter-meaning" aria-live="polite">
             {correct ? <><Check size={18}/>{cue.meaning[lang]}</> : phase === 'error' && <a target="_blank" rel="noreferrer" href={'https://www.youtube.com/watch?v='+cue.clip+'&t='+cue.start+'s'}>{t('Открыть на YouTube', 'Watch on YouTube', 'YouTube-тан көру')}</a>}

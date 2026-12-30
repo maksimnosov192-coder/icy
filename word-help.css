@@ -35,3 +35,8 @@
  .lookup-popup:popover-open {animation:lookup-drop .28s cubic-bezier(.2,.85,.38,1.25) both}
  @keyframes lookup-drop {from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
 }
+
+.selection-lookup { position:fixed; z-index:99999; width:min(240px,calc(100vw - 16px)); padding:12px 16px; border-radius:18px; background:white; color:#19263c; box-shadow:0 6px 26px #162b502e; }
+.selection-lookup p { margin:4px 0 8px; max-height:72px; overflow:auto; }
+.selection-lookup button { border-radius:999px; background:#edf4ff; color:#075df5; padding:6px 12px; cursor:pointer; }
+.potter-typing > p,.test-word,.lookup-word { user-select:text; -webkit-user-select:text; }

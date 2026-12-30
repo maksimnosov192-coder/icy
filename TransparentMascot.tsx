@@ -1,29 +1,88 @@
-import {useEffect,useRef} from 'react'
+import {useEffect, useRef} from 'react'
 
-/** Remove only the near-white background connected to the frame boundary. */
-export default function TransparentMascot(){
- const canvas=useRef<HTMLCanvasElement>(null)
- useEffect(()=>{
-  const video=document.createElement('video');video.muted=true;video.loop=true;video.playsInline=true;video.src='./icy-video/graduate.mp4?v=2'
-  const surface=canvas.current!,ctx=surface.getContext('2d',{willReadFrequently:true})!
-  let frame=0,stopped=false,last=-1
-  function draw(){
-   if(stopped)return
-   if(video.readyState>=2&&video.currentTime!==last){
-    last=video.currentTime
-    const w=400,h=Math.round(w*video.videoHeight/video.videoWidth)
-    if(surface.width!==w||surface.height!==h){surface.width=w;surface.height=h}
-    ctx.drawImage(video,0,0,w,h)
-    const image=ctx.getImageData(0,0,w,h),d=image.data,seen=new Uint8Array(w*h),queue=new Int32Array(w*h);let head=0,tail=0
-    const add=(i:number)=>{if(i<0||i>=seen.length||seen[i])return;seen[i]=1;const p=i*4,min=Math.min(d[p],d[p+1],d[p+2]),max=Math.max(d[p],d[p+1],d[p+2]);if(min>190&&max-min<35)queue[tail++]=i}
-    for(let x=0;x<w;x++){add(x);add((h-1)*w+x)}for(let y=0;y<h;y++){add(y*w);add(y*w+w-1)}
-    while(head<tail){const i=queue[head++];d[i*4+3]=0;if(i%w)add(i-1);if(i%w<w-1)add(i+1);add(i-w);add(i+w)}
-    ctx.putImageData(image,0,0)
-   }
-   frame=requestAnimationFrame(draw)
+type Props = {src?: string; poster?: string; width?: number; still?: boolean}
+
+// Only remove background connected to the outside, keeping the whites of the eyes.
+function removeBackground(ctx: CanvasRenderingContext2D, width: number, height: number, winter: boolean) {
+  const image = ctx.getImageData(0, 0, width, height)
+  const pixels = image.data
+  const queue = new Int32Array(width * height)
+  let head = 0, tail = 0
+  function visit(index: number) {
+    const p = index * 4
+    if (!pixels[p + 3]) return
+    const low = Math.min(pixels[p], pixels[p + 1], pixels[p + 2])
+    const spread = Math.max(pixels[p], pixels[p + 1], pixels[p + 2]) - low
+    if (low < (winter ? 222 : 190) || spread >= (winter ? 12 : 35)) return
+    pixels[p + 3] = 0
+    queue[tail++] = index
   }
-  video.addEventListener('loadeddata',draw,{once:true});void video.play().catch(()=>{})
-  return()=>{stopped=true;cancelAnimationFrame(frame);video.pause();video.removeAttribute('src');video.load()}
- },[])
- return <canvas ref={canvas} className="transparent-mascot" role="img" aria-label="Айси поддерживает твою подготовку"/>
+  for (let x = 0; x < width; x++) {
+    visit(x)
+    visit((height - 1) * width + x)
+  }
+  for (let y = 0; y < height; y++) {
+    visit(y * width)
+    visit(y * width + width - 1)
+  }
+  while (head < tail) {
+    const index = queue[head++]
+    if (index % width) visit(index - 1)
+    if (index % width < width - 1) visit(index + 1)
+    if (index >= width) visit(index - width)
+    if (index < width * (height - 1)) visit(index + width)
+  }
+  ctx.putImageData(image, 0, 0)
+}
+
+export default function TransparentMascot({src = './icy-video/graduate.mp4?v=2', poster, width = 400, still = false}: Props) {
+  const canvas = useRef<HTMLCanvasElement>(null)
+  useEffect(() => {
+    const surface = canvas.current!
+    const ctx = surface.getContext('2d', {willReadFrequently: true})!
+    const image = new Image()
+    const video = document.createElement('video')
+    let frame = 0, last = -1
+    function render(source: HTMLVideoElement | HTMLImageElement, w: number, h: number) {
+      const crop = still && poster ? {x: 170, y: 12, w: 1120, h: 954} : {x: 0, y: 0, w, h}
+      const height = Math.round(width * crop.h / crop.w)
+      if (surface.width !== width || surface.height !== height) {
+        surface.width = width
+        surface.height = height
+      }
+      ctx.drawImage(source, crop.x, crop.y, crop.w, crop.h, 0, 0, width, height)
+      removeBackground(ctx, width, height, !!poster)
+    }
+    if (poster) {
+      image.onload = () => {
+        if (last < 0) render(image, image.naturalWidth, image.naturalHeight)
+      }
+      image.src = poster
+    }
+    function draw() {
+      if (video.readyState >= 2 && video.currentTime !== last) {
+        last = video.currentTime
+        render(video, video.videoWidth, video.videoHeight)
+      }
+      if (still) video.pause()
+      else frame = requestAnimationFrame(draw)
+    }
+    if (!still || !poster) {
+      video.muted = true
+      video.loop = true
+      video.playsInline = true
+      video.src = src
+      video.addEventListener('loadeddata', draw, {once: true})
+      void video.play().catch(() => {})
+    }
+    return () => {
+      image.onload = null
+      cancelAnimationFrame(frame)
+      video.removeEventListener('loadeddata', draw)
+      video.pause()
+      video.removeAttribute('src')
+      video.load()
+    }
+  }, [src, poster, width, still])
+  return <canvas ref={canvas} className="transparent-mascot" aria-hidden="true"/>
 }

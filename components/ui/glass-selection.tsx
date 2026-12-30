@@ -33,7 +33,7 @@ export default function GlassSelection({value,selector='button[aria-pressed="tru
       if(!active){el.style.opacity="0";return}
       el.style.opacity="1"
       const a=active.getBoundingClientRect(),p=parent.getBoundingClientRect()
-      s.target=[a.left-p.left+parent.scrollLeft,a.top-p.top+parent.scrollTop,a.width,a.height]
+      s.target=[a.left-p.left-parent.clientLeft+parent.scrollLeft,a.top-p.top-parent.clientTop+parent.scrollTop,a.width,a.height]
       if(!s.ready||motion.matches||instant){s.position=[...s.target];s.velocity=[0,0,0,0];s.ready=true;paint();return}
       if(!frame){last=0;frame=requestAnimationFrame(tick)}
     }

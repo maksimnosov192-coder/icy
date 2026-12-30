@@ -24,6 +24,7 @@ export default function RichReading({picked,onPick,part,answers,onAnswer,onFocus
    }}/>
    return <input key={key} aria-label={'Ответ '+(q+1)} value={answers[q]||''} autoComplete="off" onFocus={()=>onFocus(q)} onChange={e=>onAnswer(q,e.target.value)}/>
   }
+  if(tag==='img') return <img key={key} src={String(a.src)} alt={String(a.alt)} style={{maxWidth:'100%',height:'auto'}}/>
   const props:Record<string,unknown>={key}
   if(a.class)props.className=a.class
   if(a.colspan)props.colSpan=Number(a.colspan)

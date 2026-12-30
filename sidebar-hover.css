@@ -22,11 +22,28 @@
     align-items: center;
     overflow: hidden;
   }
-  :root body .with-rail .rail.rail strong {
-    width: 40px;
-    font-size: 15px;
-    text-align: center;
+  :root body .with-rail .rail.rail .rail-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     flex: none;
+    font-size: 15px;
+  }
+  .rail-brand img {
+    width: 40px;
+    flex: none;
+    mix-blend-mode: multiply;
+  }
+  .rail-brand span {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  .rail:is(:hover, :focus-within) .rail-brand span {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .rail-brand span { transition: opacity 140ms ease-out, transform 180ms ease-out; }
   }
   :root body .with-rail .rail.rail nav {
     padding: 12px 8px;

@@ -22,10 +22,11 @@ function HomeContent(){
   const t=useText()
   const directRacing=new URLSearchParams(location.search).get('game')==='speak-racing'
   const directGames=new URLSearchParams(location.search).get('view')==='games'
-  const [active,setActive]=useState(directRacing||directGames?2:0)
+  const directReading=new URLSearchParams(location.search).get('view')==='reading'
+  const [active,setActive]=useState(directReading?entries.findIndex(([title])=>title==='Тесты'):directRacing||directGames?2:0)
   const [previous,setPrevious]=useState(0)
   const [knowledgeTab,setKnowledgeTab]=useState(0)
-  const [testSkill,setTestSkill]=useState<string>()
+  const [testSkill,setTestSkill]=useState<string | undefined>(directReading?'Reading':undefined)
   const selectSection=(id:number,skill?:string)=>{
     if(id!==active)guard.exit(()=>{setTestSkill(skill);if(id===7)setPrevious(active);setActive(id)})
   }

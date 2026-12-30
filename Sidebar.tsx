@@ -2,6 +2,7 @@ import GlassSelection from "./components/ui/glass-selection"
 import {House,FileCheck2,TrendingUp,Languages,Bot,LibraryBig,Gamepad2} from "lucide-react"
 import {useText,NavigationSettings} from "./language"
 
+import logo from "./ICY-logo-02.png"
 import "./sidebar.css"
 
 export const entries=[
@@ -14,11 +15,13 @@ export default function Sidebar({active,select}:{active:number;select:(id:number
   const menuOrder=[0,3,5,2,1,4,6] as const
   const content=<>
     <header>
-      <strong>ICY</strong>
-
+      <strong className="rail-brand">
+        <img src={logo} alt=""/>
+        <span>ICY</span>
+      </strong>
     </header>
+    <GlassSelection instant value={active} selector="button[aria-current=page]"/>
     <nav aria-label={t("Меню")}>
-      <GlassSelection instant value={active} selector="button[aria-current=page]"/>
       {menuOrder.map(index=>{
         const [title,Icon]=entries[index]
         const pending=index===1||index===4||index===6

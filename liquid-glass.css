@@ -75,6 +75,26 @@
 :root:root:root body :is(.test-card>button,.vocab-actions button,.register-actions button,.test-progress-actions button,.reading-top>button,.exam-review-retry,.vg-primary,.vg-secondary,.nh-front-card button,.vocab-modal button):not(:disabled):active {
   transform:scale(.97)!important;transition-duration:70ms;
 }
+/* One moving highlight spans the navigation and the separate settings button. */
+.rail>.glass-nav-lens {
+  position:absolute;
+  top:0;
+  left:0;
+  background:var(--lg-paper);
+  box-shadow:0 3px 8px #18335216,inset 0 1px 0 #fff;
+  z-index:0;
+  pointer-events:none;
+  transition:transform 300ms cubic-bezier(.22,.72,.25,1);
+}
+:root:root:root:root body .with-rail .rail.rail button[aria-current=page] {
+  background:transparent!important;
+  box-shadow:none!important;
+  color:var(--lg-blue)!important;
+}
+:root:root:root:root body .with-rail .rail.rail :is(nav,.rail-settings) {
+  position:relative;
+  z-index:1;
+}
 /* Floating desktop navigation; expanding it still resizes the content. */
 @media (width > 760px) {
   :root:root:root body .with-rail .rail.rail {
@@ -89,10 +109,10 @@
   :root:root:root body .with-rail .rail.rail header {border:0;height:68px;}
   :root:root:root body .with-rail .rail.rail nav {position:relative;padding:0 8px;gap:6px;isolation:isolate;}
   :root:root:root body .with-rail .rail.rail nav button {height:44px;min-height:44px;border-radius:16px;position:relative;z-index:1;}
-  :root:root:root body .with-rail .rail.rail nav button[aria-current] {background:transparent!important;color:var(--lg-blue)!important;}
+  :root:root:root body .with-rail .rail.rail nav button[aria-current] {color:var(--lg-blue)!important;}
   :root:root:root body .with-rail .rail.rail nav button:not(:disabled):hover {background:#809bbc12!important;color:var(--lg-blue)!important;}
   :root:root:root body .with-rail .rail.rail nav button:disabled {color:var(--lg-secondary)!important;opacity:.42;}
-  .glass-nav-lens {position:absolute;top:0;left:8px;right:8px;height:44px;z-index:0;border-radius:16px;background:var(--lg-paper);box-shadow:0 3px 8px #18335216,inset 0 1px 0 #fff;pointer-events:none;}
+  .rail>.glass-nav-lens {border-radius:16px;}
   :root:root:root body .start.with-rail {margin-left:82px!important;}
   :root:root:root body .start.with-rail:has(>.rail:is(:hover,:focus-within)) {margin-left:246px!important;}
   :root:root:root body #root:has(.start.with-rail)::before {left:82px;}
@@ -136,7 +156,12 @@
 :root:root:root body :is(.test-exit-dialog,.test-notice)::backdrop {background:#172b4d38;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);}
 :root:root:root body .vocab-modal-bg {background:#172b4d38;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);}
 :root:root:root body .vocab-modal :is(input,textarea) {font-size:16px;}
-:root:root:root body .vocab-item {color:var(--lg-ink);border-color:var(--lg-line);}
+:root:root:root body .vocab-item {color:var(--lg-ink);}
+:root:root:root body .vtools > label:focus-within {
+  outline: 2px solid var(--lg-blue);
+  outline-offset: 2px;
+}
+:root:root:root body .vtools > label input:focus-visible {outline:none!important;}
 :root:root:root body .vocab-word-number {background:var(--lg-canvas);border-radius:14px;}
 :root:root:root body .register-header {background:var(--lg-glass);border-bottom:1px solid var(--lg-rim);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);}
 :root:root:root body .register-copy form {background:var(--lg-glass);padding:24px;border:1px solid var(--lg-rim);border-radius:28px;box-shadow:var(--lg-shadow);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);}
@@ -156,13 +181,13 @@
 @media (width <= 760px) {
   :root:root:root body .with-rail .rail.rail {left:12px!important;right:12px!important;bottom:max(10px,env(safe-area-inset-bottom))!important;width:auto!important;height:72px!important;min-height:72px!important;border:1px solid var(--lg-rim)!important;border-radius:28px!important;background:var(--lg-glass)!important;box-shadow:var(--lg-floating-shadow)!important;-webkit-backdrop-filter:blur(24px) saturate(155%);backdrop-filter:blur(24px) saturate(155%);overflow:hidden!important;padding:0!important;}
   :root:root:root body .with-rail .rail.rail :is(.rail-surface,.cutout) {display:none!important;}
-  :root:root:root body .with-rail .rail.rail nav {height:100%;width:100%;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0!important;margin:0!important;padding:5px!important;background:transparent!important;isolation:isolate;position:relative;}
+  :root:root:root body .with-rail .rail.rail nav {height:100%;width:100%;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:0!important;margin:0!important;padding:5px!important;background:transparent!important;isolation:isolate;position:relative;}
   :root:root:root body .with-rail .rail.rail nav button:not(:disabled) {height:60px!important;min-height:60px!important;border-radius:24px!important;padding:7px 2px!important;gap:3px!important;color:var(--lg-secondary)!important;background:transparent!important;position:relative;z-index:1;}
   :root:root:root body .with-rail .rail.rail nav button[aria-current] {color:var(--lg-blue)!important;box-shadow:none!important;}
   :root:root:root body .with-rail .rail.rail .disc {width:auto!important;height:auto!important;background:transparent!important;box-shadow:none!important;color:inherit!important;}
   :root:root:root body .with-rail .rail.rail .disc svg {width:23px!important;height:23px!important;}
   :root:root:root body .with-rail .rail.rail .item-name {font-size:10px!important;color:inherit!important;font-weight:650;}
-  .glass-nav-lens {position:absolute;top:5px;left:5px;width:calc((100% - 10px)/4);height:60px;border-radius:24px;background:var(--lg-paper);box-shadow:0 3px 8px #18335216,inset 0 1px 0 #fff;z-index:0;pointer-events:none;}
+  .rail>.glass-nav-lens {border-radius:24px;}
   :root:root:root body .start.with-rail>.desk:not(.test-session):not(.game-session) {padding-bottom:calc(104px + env(safe-area-inset-bottom))!important;}
   :root:root:root body .test-progress-toolbar {padding:8px;border-radius:24px;gap:4px;}
   :root:root:root body .test-progress-toolbar .test-progress {max-width:none;flex-basis:100%;}
@@ -189,8 +214,7 @@
 :root:root:root body :is(.test-years,.liquid) {position:relative;isolation:isolate;}
 :root:root:root body :is(.test-years,.liquid)>button {position:relative;z-index:1;}
 :root:root:root body :is(.test-years,.liquid)>button[aria-pressed=true] {background:transparent!important;box-shadow:none!important;}
-:root:root:root body :is(.test-years,.liquid)>.glass-nav-lens,
-:root:root:root body .rail.rail nav>.glass-nav-lens {left:0;top:0;right:auto;transition:none!important;}
+:root:root:root body :is(.test-years,.liquid)>.glass-nav-lens {left:0;top:0;right:auto;transition:none!important;}
 :root:root:root body :is(.test-years,.liquid)>.glass-nav-lens {position:absolute;border-radius:999px;background:var(--lg-paper);box-shadow:0 2px 6px #19345216,inset 0 1px 0 #fff;z-index:0;pointer-events:none;}
 /* Keep multi-row toolbars rounded rectangles rather than oversized capsules. */
 :root:root:root body .reading .test-progress-toolbar {border-radius:26px!important;}
@@ -426,7 +450,7 @@
 [aria-checked=true]>.theme-toggle{background:#0869ef;}[aria-checked=true]>.theme-toggle i{transform:translateX(13px);}
 .settings-page h1{margin:20px 0;font-size:32px;}.settings-panel{padding:28px;border:1px solid var(--lg-rim);border-radius:26px;background:var(--lg-glass);max-width:760px;}.settings-panel h2{font-size:20px;margin-bottom:18px;}.settings-languages{display:grid;gap:6px;}.settings-languages button{display:flex;justify-content:space-between;padding:15px 18px;border-radius:14px;color:var(--lg-ink);text-align:left;}.settings-languages button:hover{background:#809bbc18;}.settings-languages button[aria-pressed=true]{color:var(--lg-blue);background:#0869ef12;}
 
-:root:root:root:root body .rail-settings-trigger[aria-current=page]{background:var(--lg-paper)!important;color:var(--lg-blue)!important;box-shadow:0 3px 8px #18335216,inset 0 1px 0 #ffffff60;}
+
 :root:root:root:root body .theme-toggle{position:relative;display:flex;align-items:center;justify-content:space-between;flex:0 0 58px;height:30px;padding:4px 6px;background:#d9dce1!important;border:1px solid #0000000a;box-shadow:inset 0 2px 4px #00000018;margin-right:6px;}
 .theme-toggle>svg{position:relative;z-index:2;color:#69717d;transition:color .2s;}
 :root:root:root:root body .theme-toggle i{position:absolute;left:3px;top:3px;width:22px;height:22px;background:linear-gradient(#fff,#f1f2f4);box-shadow:0 2px 5px #0002,inset 0 1px 0 #fff;}
@@ -482,13 +506,19 @@
  :root:root:root:root body .with-rail .rail.rail .rail-settings{box-sizing:border-box;width:100%;padding-inline:8px;}
  :root:root:root:root body .with-rail .rail.rail nav>button,
  :root:root:root:root body .with-rail .rail.rail .rail-settings>button{box-sizing:border-box;width:100%;min-width:0;height:44px;min-height:44px;margin-inline:0;padding:8px;border-radius:16px;}
- :root:root:root:root body .with-rail .rail.rail nav>.glass-nav-lens{box-sizing:border-box;border-radius:16px;}
+
 }
 
 @media(width <= 760px){
- :root:root:root:root body .with-rail .rail.rail nav>.glass-nav-lens{display:none!important;}
+ :root:root:root:root body .with-rail .rail.rail .rail-settings {
+   position:absolute;inset:5px 5px 5px auto;width:calc((100% - 10px) / 5);z-index:2;
+ }
+ :root:root:root:root body .with-rail .rail.rail .rail-settings button {
+   display:flex;flex-direction:column;align-items:center;justify-content:center;
+   width:100%;height:60px;padding:0;gap:3px;border-radius:24px;
+   background:transparent;color:var(--lg-secondary);
+ }
  :root:root:root:root body .with-rail .rail.rail nav>button:not(:disabled){width:100%!important;max-width:none!important;min-width:0!important;justify-self:stretch;box-sizing:border-box;}
- :root:root:root:root body .with-rail .rail.rail nav>button[aria-current=page]{background:var(--lg-paper)!important;box-shadow:0 3px 8px #18335216,inset 0 1px 0 #fff!important;border-radius:24px!important;}
 }
 
 :root:root:root:root body .desk.tests .test-grid{padding-top:6px;padding-bottom:8px;}

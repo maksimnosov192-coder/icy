@@ -1,5 +1,4 @@
-import TransparentMascot from './TransparentMascot'
-import mascot from './graduate-mascot.json'
+import IcySkins from './IcySkins'
 import {useState,type CSSProperties} from 'react'
 import {Headphones,Mic,BookOpen,Languages,MessageCircle,PenLine,Play,ChevronLeft,ChevronRight,ChevronRight as NextIcon,Target,ChartNoAxesColumn,CalendarDays,Clock} from 'lucide-react'
 import {formatDate,localDate,parseDate,type IcyProfile} from './profile'
@@ -17,9 +16,8 @@ export default function NewHome({navigate,profile}:{navigate:(n:number,skill?:st
  const days=Array.from({length:7},(_,i)=>new Date(week.getFullYear(),week.getMonth(),week.getDate()+i))
  const shift=(n:number)=>setWeek(new Date(week.getFullYear(),week.getMonth(),week.getDate()+n*7))
  const weekTitle=week.toLocaleDateString('ru',{day:'numeric',month:'short'})+' — '+days[6].toLocaleDateString('ru',{day:'numeric',month:'short'})
- return <main className="desk new-home"><header className="nh-greeting">
- <div className="nh-mascot"><TransparentMascot/></div>
- </header>
+ return <main className="desk new-home">
+ <IcySkins/>
  <section className="nh-exam nh-coming-soon" data-coming-title="Прогресс" aria-label="Прогресс — скоро"><div className="nh-exam-main" inert><div className="nh-exam-title"><h2>{profile.name}, до экзамена {daysUntil} {wordDays}</h2></div><div className="nh-score-scale" aria-label={`Старт: ${score}, ${startDate}. Сейчас: ${score}. Цель: ${targetScore}, ${examDateLabel}.`}><div className="nh-score-values"><div><strong>{score}</strong><span>{profile.currentScore===null?'СТАРТ':'СТАРТ · СЕЙЧАС'}</span></div><div><strong>{targetScore}</strong><span>ЦЕЛЬ</span></div></div><div className="nh-score-line"><span className="nh-score-fill" style={{width:'0%'}}/>{profile.currentScore!==null&&<span className="nh-score-marker" style={{left:'0%'}}/>}</div><div className="nh-score-dates"><time>{startDate}</time><time>{examDateLabel}</time></div></div></div></section>
  <div className="nh-calendar nh-coming-soon" data-coming-title="Календарь" aria-label="Календарь — скоро"><header inert><button aria-label="Предыдущая неделя" onClick={()=>shift(-1)}><ChevronLeft size={18}/></button><h3>{weekTitle}</h3><button aria-label="Следующая неделя" onClick={()=>shift(1)}><ChevronRight size={18}/></button></header><div className="nh-calendar-grid nh-week-grid" inert>{days.map(d=><button key={d.toDateString()} aria-label={d.toLocaleDateString('ru',{day:'numeric',month:'long',year:'numeric'})} aria-current={d.toDateString()===today.toDateString()?'date':undefined} aria-pressed={day===d.toDateString()} onClick={()=>setDay(d.toDateString())}><small>{d.toLocaleDateString('ru',{weekday:'short'})}</small><b>{d.getDate()}</b></button>)}</div><div className="nh-progress" inert><h2>Твой прогресс</h2><small>Демоданные</small>{[{Icon:Target,label:'Общий балл IELTS',value:score+' / '+targetScore,percent:profile.currentScore===null?0:Math.min(100,Math.round(profile.currentScore/profile.targetScore*100))},{Icon:ChartNoAxesColumn,label:'Выполнено сегодня',value:'1 / 5',percent:20},{Icon:CalendarDays,label:'Дней в плане',value:'12 / 52',percent:23}].map(({Icon,label,value,percent})=><div className="nh-progress-row" key={label}><span className="nh-progress-icon"><Icon size={22}/></span><div><p><b>{label}</b><strong>{value}</strong></p><span className="nh-progress-track"><i style={{width:percent+'%'}}/></span></div></div>)}</div></div>
  <section className="nh-plan nh-coming-soon" data-coming-title="Твой план на сегодня" aria-label="Твой план на сегодня — скоро"><header inert><h2>Твой план на сегодня</h2><span><Clock size={15}/> Демо-план · ~47 мин</span></header><div className="nh-plan-quick" inert>
