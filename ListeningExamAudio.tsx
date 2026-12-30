@@ -1,8 +1,10 @@
+import {useText} from './language'
 import {forwardRef,useEffect,useImperativeHandle,useRef,useState} from 'react'
 import {Headphones} from 'lucide-react'
 import './listening-exam-audio.css'
 export type ExamAudioHandle={start:()=>Promise<boolean>}
 export default forwardRef<ExamAudioHandle,{test:number;storageKey:string;active:boolean}>(function ListeningExamAudio({test,storageKey,active},ref){
+ const t=useText()
  const audio=useRef<HTMLAudioElement>(null)
  const [status,setStatus]=useState<'ready'|'playing'|'ended'|'error'>('ready')
  useImperativeHandle(ref,()=>({start:async()=>{
@@ -16,6 +18,6 @@ export default forwardRef<ExamAudioHandle,{test:number;storageKey:string;active:
    onLoadedMetadata={event=>{let position=0;try{position=Number(localStorage.getItem(storageKey))||0}catch{}const el=event.currentTarget;if(Number.isFinite(position)&&position>0)el.currentTime=Math.min(position,el.duration||0)}}
    onTimeUpdate={event=>{try{localStorage.setItem(storageKey,String(event.currentTarget.currentTime))}catch{}}}
    onPlaying={()=>setStatus('playing')} onEnded={()=>setStatus('ended')} onError={()=>setStatus('error')}/>
-  {(active||status==='error')&&<p role="status"><Headphones size={17} aria-hidden="true"/>{status==='error'?'Не удалось воспроизвести аудио. Проверь подключение и нажми «Начать тест» ещё раз.':status==='ended'?'Запись завершена. Проверь ответы.':'Аудио воспроизводится'}</p>}
+  {(active||status==='error')&&<p role="status"><Headphones size={17} aria-hidden="true"/>{status==='error'?t("Не удалось запустить аудио. Нажми кнопку, чтобы продолжить."):status==='ended'?t("Запись завершена. Проверь ответы."):status==='playing'?t("Аудио воспроизводится"):t("Подключаем аудио…")}</p>}{active&&status!=='playing'&&status!=='ended'&&<button type="button" onClick={()=>void audio.current?.play().then(()=>setStatus('playing')).catch(()=>setStatus('error'))}>{t("Воспроизвести аудио")}</button>}
  </div>
 })

@@ -4,7 +4,6 @@ import Icy,{Outfit,useIcy} from "./Icy"
 import {useContext,useState,useEffect} from "react"
 import {Check,ChevronLeft,ChevronRight,Headphones,BookOpen,PenLine,Mic, Sparkles} from "lucide-react"
 import {Lang} from "./language"
-import "./dashboard.css"
 
 import {skills,mins,topics,today,fromDay,plan,storage,initial,type Log} from "./study-plan"
 const icons=[Headphones,BookOpen,PenLine,Mic]

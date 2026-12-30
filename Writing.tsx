@@ -1,7 +1,8 @@
+import {useText} from './language'
 import SplitWorkspace from "./components/ui/split-workspace"
 import TestProgress from './components/ui/test-progress'
 import {useTestSession} from './TestSessionGuard'
-import {useEffect, useState} from 'react'
+import {useEffect, useLayoutEffect, useState, useRef} from 'react'
 import newData from './writing-data-new.json'
 import data3 from './writing-data-3.json'
 import data4 from './writing-data-4.json'
@@ -21,6 +22,8 @@ const emptyAttempt = (): Attempt => ({answers: ['', ''], deadline: null, finishe
 const countWords = (text: string) => text.trim() ? text.trim().split(/\s+/).length : 0
 
 export default function Writing({test, back, year = 21}: {test: number; back: () => void; year?: number}) {
+ const t=useText()
+  const figureDialog=useRef<HTMLDialogElement>(null)
   const key = 'icy-writing-' + year + '-' + test
   const data = (newData as Record<string, typeof data3>)[year + '-' + test] || (test === 3 ? data3 : data4)
   const [attempt, setAttempt] = useState<Attempt>(() => {
@@ -30,7 +33,7 @@ export default function Writing({test, back, year = 21}: {test: number; back: ()
     } catch {}
     return emptyAttempt()
   })
-  const [task, choose] = useState(0)
+  const [task, choose] = useState(()=>{try{return localStorage.getItem(key+'-task')==='1'?1:0}catch{return 0}})
   const [now, setNow] = useState(Date.now)
   const [mobilePane, setMobilePane] = useState<'prompt' | 'answer'>('prompt')
   const expired = attempt.deadline !== null && now >= attempt.deadline
@@ -39,9 +42,9 @@ export default function Writing({test, back, year = 21}: {test: number; back: ()
   const remaining = Math.max(0, Math.ceil(((attempt.deadline ?? now + minutes) - now) / 1000))
   const clock = String(Math.floor(remaining / 60)).padStart(2, '0') + ':' + String(remaining % 60).padStart(2, '0')
 
-  useEffect(() => {
-    try { localStorage.setItem(key, JSON.stringify(attempt)) } catch {}
-  }, [attempt, key])
+  useLayoutEffect(() => {
+    try { localStorage.setItem(key, JSON.stringify(attempt));localStorage.setItem(key+'-task',String(task)) } catch {}
+  }, [attempt, key, task])
   useEffect(() => {
     if (!attempt.deadline || attempt.finished) return
     const deadline = attempt.deadline
@@ -65,55 +68,56 @@ export default function Writing({test, back, year = 21}: {test: number; back: ()
   const taskPrompt = data.tasks[task]
     .replace(/^\s*You should spend about \d+ minutes on this task\.\s*/i, '')
     .replace(/\s*Write at least \d+ words\.\s*$/i, '')
-  return <main className={'desk reading writing' + (attempt.deadline ? ' test-session' : '')} lang="ru">
+    .split(/\n\s*\n/).map(p=>p.replace(/\s*\n\s*/g,' ').trim()).join('\n\n')
+  return <main className={'desk reading writing' + (attempt.deadline ? ' test-session' : '')} >
     <header>
-      <button onClick={() => guard.exit(back)}>← К тестам</button>
+      <button onClick={() => guard.exit(back)}>← {t("К тестам")}</button>
       <h1>Cambridge IELTS {year} · Writing Test {test}</h1>
-      {attempt.deadline && !finished && <><strong className="reading-timer" role="timer">{clock}</strong><button className="test-submit-top" onClick={guard.finish}>Завершить тест</button></>}
+      {attempt.deadline && !finished && <><strong className="reading-timer" role="timer">{clock}</strong><button className="test-submit-top" onClick={guard.finish}>{t("Завершить тест")}</button></>}
     </header>
     {!attempt.deadline ? <section className="reading-start">
       <small>ACADEMIC WRITING</small>
       <h1>Writing Test {test}</h1>
-      <p>2 задания · 60 минут</p>
-      <p>На первое задание отведи около 20 минут, на второе — 40 минут. Таймер общий для двух заданий.</p>
+      <p>{t("2 задания · 60 минут")}</p>
+      <p>{t("На первое задание отведи около 20 минут, на второе — 40 минут. Таймер общий для двух заданий.")}</p>
       <button onClick={() => {
         const time = Date.now()
         setNow(time)
         setAttempt({...emptyAttempt(), deadline: time + minutes})
-      }}>Начать тест</button>
+      }}>{t("Начать тест")}</button>
     </section> : finished ? <section className="reading-results">
       <header className="exam-review-heading">
-        <h2>{expired ? 'Время вышло' : 'Тест завершён'}</h2>
-        <button className="exam-review-retry" onClick={() => {chooseTask(0);setAttempt(emptyAttempt())}}>Пройти ещё раз</button>
+        <h2>{expired ? t("Время вышло") : t("Тест завершён")}</h2>
+        <button className="exam-review-retry" onClick={() => {chooseTask(0);setAttempt(emptyAttempt())}}>{t("Пройти ещё раз")}</button>
       </header>
-      <p>Твои ответы сохранены в этом браузере.</p>
+      <p>{t("Твои ответы сохранены в этом браузере.")}</p>
       {minimumWords.map((minimum, index) => {
         const text = attempt.answers[index] || ''
         const count = countWords(text)
         return <article className="writing-result" key={index}>
-          <h3>Задание {index + 1} · Слов: {count}</h3>
-          <p>{count >= minimum ? 'Минимальный объём достигнут' : `Рекомендуемый минимум: ${minimum} слов`}</p>
-          <pre>{text || 'Нет ответа'}</pre>
-          {text.trim()&&<button onClick={() => downloadWritingPdf(year, test, index + 1, text)}>Скачать PDF</button>}
+          <h3>{t("Задание")} {index + 1} · Слов: {count}</h3>
+          <p>{count >= minimum ? t("Минимальный объём достигнут") : `${t("Рекомендуемый минимум")}: ${minimum}`}</p>
+          <pre>{text || t("Нет ответа")}</pre>
+          {text.trim()&&<button onClick={() => downloadWritingPdf(year, test, index + 1, text)}>{t("Скачать PDF")}</button>}
         </article>
       })}
     </section> : <>
-      <TestProgress label="Задания Writing" active={task} steps={minimumWords.map((_,index)=>({id:index,label:'Задание '+(index+1)}))} onSelect={chooseTask}/>
+      <TestProgress label={t("Задания Writing")} active={task} steps={minimumWords.map((_,index)=>({id:index,label:t('Задание')+' '+(index+1)}))} onSelect={chooseTask}/>
       <div className="mobile-writing-switch" role="group" aria-label="Панели Writing">
-        <button aria-pressed={mobilePane==='prompt'} onClick={() => setMobilePane('prompt')}>Задание</button>
-        <button aria-pressed={mobilePane==='answer'} onClick={() => setMobilePane('answer')}>Ответ</button>
+        <button aria-pressed={mobilePane==='prompt'} onClick={() => setMobilePane('prompt')}>{t("Задание")}</button>
+        <button aria-pressed={mobilePane==='answer'} onClick={() => setMobilePane('answer')}>{t("Ответ")}</button>
       </div>
       <SplitWorkspace resetKey={task} storageKey="icy-writing-split-ratio" className="reading-columns writing-columns" writingPane={mobilePane}>
         <section className="writing-prompt">
-          <div className="writing-instructions"><h2>Инструкция</h2><p><TestWords text={instructions[task]}/></p></div>
-          <h3>Задание {task + 1}</h3>
+          <div className="writing-instructions"><h2>{t("Инструкция")}</h2><p><TestWords text={instructions[task]}/></p></div>
+          <h3>{t("Задание")} {task + 1}</h3>
           <pre lang="en"><TestWords text={taskPrompt}/></pre>
-          {task===0&&data.image&&<img className="writing-figure" src={data.image} alt="Иллюстрация к заданию 1"/>}
+          {task===0&&data.image&&<><button type="button" className="writing-figure-link" onClick={()=>figureDialog.current?.showModal()} aria-label={t("Открыть иллюстрацию крупнее")}><img className="writing-figure" src={data.image} alt={t("Иллюстрация к заданию 1")}/></button><dialog ref={figureDialog} className="writing-figure-dialog"><button autoFocus onClick={()=>figureDialog.current?.close()}>{t("Закрыть")}</button><img src={data.image} alt={t("Иллюстрация к заданию 1")}/></dialog></>}
         </section>
         <section className="writing-response">
-          <label htmlFor="writing-answer"><strong>Твой ответ · задание {task + 1}</strong></label>
-          <p className="writing-count" aria-live="polite">Слов: {countWords(answer)} · минимум {minimumWords[task]}</p>
-          <textarea lang="en" id="writing-answer" value={answer} spellCheck={false} placeholder="Напиши ответ на английском…" onChange={event => {
+          <label htmlFor="writing-answer"><strong>{t("Твой ответ")} · {t("Задание")} {task + 1}</strong></label>
+          <p className="writing-count" aria-live="polite">{t("Слов")}: {countWords(answer)} · {t("минимум")} {minimumWords[task]}</p>
+          <textarea lang="en" id="writing-answer" value={answer} spellCheck={false} placeholder={t("Напиши ответ на английском…")} onChange={event => {
             const text = event.target.value
             setAttempt(value => {
               if (value.deadline && Date.now() >= value.deadline) return {...value, finished: true}
@@ -122,7 +126,7 @@ export default function Writing({test, back, year = 21}: {test: number; back: ()
               return {...value, answers}
             })
           }}/>
-          <small>Черновик сохраняется в этом браузере.</small>
+          <small>{t("Черновик сохраняется в этом браузере.")}</small>
         </section>
       </SplitWorkspace>
 

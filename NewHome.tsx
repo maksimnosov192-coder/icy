@@ -1,30 +1,26 @@
 import IcySkins from './IcySkins'
-import {useState,type CSSProperties} from 'react'
-import {Headphones,Mic,BookOpen,Languages,MessageCircle,PenLine,Play,ChevronLeft,ChevronRight,ChevronRight as NextIcon,Target,ChartNoAxesColumn,CalendarDays,Clock} from 'lucide-react'
-import {formatDate,localDate,parseDate,type IcyProfile} from './profile'
+import {BookOpen, Headphones, PenLine, Mic, Languages, Gamepad2, ChevronRight, CalendarDays, ChartNoAxesColumn, Bot} from 'lucide-react'
+import {useContext} from 'react'
+import {Lang,useText} from './language'
+import {type IcyProfile} from './profile'
 import './new-home.css'
-const sections=[{name:'Listening',Icon:Headphones,color:'#FF3B45',detail:'Аудио 4 · ~12 мин',title:'Аудио 4',time:'≈12 мин',route:3},{name:'Speaking',Icon:Mic,color:'#FFB800',detail:'Часть 3 · ~10 мин',title:'Часть 3',time:'≈10 мин',route:3},{name:'Reading',Icon:BookOpen,color:'#00C8B2',detail:'Тест 3 · ~20 мин',title:'Тест 3',time:'≈20 мин',route:3},{name:'Словарь',Icon:Languages,color:'#7C3AFF',detail:'4 карточки',title:'Повторение слов',time:'4 слова',route:5},{name:'Поговорить с Айси',Icon:MessageCircle,color:'#1D5FF2',detail:'0/5 мин',title:'Разговор с Айси',time:'≈5 мин',route:3},{name:'Writing',Icon:PenLine,color:'#65C800',detail:'Task 1 · ~20 мин',title:'Task 1',time:'≈20 мин',route:3}]
+
 export default function NewHome({navigate,profile}:{navigate:(n:number,skill?:string)=>void;profile:IcyProfile}){
- const [selected,select]=useState(0)
- const [week,setWeek]=useState(()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d})
- const [day,setDay]=useState(()=>new Date().toDateString())
- const today=new Date()
- const daysUntil=Math.max(0,Math.round((Date.UTC(...([parseDate(profile.examDate).getFullYear(),parseDate(profile.examDate).getMonth(),parseDate(profile.examDate).getDate()] as [number,number,number]))-Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()))/86400000))
- const wordDays=daysUntil%10===1&&daysUntil%100!==11?'день':daysUntil%10>=2&&daysUntil%10<=4&&(daysUntil%100<12||daysUntil%100>14)?'дня':'дней'
- const score=profile.currentScore===null?'—':profile.currentScore.toFixed(1),targetScore=profile.targetScore.toFixed(1)
- const startDate=formatDate(profile.startedAt||localDate()),examDateLabel=formatDate(profile.examDate)
- const days=Array.from({length:7},(_,i)=>new Date(week.getFullYear(),week.getMonth(),week.getDate()+i))
- const shift=(n:number)=>setWeek(new Date(week.getFullYear(),week.getMonth(),week.getDate()+n*7))
- const weekTitle=week.toLocaleDateString('ru',{day:'numeric',month:'short'})+' — '+days[6].toLocaleDateString('ru',{day:'numeric',month:'short'})
- return <main className="desk new-home">
- <IcySkins/>
- <section className="nh-exam nh-coming-soon" data-coming-title="Прогресс" aria-label="Прогресс — скоро"><div className="nh-exam-main" inert><div className="nh-exam-title"><h2>{profile.name}, до экзамена {daysUntil} {wordDays}</h2></div><div className="nh-score-scale" aria-label={`Старт: ${score}, ${startDate}. Сейчас: ${score}. Цель: ${targetScore}, ${examDateLabel}.`}><div className="nh-score-values"><div><strong>{score}</strong><span>{profile.currentScore===null?'СТАРТ':'СТАРТ · СЕЙЧАС'}</span></div><div><strong>{targetScore}</strong><span>ЦЕЛЬ</span></div></div><div className="nh-score-line"><span className="nh-score-fill" style={{width:'0%'}}/>{profile.currentScore!==null&&<span className="nh-score-marker" style={{left:'0%'}}/>}</div><div className="nh-score-dates"><time>{startDate}</time><time>{examDateLabel}</time></div></div></div></section>
- <div className="nh-calendar nh-coming-soon" data-coming-title="Календарь" aria-label="Календарь — скоро"><header inert><button aria-label="Предыдущая неделя" onClick={()=>shift(-1)}><ChevronLeft size={18}/></button><h3>{weekTitle}</h3><button aria-label="Следующая неделя" onClick={()=>shift(1)}><ChevronRight size={18}/></button></header><div className="nh-calendar-grid nh-week-grid" inert>{days.map(d=><button key={d.toDateString()} aria-label={d.toLocaleDateString('ru',{day:'numeric',month:'long',year:'numeric'})} aria-current={d.toDateString()===today.toDateString()?'date':undefined} aria-pressed={day===d.toDateString()} onClick={()=>setDay(d.toDateString())}><small>{d.toLocaleDateString('ru',{weekday:'short'})}</small><b>{d.getDate()}</b></button>)}</div><div className="nh-progress" inert><h2>Твой прогресс</h2><small>Демоданные</small>{[{Icon:Target,label:'Общий балл IELTS',value:score+' / '+targetScore,percent:profile.currentScore===null?0:Math.min(100,Math.round(profile.currentScore/profile.targetScore*100))},{Icon:ChartNoAxesColumn,label:'Выполнено сегодня',value:'1 / 5',percent:20},{Icon:CalendarDays,label:'Дней в плане',value:'12 / 52',percent:23}].map(({Icon,label,value,percent})=><div className="nh-progress-row" key={label}><span className="nh-progress-icon"><Icon size={22}/></span><div><p><b>{label}</b><strong>{value}</strong></p><span className="nh-progress-track"><i style={{width:percent+'%'}}/></span></div></div>)}</div></div>
- <section className="nh-plan nh-coming-soon" data-coming-title="Твой план на сегодня" aria-label="Твой план на сегодня — скоро"><header inert><h2>Твой план на сегодня</h2><span><Clock size={15}/> Демо-план · ~47 мин</span></header><div className="nh-plan-quick" inert>
-  <div><b>{sections[selected].name}</b><small>{sections[selected].detail}</small></div>
-  <button onClick={()=>navigate(sections[selected].route,sections[selected].name)}><Play size={16} fill="currentColor"/>Начать</button>
- </div><div className="nh-plan-content" inert><div className="nh-tasklist">{sections.slice(0,5).map(({name,Icon,color,detail},i)=><button key={name} onClick={()=>select(i)} aria-pressed={selected===i} style={{'--task-color':color} as CSSProperties}><span className="nh-task-number">{i+1}</span><span className="nh-task-icon"><Icon size={23}/></span><span><b>{name}</b><small>{detail}</small></span><NextIcon className="nh-task-arrow" size={17}/></button>)}</div>
- <div className="nh-deck" aria-label="Карточки плана">{sections.slice(0,5).map((card,i)=>{const position=(i-selected+5)%5;const Icon=card.Icon;return <article key={card.name} className="nh-front-card nh-deck-card" data-position={position} aria-hidden={position!==0} inert={position!==0} style={{'--task-color':card.color,'--deck-position':position,zIndex:5-position} as CSSProperties}><div className="nh-card-content"><small>{i+1} / 5</small><h3>{card.name}</h3><span className="nh-card-tag">{card.title}</span><div className="nh-card-description">{["Прослушай запись и ответь на вопросы в формате IELTS Listening.","Потренируй разговорную речь и отвечай увереннее.","Прочитай текст и ответь на вопросы в формате IELTS.","Повтори слова и закрепи их значение.","Практикуй английский вместе с Айси."][i]}</div><Icon className="nh-large-icon" size={65} strokeWidth={2}/><p>{card.time}</p><button tabIndex={position===0?0:-1} onClick={()=>navigate(card.route,card.name)}><Play size={18} fill="currentColor"/>Начать</button></div></article>})}</div>
- </div></section>
-</main>
+ const lang=useContext(Lang),t=useText()
+ const l=(ru:string,en:string,kk:string)=>[ru,en,kk][lang]
+ const guest=profile.id==='anonymous'
+ const skills=[{name:'Reading',icon:BookOpen,color:'#137C74'},{name:'Listening',icon:Headphones,color:'#C72E42'},{name:'Writing',icon:PenLine,color:'#4A8B0A'},{name:'Speaking',icon:Mic,color:'#A86B00'}]
+ return <main className="desk new-home release-home">
+  <IcySkins/>
+  <section className="nh-release-hero">
+   <small>ICY · IELTS</small>
+   <h1>{guest?l('Привет!','Welcome!','Сәлем!'):l('Привет, ','Hello, ','Сәлем, ')+profile.name}</h1>
+   <p>{l('Готов к подготовке? Выбери раздел и начни практиковаться.','Ready to prepare? Pick a section and start practising.','Дайынсың ба? Бөлімді таңдап, жаттығуды баста.')}</p>
+   <button onClick={()=>navigate(3)}>{l('Перейти к тестам','Go to tests','Тесттерге өту')} <ChevronRight size={19}/></button>
+   <span className="nh-release-note">{l('Демо-версия · данные сохраняются в этом браузере','Demo · data is saved in this browser','Демо · деректер осы браузерде сақталады')}</span>
+  </section>
+  <section className="nh-release-practice"><h2>{l('Практика IELTS','IELTS practice','IELTS жаттығуы')}</h2><div className="nh-release-skills">{skills.map(({name,icon:Icon,color})=><button key={name} onClick={()=>navigate(3,name)}><span style={{color}}><Icon size={22}/></span><b>{name}</b><ChevronRight size={17}/></button>)}</div></section>
+  <section className="nh-release-more"><h2>{l('Тренируйся каждый день','Practise every day','Күн сайын жаттық')}</h2><button onClick={()=>navigate(5)}><Languages size={22}/><span><b>{t('Словарь')}</b><small>{l('Добавляй и повторяй слова','Save and revise words','Сөздерді сақта және қайтала')}</small></span><ChevronRight size={17}/></button><button disabled aria-disabled="true" className="nh-release-disabled"><Gamepad2 size={22}/><span><b>{t('Игры')}</b><small>{t('Скоро')}</small></span></button></section>
+  <section className="nh-release-soon" aria-label={t('Скоро')}><span>{t('Скоро')}</span>{[{label:l('Прогресс','Progress','Үлгерім'),Icon:ChartNoAxesColumn},{label:l('Календарь','Calendar','Күнтізбе'),Icon:CalendarDays},{label:l('План подготовки','Study plan','Дайындық жоспары'),Icon:BookOpen},{label:'ICY AI',Icon:Bot}].map(({label,Icon})=><small key={label}><Icon size={16}/>{label}</small>)}</section>
+ </main>
 }

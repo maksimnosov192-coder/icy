@@ -1,4 +1,5 @@
 import {useEffect, useRef} from 'react'
+import mascot from './graduate-mascot.json'
 
 type Props = {src?: string; poster?: string; width?: number; still?: boolean}
 
@@ -53,12 +54,10 @@ export default function TransparentMascot({src = './icy-video/graduate.mp4?v=2',
       ctx.drawImage(source, crop.x, crop.y, crop.w, crop.h, 0, 0, width, height)
       removeBackground(ctx, width, height, !!poster)
     }
-    if (poster) {
-      image.onload = () => {
-        if (last < 0) render(image, image.naturalWidth, image.naturalHeight)
-      }
-      image.src = poster
+    image.onload = () => {
+      if (last < 0) render(image, image.naturalWidth, image.naturalHeight)
     }
+    image.src = poster || mascot.image
     function draw() {
       if (video.readyState >= 2 && video.currentTime !== last) {
         last = video.currentTime
@@ -67,7 +66,7 @@ export default function TransparentMascot({src = './icy-video/graduate.mp4?v=2',
       if (still) video.pause()
       else frame = requestAnimationFrame(draw)
     }
-    if (!still || !poster) {
+    if (!still && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       video.muted = true
       video.loop = true
       video.playsInline = true

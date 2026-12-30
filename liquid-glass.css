@@ -492,7 +492,7 @@
 }
 
 :root:root:root:root body .desk.tests .test-card{background:var(--test-color)!important;border-color:transparent!important;box-shadow:0 8px 24px #21375012!important;}
-:root:root:root:root body .desk.tests .test-card h2{color:#fff!important;}
+ :root:root:root:root body .desk.tests .test-card h2{color:#10213a!important;}
 :root:root:root:root body .desk.tests .test-card .test-icon{color:#fff!important;background:transparent!important;border:0!important;box-shadow:none!important;}
 :root:root:root:root body .desk.tests .test-card>button{background:#fff!important;color:#0869ef!important;border-color:#fff!important;box-shadow:0 3px 10px #0000000a!important;}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
@@ -525,7 +525,7 @@
 @media(hover:hover) and (pointer:fine){
  :root:root:root:root body .desk.tests .test-card{transition:transform 240ms ease,box-shadow 240ms ease;}
  :root:root:root:root body .desk.tests .test-card:is(:hover,:focus-within){transform:translateY(-4px);box-shadow:0 16px 32px #203b611c!important;}
- :root:root:root:root body .desk.tests .test-card>button{opacity:0;pointer-events:none;transition:opacity 180ms ease;transform:none;}
+  :root:root:root:root body .desk.tests .test-card>button{opacity:1;pointer-events:auto;transition:background 180ms ease;transform:none;}
  :root:root:root:root body .desk.tests .test-card:is(:hover,:focus-within)>button{opacity:1;pointer-events:auto;}
 }
 @media(prefers-reduced-motion:reduce){:root:root:root:root body .desk.tests .test-card:is(:hover,:focus-within){transform:none;}}

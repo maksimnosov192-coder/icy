@@ -24,8 +24,8 @@ export default function Sidebar({active,select}:{active:number;select:(id:number
     <nav aria-label={t("Меню")}>
       {menuOrder.map(index=>{
         const [title,Icon]=entries[index]
-        const pending=index===1||index===4||index===6
-        return <button aria-label={t(title)} title={t(title)+(pending?" · "+t("Скоро"):"")} key={title} disabled={pending} aria-current={active===index?"page":undefined}
+        const pending=index===1||index===2||index===4||index===6
+        return <button aria-label={t(title)} title={t(title)+(pending?" · "+t("Скоро"):"")} key={title} data-game-coming={index===2||undefined} disabled={pending} aria-current={active===index?"page":undefined}
           onClick={()=>select(index)}>
           <span className="disc"><Icon size={19} strokeWidth={1.8}/></span><span className="item-name">{t(title)}</span>
           {pending&&<small>{t("Скоро")}</small>}

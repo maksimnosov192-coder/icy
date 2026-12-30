@@ -1,3 +1,4 @@
+import {releaseWords} from './release-i18n'
 import {createContext,useContext,useState,useEffect} from "react"
 import {flushSync} from "react-dom"
 import {Globe,Sun,Moon,Bell,UserRound,Settings} from "lucide-react"
@@ -33,7 +34,7 @@ export const LanguageControl=createContext({language:0,setLanguage:(_i:number)=>
 export const Lang=createContext(0)
 export function useText(){
   const i=useContext(Lang)
-  return (s:string)=>words[s]?.[i-1]??s
+  return (s:string)=>(releaseWords[s]??words[s])?.[i-1]??s
 }
 export function LanguageProvider({children}:{children:React.ReactNode}){
   const [i,set]=useState(()=>{
