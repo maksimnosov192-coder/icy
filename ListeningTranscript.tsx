@@ -1,5 +1,6 @@
 import {useText} from './language'
 import AnswerExplanation from "./components/ui/answer-explanation"
+import RecordingPlayer from "./components/ui/recording-player"
 import {useState} from 'react'
 
 type Props = {
@@ -24,7 +25,7 @@ export default function ListeningTranscript({transcript, marks, explanations, ke
     <div className="transcript-parts" role="group" aria-label={t("Части аудиозаписи")}>
       {transcript.map((_, index) => <button key={index} aria-pressed={index === part} onClick={() => {setPart(index);setQuestion(null)}}>{t("Часть")} {index + 1}</button>)}
     </div>
-    <div className="qa-audio-review"><audio key={part} controls preload="none" src={`./listening/test${test}-part${part+1}.mp3`} aria-label={t("Прослушать часть ещё раз")}/></div>
+    <div className="qa-audio-review"><RecordingPlayer key={part} src={`./listening/test${test}-part${part+1}.mp3`} seconds={0} label={t("Прослушать часть ещё раз")}/></div>
     <div className="transcript-columns">
       <div className="listening-transcript" lang="en" key={part}>
         {transcript[part].map((sentence, index) => <span key={index} className={/^[A-Z][A-Z ]{1,20}:/.test(sentence)?'qa-speaker-turn':undefined}>{activeMarks.has(index)

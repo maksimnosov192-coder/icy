@@ -8,7 +8,7 @@
 .writing-figure-link{display:block;cursor:zoom-in}
 .speaking-prep{display:flex;gap:8px;align-items:center;justify-content:center;margin:10px auto;font-size:13px}.speaking-prep button{padding:9px 13px;border-radius:999px;background:#e9f1ff;color:#0752c7;font-weight:600;min-height:40px}
 
-.qa-audio-review{margin:8px 0 12px}.qa-audio-review audio{width:100%;max-width:440px}.qa-speaker-turn{display:block;margin-top:8px}
+.qa-audio-review{margin:8px 0 12px;width:100%;max-width:460px}.qa-speaker-turn{display:block;margin-top:8px}
 .writing-figure-link{width:100%;border:0;background:transparent;padding:0}
 .writing-figure-dialog{max-width:min(94vw,1000px);max-height:90vh;padding:18px;border:0;border-radius:20px;background:#fff;margin:auto;overflow:auto}
 .writing-figure-dialog::backdrop{background:#10254588;backdrop-filter:blur(4px)}
