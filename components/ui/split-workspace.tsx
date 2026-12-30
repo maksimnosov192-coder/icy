@@ -1,8 +1,10 @@
 import {useLayoutEffect,useRef,type ReactNode} from 'react'
+import {useText} from '../../language'
 
 type Props={children:[ReactNode,ReactNode];className:string;storageKey:string;disabled?:boolean;mobilePane?:string;writingPane?:string;language?:'ru'|'en';resetKey?:number}
 /** Direct pointer tracking avoids rendering the document on every drag frame. */
 export default function SplitWorkspace({children,className,storageKey,disabled=false,mobilePane,writingPane,language='ru',resetKey}:Props){
+  const t=useText()
   const root=useRef<HTMLDivElement>(null),handle=useRef<HTMLDivElement>(null)
   const ratio=useRef(.5),drag=useRef<{id:number;offset:number}|null>(null)
   const limits=()=>{
@@ -20,7 +22,7 @@ export default function SplitWorkspace({children,className,storageKey,disabled=f
     grip.setAttribute('aria-valuenow',String(percent))
     grip.setAttribute('aria-valuemin',String(Math.ceil(min*100)))
     grip.setAttribute('aria-valuemax',String(Math.floor(max*100)))
-    grip.setAttribute('aria-valuetext',language==='en'?`Task ${percent}%, answer ${100-percent}%`:`Текст ${percent}%, вопросы ${100-percent}%`)
+    grip.setAttribute('aria-valuetext',language==='en'?`Task ${percent}%, answer ${100-percent}%`:`${t('Текст')} ${percent}%, ${t('Вопросы').toLowerCase()} ${100-percent}%`)
   }
   function save(){try{localStorage.setItem(storageKey,String(ratio.current))}catch{}}
   useLayoutEffect(()=>{
@@ -39,7 +41,7 @@ export default function SplitWorkspace({children,className,storageKey,disabled=f
   const stop=()=>{drag.current=null;root.current?.removeAttribute('data-resizing');save()}
   return <div ref={root} className={className+(!disabled?' split-workspace':'')} data-mobile-pane={mobilePane} data-pane={writingPane}>
     {children[0]}
-    {!disabled&&<div ref={handle} className="workspace-divider" role="separator" tabIndex={0} aria-orientation="vertical" aria-label={language==='en'?'Resize task and answer':'Изменить ширину текста и вопросов'} aria-valuemin={25} aria-valuemax={75} aria-valuenow={50} title={language==='en'?'Drag to resize · double-click to centre':'Потяни, чтобы изменить ширину · двойной клик — поровну'} onPointerDown={event=>{
+    {!disabled&&<div ref={handle} className="workspace-divider" role="separator" tabIndex={0} aria-orientation="vertical" aria-label={language==='en'?'Resize task and answer':t('Изменить ширину текста и вопросов')} aria-valuemin={25} aria-valuemax={75} aria-valuenow={50} title={language==='en'?'Drag to resize · double-click to centre':t('Потяни, чтобы изменить ширину · двойной клик — поровну')} onPointerDown={event=>{
       if(event.button!==0)return
       event.preventDefault();event.currentTarget.focus({preventScroll:true})
       const rect=event.currentTarget.getBoundingClientRect()

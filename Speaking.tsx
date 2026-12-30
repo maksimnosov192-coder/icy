@@ -44,10 +44,11 @@ function DownloadableClip({id,label,question,memoryClip}:{id:string;label:string
  return <li className="speaking-answer-recording">
   <div className="speaking-answer-heading"><strong>{label}</strong>{file&&<span>{Math.floor(file.seconds/60)}:{String(file.seconds%60).padStart(2,'0')}</span>}</div>
   <p lang="en">{question}</p>
-  {file?<div className="speaking-answer-media"><RecordingPlayer src={file.url} seconds={file.seconds} label={'Запись: '+label}/><a href={file.url} download={file.name}><Download size={16}/>{t("Скачать запись")}</a></div>:<small role="status">{loading?t("Загружаем запись…"):error?t("Не удалось загрузить запись. Попробуй открыть результат ещё раз."):t("Ответ не записан")}</small>}
+  {file?<div className="speaking-answer-media"><RecordingPlayer src={file.url} seconds={file.seconds} label={t('Запись')+': '+label}/><a href={file.url} download={file.name}><Download size={16}/>{t("Скачать запись")}</a></div>:<small role="status">{loading?t("Загружаем запись…"):error?t("Не удалось загрузить запись. Попробуй открыть результат ещё раз."):t("Ответ не записан")}</small>}
  </li>
 }
 function CompanionVideo(){
+ const t=useText()
  const video=useRef<HTMLVideoElement>(null)
  const [failed,setFailed]=useState(false)
  useEffect(()=>{
@@ -55,7 +56,7 @@ function CompanionVideo(){
   const update=()=>{if(reduced.matches)video.current?.pause();else void video.current?.play().catch(()=>{})}
   update();reduced.addEventListener('change',update);return()=>reduced.removeEventListener('change',update)
  },[])
- return failed?<img src={mascot.image} alt="Айси"/>:<video ref={video} src="./icy-video/graduate.mp4" poster={mascot.image} muted loop playsInline preload="auto" onError={()=>setFailed(true)} aria-label="Айси слушает тебя"/>
+ return failed?<img src={mascot.image} alt="Айси"/>:<video ref={video} src="./icy-video/graduate.mp4" poster={mascot.image} muted loop playsInline preload="auto" onError={()=>setFailed(true)} aria-label={t("Айси слушает тебя")}/>
 }
 function PreparationTimer({disabled}:{disabled:boolean}){
  const t=useText()
@@ -95,9 +96,9 @@ function Recorder({id,onRecording,clips}:{id:string;onRecording:(active:boolean)
  }
  return <div className="speaking-recorder voice-conversation" data-recording={recording}>
   <div className="speaking-companion"><CompanionVideo/><p role="status">{busy?t("Подключаем микрофон…"):recording?t("Слушаю тебя"):url?t("Ответ записан"):t("Айси готов слушать")}</p></div>
-  <div className="voice-wave"><canvas ref={canvas} width={600} height={72} aria-label="Звуковая волна микрофона"/><span role="timer">{String(Math.floor(seconds/60)).padStart(2,'0')}:{String(seconds%60).padStart(2,'0')}</span></div>
+  <div className="voice-wave"><canvas ref={canvas} width={600} height={72} aria-label={t("Звуковая волна микрофона")}/><span role="timer">{String(Math.floor(seconds/60)).padStart(2,'0')}:{String(seconds%60).padStart(2,'0')}</span></div>
   <div className="voice-controls">{!recording?<button className="voice-action voice-mic" disabled={busy} onClick={start}><Mic size={19}/>{busy?t("Подключаем…"):url?t("Записать ещё раз"):t("Начать разговор")}</button>:<button className="voice-action voice-stop" onClick={stop}><Square size={15} fill="currentColor"/>{t("Остановить запись")}</button>}</div>
-  {error&&<p role="alert">{error}</p>}{url&&!recording&&<div className="voice-playback"><RecordingPlayer src={url} seconds={seconds} label="Прослушать свой ответ"/></div>}
+  {error&&<p role="alert">{t(error)}</p>}{url&&!recording&&<div className="voice-playback"><RecordingPlayer src={url} seconds={seconds} label={t("Прослушать свой ответ")}/></div>}
  </div>
 
 }
@@ -115,5 +116,5 @@ export default function Speaking({test,back,year=21}:{test:number;back:()=>void;
  const guard=useTestSession(started&&!finished,'Speaking Test '+test,complete)
  return <main className={"desk reading speaking"+(started?" test-session":"")} data-voice-active={activeVoice}><header><button disabled={activeVoice} onClick={()=>guard.exit(back)}>← {t("К тестам")}</button><h1>Cambridge IELTS {year} · Speaking Test {test}</h1>{started&&!finished&&<button className="test-submit-top" disabled={activeVoice} onClick={guard.finish}>{t("Завершить тест")}</button>}</header>{!started?<section className="reading-start"><small>ACADEMIC SPEAKING</small><h1>Speaking Test {test}</h1><p>{t("3 части")} · {data.reduce((sum,questions)=>sum+questions.length,0)} {t("вопросов")}</p><p>{t("Нажми «Начать разговор» и ответь на вопрос вслух. Когда закончишь, останови запись. При первом запуске разреши доступ к микрофону.")}</p><button onClick={()=>setSession({started:true,finished:false,recordingId:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)})}>{t("Начать тест")}</button></section>:finished?<section className="reading-results"><header className="exam-review-heading"><h2>{t("Тест завершён")}</h2><button className="exam-review-retry" onClick={()=>{clips.clear();choose(0);select(0);setSession({started:false,finished:false,recordingId:''})}}>{t("Пройти ещё раз")}</button></header><p>{t("Здесь собраны твои ответы по частям и вопросам. Каждую запись можно прослушать и скачать.")}</p><div className="speaking-recording-results">
  {data.map((questions,partIndex)=><section className="speaking-recording-part" key={partIndex}><h3>{t("Часть")} {partIndex+1}</h3><ul>{questions.map((question,questionIndex)=><DownloadableClip key={answerId(partIndex,questionIndex)} id={answerId(partIndex,questionIndex)} memoryClip={clips.get(answerId(partIndex,questionIndex))} label={t('Вопрос')+' '+(questionIndex+1)} question={question}/>)}</ul></section>)}
- </div></section>:<><TestProgress label={t("Части Speaking")} active={part} steps={[0,1,2].map(i=>({id:i,label:t('Часть')+' '+(i+1)}))} onSelect={i=>{if(!activeVoice){choose(i);select(0)}}}/><div className="speaking-card" data-voice-active={activeVoice}><div className="speaking-questions">{data[part].map((_,i)=><button key={i} aria-pressed={i===q} disabled={activeVoice} onClick={()=>select(i)}>{t("Вопрос")} {i+1}</button>)}</div><h2>{t("Часть")} {part+1} · Вопрос {q+1}</h2><pre><TestWords text={part===1?data[part][q]:data[part][q].replace(/\s+/g," ")}/></pre>{part===1&&<><p className="speaking-hint">{t("Подготовься в течение 1 минуты, затем говори 1–2 минуты.")}</p><PreparationTimer key={part+':'+q} disabled={activeVoice}/></>}<Recorder clips={clips} onRecording={setActiveVoice} key={test+':'+part+':'+q} id={answerId(part,q)}/><small>{t("Записи сохранятся после завершения теста.")}</small></div></>}</main>
+ </div></section>:<><TestProgress label={t("Части Speaking")} active={part} steps={[0,1,2].map(i=>({id:i,label:t('Часть')+' '+(i+1)}))} onSelect={i=>{if(!activeVoice){choose(i);select(0)}}}/><div className="speaking-card" data-voice-active={activeVoice}><div className="speaking-questions">{data[part].map((_,i)=><button key={i} aria-pressed={i===q} disabled={activeVoice} onClick={()=>select(i)}>{t("Вопрос")} {i+1}</button>)}</div><h2>{t("Часть")} {part+1} · {t("Вопрос")} {q+1}</h2><pre><TestWords text={part===1?data[part][q]:data[part][q].replace(/\s+/g," ")}/></pre>{part===1&&<><p className="speaking-hint">{t("Подготовься в течение 1 минуты, затем говори 1–2 минуты.")}</p><PreparationTimer key={part+':'+q} disabled={activeVoice}/></>}<Recorder clips={clips} onRecording={setActiveVoice} key={test+':'+part+':'+q} id={answerId(part,q)}/><small>{t("Записи сохранятся после завершения теста.")}</small></div></>}</main>
 }

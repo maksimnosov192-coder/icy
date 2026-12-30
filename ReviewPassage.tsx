@@ -1,4 +1,5 @@
 import {Fragment,type ReactNode} from 'react'
+import {useText} from './language'
 import type {RichNode} from './RichReading'
 
 function extract(node:RichNode):string {
@@ -38,10 +39,11 @@ function locate(paragraphs:string[],{answer,explanation,citation}:Evidence){
 
 type Props={rich?:RichNode;text:string;part:number;questions:Evidence[];onQuestion:(n:number)=>void}
 export default function ReviewPassage({rich,text,part,questions,onQuestion}:Props){
+ const t=useText()
  const paragraphs=(rich?extract(rich):text).trim().split(/\n\s*\n/).map(p=>p.replace(/\s+/g,' ').trim()).filter(Boolean)
  const locations=questions.map(question=>({number:question.number,hit:locate(paragraphs,question)}))
  function label(n:number){
-  return <button type="button" className="review-question-tag" key={n} aria-label={'Ответ на вопрос '+n} onClick={()=>onQuestion(n)}>№ {n}</button>
+  return <button type="button" className="review-question-tag" key={n} aria-label={t('Ответ на вопрос')+' '+n} onClick={()=>onQuestion(n)}>№ {n}</button>
  }
  function annotate(text:string,paragraph:number){
   const marks=locations.flatMap(({number,hit})=>hit?.p===paragraph?[{number,start:hit.at,end:hit.at+hit.length}]:[])
@@ -53,14 +55,14 @@ export default function ReviewPassage({rich,text,part,questions,onQuestion}:Prop
    let fragment:ReactNode=<u className="review-evidence-text">{value}</u>
    if(covering.length===1){
     const number=covering[0].number
-    fragment=<button type="button" className="review-evidence-text" aria-label={'Ответ на вопрос '+number+': '+value} onClick={()=>onQuestion(number)}>{value}</button>
+    fragment=<button type="button" className="review-evidence-text" aria-label={t('Ответ на вопрос')+' '+number+': '+value} onClick={()=>onQuestion(number)}>{value}</button>
    }
    return <Fragment key={start}>{fragment}{covering.filter(m=>m.end===end).map(m=>label(m.number))}</Fragment>
   })
  }
  const unmarked=locations.filter(item=>!item.hit)
- return <section className="listening-transcript reading-review-passage" tabIndex={0} aria-label={'Текст части '+part}>
+ return <section className="listening-transcript reading-review-passage" tabIndex={0} aria-label={t('Текст части')+' '+part}>
   {paragraphs.map((p,i)=><p key={i} lang="en">{annotate(p,i)}</p>)}
-  {unmarked.length>0&&<footer><h4>Вопросы без выделенной цитаты</h4>{unmarked.map(q=>label(q.number))}</footer>}
+  {unmarked.length>0&&<footer><h4>{t("Вопросы без выделенной цитаты")}</h4>{unmarked.map(q=>label(q.number))}</footer>}
  </section>
 }

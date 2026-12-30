@@ -1,6 +1,7 @@
 import format21 from "./reading-21-1-format.json"
 import {Fragment} from "react"
 import WordHelp from './TestWords'
+import {useText} from './language'
 import {questionGroups, type QuestionType} from './lib/questionGroups'
 
 type Props = {
@@ -16,6 +17,7 @@ type Props = {
 }
 
 export default function InlineQuestions({formatted=false,text, start, end, answers, type, emphasis, onAnswer, onFocus}: Props) {
+  const t=useText()
   const groups = questionGroups(text, start, end)
   return <div className="inline-questions">{groups.map(({heading, body, from, to, type: groupType}, groupIndex) => {
     if (type && type !== groupType) return null
@@ -38,9 +40,9 @@ export default function InlineQuestions({formatted=false,text, start, end, answe
         seen.add(question)
         return <label className="inline-answer" id={'question-' + (question + 1)} key={i}>
           <b>{question + 1}</b>
-          {choices ? <select aria-label={'Ответ ' + (question + 1)} value={answers[question] || ''} onFocus={() => onFocus(question)} onChange={event => onAnswer(question, event.target.value)}>
-            <option value="">Выбрать</option>{choices.map(choice => <option key={choice}>{choice}</option>)}
-          </select> : <input aria-label={'Ответ ' + (question + 1)} value={answers[question] || ''} autoComplete="off" onFocus={() => onFocus(question)} onChange={event => onAnswer(question, event.target.value)}/>}
+          {choices ? <select aria-label={t('Ответ') + ' ' + (question + 1)} value={answers[question] || ''} onFocus={() => onFocus(question)} onChange={event => onAnswer(question, event.target.value)}>
+            <option value="">{t("Выбрать")}</option>{choices.map(choice => <option key={choice}>{choice}</option>)}
+          </select> : <input aria-label={t('Ответ') + ' ' + (question + 1)} value={answers[question] || ''} autoComplete="off" onFocus={() => onFocus(question)} onChange={event => onAnswer(question, event.target.value)}/>}
         </label>
       })}</Fragment>}</div>
       })}</div>

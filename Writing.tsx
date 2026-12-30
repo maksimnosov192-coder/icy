@@ -95,7 +95,7 @@ export default function Writing({test, back, year = 21}: {test: number; back: ()
         const text = attempt.answers[index] || ''
         const count = countWords(text)
         return <article className="writing-result" key={index}>
-          <h3>{t("Задание")} {index + 1} · Слов: {count}</h3>
+          <h3>{t("Задание")} {index + 1} · {t("Слов")}: {count}</h3>
           <p>{count >= minimum ? t("Минимальный объём достигнут") : `${t("Рекомендуемый минимум")}: ${minimum}`}</p>
           <pre>{text || t("Нет ответа")}</pre>
           {text.trim()&&<button onClick={() => downloadWritingPdf(year, test, index + 1, text)}>{t("Скачать PDF")}</button>}
@@ -103,7 +103,7 @@ export default function Writing({test, back, year = 21}: {test: number; back: ()
       })}
     </section> : <>
       <TestProgress label={t("Задания Writing")} active={task} steps={minimumWords.map((_,index)=>({id:index,label:t('Задание')+' '+(index+1)}))} onSelect={chooseTask}/>
-      <div className="mobile-writing-switch" role="group" aria-label="Панели Writing">
+      <div className="mobile-writing-switch" role="group" aria-label={t("Панели Writing")}>
         <button aria-pressed={mobilePane==='prompt'} onClick={() => setMobilePane('prompt')}>{t("Задание")}</button>
         <button aria-pressed={mobilePane==='answer'} onClick={() => setMobilePane('answer')}>{t("Ответ")}</button>
       </div>

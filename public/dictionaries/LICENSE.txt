@@ -1,0 +1,12 @@
+ICY offline dictionary data — CC BY-SA 4.0
+English–Russian: adapted from English-Русский FreeDict+WikDict dictionary, version 2026.12.07.
+Copyright (C) 2002–2026 Wiktionary contributors; Copyright (C) 2014–2026 Karl Bartel (WikDict).
+Source: https://download.freedict.org/dictionaries/eng-rus/2026.12.07/
+English–Kazakh and Kazakh–English: adapted from Wiktionary contributors via Kaikki.org (Wiktextract),
+Kazakh dictionary, English Wiktionary dump 2026-10-01, extraction 2026-10-30.
+Source: https://kaikki.org/dictionary/Kazakh/index.html
+Wiktionary contributor histories are available at https://en.wiktionary.org/wiki/<headword>.
+Changes: extracted translations and simple glosses, normalized Unicode and case, deduplicated and limited alternatives, inverted selected Kazakh glosses, corrected a small number of common Russian translations, compressed as JSON.
+Data is provided without warranty and may be incomplete.
+All adapted dictionary data in this directory is distributed under Creative Commons Attribution-ShareAlike 4.0 International:
+https://creativecommons.org/licenses/by-sa/4.0/legalcode
