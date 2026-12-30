@@ -98,3 +98,19 @@
  :root:root:root:root:root body .speaking.test-session .speaking-card:has(.speaking-prep) .speaking-companion p{margin:2px 0 0;}
  :root:root:root:root:root body .speaking.test-session .speaking-card:has(.speaking-prep)>small{margin-top:5px;}
 }
+
+/* On narrow screens keep the Part 2 recording action within reach. Do not truncate the cue. */
+@media(max-width:760px){
+ :root:root:root:root:root body .speaking.test-session .speaking-card:has(.speaking-prep){padding:12px 14px 10px;}
+ :root:root:root:root:root body .speaking.test-session .speaking-card:has(.speaking-prep) .speaking-questions{margin-bottom:5px;}
+ :root:root:root:root:root body .speaking.test-session .speaking-card:has(.speaking-prep)>h2{padding:4px 12px;margin:4px auto;}
+ :root:root:root:root:root body .speaking.test-session .speaking-card:has(.speaking-prep)>pre{font-size:17px;line-height:1.28;margin:5px auto 0;}
+ :root:root:root:root:root body .speaking.test-session .speaking-card:has(.speaking-prep) .speaking-hint{margin:5px 0;}
+ :root:root:root:root:root body .speaking.test-session .speaking-card:has(.speaking-prep) .speaking-prep{margin:4px auto;}
+ :root:root:root:root:root body .speaking.test-session .speaking-card:has(.speaking-prep) .speaking-prep button{min-height:36px;padding:5px 12px;}
+ :root:root:root:root:root body .speaking.test-session .speaking-card:has(.speaking-prep) .voice-conversation{min-height:166px;padding:3px 0 0;}
+ :root:root:root:root:root body .speaking.test-session .speaking-card:has(.speaking-prep) .speaking-companion{margin:0 auto 2px;}
+ :root:root:root:root:root body .speaking.test-session .speaking-card:has(.speaking-prep) .speaking-companion :is(img,video){width:108px;height:108px;}
+ :root:root:root:root:root body .speaking.test-session .speaking-card:has(.speaking-prep) .speaking-companion p{margin:2px 0 0;}
+ :root:root:root:root:root body .speaking.test-session .speaking-card:has(.speaking-prep)>small{margin-top:5px;}
+}

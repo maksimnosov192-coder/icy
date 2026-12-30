@@ -43,7 +43,7 @@ export default function Writing({test, back, year = 21}: {test: number; back: ()
   const clock = String(Math.floor(remaining / 60)).padStart(2, '0') + ':' + String(remaining % 60).padStart(2, '0')
 
   useLayoutEffect(() => {
-    try { if(attempt.finished)localStorage.setItem(key, JSON.stringify(attempt));else localStorage.removeItem(key);localStorage.removeItem(key+'-task') } catch {}
+    try { if(attempt.finished)localStorage.setItem(key, JSON.stringify(attempt));localStorage.removeItem(key+'-task') } catch {}
   }, [attempt.finished, attempt.deadline, key])
   useEffect(() => {
     if (!attempt.deadline || attempt.finished) return
@@ -126,7 +126,7 @@ export default function Writing({test, back, year = 21}: {test: number; back: ()
               return {...value, answers}
             })
           }}/>
-          <small>{t("Черновик сохраняется в этом браузере.")}</small>
+          <small>{t("Незавершённый ответ не сохраняется при выходе.")}</small>
         </section>
       </SplitWorkspace>
 

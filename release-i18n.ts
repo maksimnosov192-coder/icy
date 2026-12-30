@@ -527,9 +527,13 @@ export const releaseWords: Record<string,string[]> = {
     "Write your answer in English…",
     "Жауабыңды ағылшынша жаз…"
   ],
-  "Черновик сохраняется в этом браузере.": [
-    "Your draft is saved in this browser.",
-    "Жоба осы браузерде сақталады."
+  "Незавершённый ответ не сохраняется при выходе.": [
+    "Unfinished answers are discarded when you exit.",
+    "Тесттен шыққанда аяқталмаған жауап сақталмайды."
+  ],
+  "Это слово уже в словаре. Открой его для редактирования.": [
+    "This word is already in your vocabulary. Open it to edit.",
+    "Бұл сөз сөздікте бар. Оны өзгерту үшін аш."
   ],
   "Твои ответы сохранены в этом браузере.": [
     "Your answers are saved in this browser.",

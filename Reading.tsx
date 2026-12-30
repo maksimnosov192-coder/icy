@@ -86,7 +86,7 @@ export default function Reading({back,test=4,listening=false,year=21,practiceTyp
  })
  const complete=()=>{const saved={...attempt,finished:true};try{localStorage.setItem(storage,JSON.stringify(saved))}catch{}setAttempt(saved)}
  const guard=useTestSession(attempt.deadline!==null&&!result,section+' Test '+test,complete)
- useLayoutEffect(()=>{try{if(attempt.finished)localStorage.setItem(storage,JSON.stringify(attempt));else localStorage.removeItem(storage);localStorage.removeItem(storage+"-position")}catch{}},[attempt.finished,attempt.deadline,storage])
+ useLayoutEffect(()=>{try{if(attempt.finished)localStorage.setItem(storage,JSON.stringify(attempt));localStorage.removeItem(storage+"-position")}catch{}},[attempt.finished,attempt.deadline,storage])
  useEffect(()=>{
   if(!attempt.deadline||attempt.finished)return
   const tick=()=>{const time=Date.now();setNow(time);if(time>=attempt.deadline!)setAttempt(a=>({...a,finished:true}))}

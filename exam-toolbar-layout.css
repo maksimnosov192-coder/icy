@@ -64,3 +64,17 @@
 :root:root:root:root body .tests-wrap>header .test-catalog-controls {justify-content:flex-start;}
 :root:root:root:root body .tests-wrap>header .test-edition-filter {margin-right:0;}
 :root:root:root:root body .tests-wrap>header .test-catalog-controls>.question-practice-filter {margin:0;}
+
+/* Keep every part, the answered count and finish button visible on narrow screens. */
+@media(max-width:480px){
+ :root:root:root:root:root body .reading.is-listening>.compact-test-toolbar.has-question-list{
+  grid-template-columns:minmax(0,1fr);gap:5px;margin-bottom:8px;
+ }
+ :root:root:root:root:root body .reading.is-listening>.compact-test-toolbar.has-question-list>.test-progress-controls{grid-column:1;grid-row:2;max-width:100%;}
+ :root:root:root:root:root body .reading.is-listening>.compact-test-toolbar.has-question-list>.exam-progress-actions{grid-column:1;grid-row:3;justify-content:space-between;width:100%;min-width:0;}
+}
+@media(max-width:360px){
+ :root:root:root:root:root body .reading.is-reading>.compact-test-toolbar.has-question-list {grid-template-columns:minmax(0,1fr);gap:5px;}
+ :root:root:root:root:root body .reading.is-reading>.compact-test-toolbar.has-question-list>.test-progress-controls{grid-column:1;grid-row:2;}
+ :root:root:root:root:root body .reading.is-reading>.compact-test-toolbar.has-question-list>.exam-progress-actions{grid-column:1;grid-row:3;justify-content:space-between;width:100%;}
+}
