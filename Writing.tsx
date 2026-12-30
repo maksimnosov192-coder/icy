@@ -29,11 +29,11 @@ export default function Writing({test, back, year = 21}: {test: number; back: ()
   const [attempt, setAttempt] = useState<Attempt>(() => {
     try {
       const value = JSON.parse(localStorage.getItem(key) || 'null')
-      if (value && Array.isArray(value.answers)) return value
+      if (value?.finished && Array.isArray(value.answers)) return value
     } catch {}
     return emptyAttempt()
   })
-  const [task, choose] = useState(()=>{try{return localStorage.getItem(key+'-task')==='1'?1:0}catch{return 0}})
+  const [task, choose] = useState(0)
   const [now, setNow] = useState(Date.now)
   const [mobilePane, setMobilePane] = useState<'prompt' | 'answer'>('prompt')
   const expired = attempt.deadline !== null && now >= attempt.deadline
@@ -43,8 +43,8 @@ export default function Writing({test, back, year = 21}: {test: number; back: ()
   const clock = String(Math.floor(remaining / 60)).padStart(2, '0') + ':' + String(remaining % 60).padStart(2, '0')
 
   useLayoutEffect(() => {
-    try { localStorage.setItem(key, JSON.stringify(attempt));localStorage.setItem(key+'-task',String(task)) } catch {}
-  }, [attempt, key, task])
+    try { if(attempt.finished)localStorage.setItem(key, JSON.stringify(attempt));else localStorage.removeItem(key);localStorage.removeItem(key+'-task') } catch {}
+  }, [attempt.finished, attempt.deadline, key])
   useEffect(() => {
     if (!attempt.deadline || attempt.finished) return
     const deadline = attempt.deadline

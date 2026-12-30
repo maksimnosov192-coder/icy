@@ -39,7 +39,7 @@ const conciseRange=(indices:number[])=>{const out:string[]=[];let a=-1,b=-1;for(
 const norm=(s:string)=>s.trim().toLowerCase().replace(/\s+/g,' ')
 type Attempt={answers:string[];deadline:number|null;finished:boolean}
 function readAttempt(key:string):Attempt{
- try{const a=JSON.parse(localStorage.getItem(key)||'null');if(a&&Array.isArray(a.answers)&&Number.isFinite(a.deadline))return a}catch{}
+ try{const a=JSON.parse(localStorage.getItem(key)||'null');if(a?.finished&&Array.isArray(a.answers)&&Number.isFinite(a.deadline))return a}catch{}
  return {answers:[],deadline:null,finished:false}
 }
 export default function Reading({back,test=4,listening=false,year=21,practiceType}:{back:()=>void;test?:number;listening?:boolean;year?:number;practiceType?:QuestionType}){
@@ -64,8 +64,7 @@ export default function Reading({back,test=4,listening=false,year=21,practiceTyp
  const availableParts=questionsByPart.map((questions,index)=>questions.length?index:-1).filter(index=>index!==-1)
  const questionIndices=questionsByPart.flat()
  const duration=listening?1800000:practiceType?Math.max(1,Math.ceil(questionIndices.length*1.5))*60000:3600000
- const positionKey=storage+'-position'
- const [part,setPart]=useState(()=>{try{const saved=Number(localStorage.getItem(positionKey));if(availableParts.includes(saved))return saved}catch{}return availableParts[0]??0})
+ const [part,setPart]=useState(availableParts[0]??0)
  const rich=richParts?.[part]
  const [pickedAnswer,setPickedAnswer]=useState<PickedAnswer>(null)
  const [showTranscript,setShowTranscript]=useState(true)
@@ -84,7 +83,7 @@ export default function Reading({back,test=4,listening=false,year=21,practiceTyp
  })
  const complete=()=>{const saved={...attempt,finished:true};try{localStorage.setItem(storage,JSON.stringify(saved))}catch{}setAttempt(saved)}
  const guard=useTestSession(attempt.deadline!==null&&!result,section+' Test '+test,complete)
- useLayoutEffect(()=>{try{localStorage.setItem(storage,JSON.stringify(attempt));localStorage.setItem(positionKey,String(part))}catch{}},[attempt,storage,positionKey,part])
+ useLayoutEffect(()=>{try{if(attempt.finished)localStorage.setItem(storage,JSON.stringify(attempt));else localStorage.removeItem(storage);localStorage.removeItem(storage+"-position")}catch{}},[attempt.finished,attempt.deadline,storage])
  useEffect(()=>{
   if(!attempt.deadline||attempt.finished)return
   const tick=()=>{const time=Date.now();setNow(time);if(time>=attempt.deadline!)setAttempt(a=>({...a,finished:true}))}

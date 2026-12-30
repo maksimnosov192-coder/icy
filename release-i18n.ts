@@ -1,4 +1,8 @@
 export const releaseWords: Record<string,string[]> = {
+  "Выйти из теста?": ["Exit this test?", "Тесттен шығасыз ба?"],
+  "Выйти из теста": ["Exit test", "Тесттен шығу"],
+  "Незавершённая попытка не сохранится. Если вернёшься к тесту, придётся начать заново.": ["This unfinished attempt will not be saved. If you return, you will have to start again.", "Аяқталмаған әрекет сақталмайды. Қайтып келсеңіз, тестті қайта бастауыңыз керек."],
+  "Записи сохранятся после завершения теста.": ["Recordings will be saved after you submit the test.", "Жазбалар тестті аяқтағаннан кейін сақталады."],
   "Сборник Cambridge": [
     "Cambridge volume",
     "Cambridge жинағы"

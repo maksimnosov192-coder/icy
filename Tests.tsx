@@ -17,8 +17,7 @@ function attemptLabel(skill:string,year:number,test:number,practiceType?:Questio
  const key = skill==='Speaking' ? 'icy-speaking-session' : skill==='Writing' ? 'icy-writing' : 'icy-'+skill.toLowerCase()+'-timed'
  try {
   const attempt = JSON.parse(localStorage.getItem(key+'-'+year+'-'+test+(practiceType?'-practice-'+practiceType:''))||'null')
-  if(attempt?.finished || (attempt?.deadline && attempt.deadline<=Date.now()))return 'Посмотреть результат'
-  if(attempt?.started || attempt?.deadline)return 'Продолжить'
+  if(attempt?.finished)return 'Посмотреть результат'
  } catch {}
  return practiceType?'Открыть практику':'Открыть тест'
 }
