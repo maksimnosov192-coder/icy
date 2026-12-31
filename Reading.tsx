@@ -24,6 +24,7 @@ import data4 from './reading-data.json'
 import data2 from './reading-data-2.json'
 import data3 from './reading-data-3.json'
 import ListeningTranscript from './ListeningTranscript'
+import listeningEvidence from './listening-evidence.json'
 import reviewData from './exam-review-data.json'
 import readingExplanations from './reading-explanations.json'
 import readingEmphasis from './reading-emphasis.json'
@@ -39,11 +40,8 @@ type ReviewSource = {
 
 const conciseRange=(indices:number[])=>{const out:string[]=[];let a=-1,b=-1;for(const i of indices){if(a<0){a=b=i+1;continue}if(i+1===b+1)b=i+1;else{out.push(a===b?String(a):a+'–'+b);a=b=i+1}}if(a>=0)out.push(a===b?String(a):a+'–'+b);return out.join(', ')}
 const norm=(s:string)=>s.trim().toLowerCase().replace(/\s+/g,' ')
-type Attempt={answers:string[];deadline:number|null;finished:boolean}
-function readAttempt(key:string):Attempt{
- try{const a=JSON.parse(localStorage.getItem(key)||'null');if(a?.finished&&Array.isArray(a.answers)&&Number.isFinite(a.deadline))return a}catch{}
- return {answers:[],deadline:null,finished:false}
-}
+type Attempt={answers:string[];deadline:number|null;finished:boolean;finishReason?:'manual'|'timeout'}
+const emptyAttempt=():Attempt=>({answers:[],deadline:null,finished:false})
 export default function Reading({back,test=4,listening=false,year=21,practiceType}:{back:()=>void;test?:number;listening?:boolean;year?:number;practiceType?:QuestionType}){
  const t=useText()
  const practiceLabel=practiceType?(()=>{const [title,detail]=questionTypes[practiceType].split(" — ");const localized=t(detail[0].toUpperCase()+detail.slice(1));return localized.toLowerCase()===title.toLowerCase()?title:title+" — "+localized})():""
@@ -56,6 +54,7 @@ export default function Reading({back,test=4,listening=false,year=21,practiceTyp
  const audioRef=useRef<ExamAudioHandle>(null)
  const audioKey=storage+'-audio-full'
  const source: ReviewSource | undefined = importedListening?.review??(reviewData as Record<string, ReviewSource>)[section.toLowerCase()+'-'+year+'-'+test]
+ const evidenceMarks=(listeningEvidence as Record<string,Record<string,number[]>>)[year+'-'+test]
  const readingReview=(readingExplanations as Record<string,{explanations:Record<string,string>;sources:{title:string;url:string}[]}>)[`reading-${year}-${test}`]
  const emphasis=(readingEmphasis as Record<string,string[]>)[year+'-'+test]
  const bounds=listening?[0,10,20,30,40]:[0,13,26,40]
@@ -77,21 +76,21 @@ export default function Reading({back,test=4,listening=false,year=21,practiceTyp
  const [mobilePane,setMobilePane]=useState<"passage"|"questions">("passage")
  const [selectedReviewPart,setSelectedReviewPart]=useState(0)
  const [reviewFilter,setReviewFilter]=useState<"all"|"wrong"|"skipped">("all")
- const [attempt,setAttempt]=useState<Attempt>(()=>readAttempt(storage))
+ const [attempt,setAttempt]=useState<Attempt>(emptyAttempt)
  const [now,setNow]=useState(Date.now())
- const expired=attempt.deadline!==null&&now>=attempt.deadline
+ const expired=attempt.finishReason==='timeout'||(!attempt.finished&&attempt.deadline!==null&&now>=attempt.deadline)
  const result=attempt.finished||expired
  const answers=attempt.answers
  const setAnswers=(fn:string[]|((a:string[])=>string[]))=>setAttempt(a=>{
-  if(a.deadline&&Date.now()>=a.deadline)return {...a,finished:true}
+  if(a.deadline&&Date.now()>=a.deadline)return {...a,finished:true,finishReason:'timeout'}
   return {...a,answers:typeof fn==='function'?fn(a.answers):fn}
  })
- const complete=()=>{const saved={...attempt,finished:true};try{localStorage.setItem(storage,JSON.stringify(saved))}catch{}setAttempt(saved)}
+ const complete=()=>setAttempt(a=>({...a,finished:true,finishReason:a.deadline!==null&&Date.now()>=a.deadline?'timeout':'manual'}))
  const guard=useTestSession(attempt.deadline!==null&&!result,section+' Test '+test,complete)
- useLayoutEffect(()=>{try{if(attempt.finished)localStorage.setItem(storage,JSON.stringify(attempt));localStorage.removeItem(storage+"-position")}catch{}},[attempt.finished,attempt.deadline,storage])
+ useLayoutEffect(()=>{try{localStorage.removeItem(storage);localStorage.removeItem(storage+"-position")}catch{}},[storage])
  useEffect(()=>{
   if(!attempt.deadline||attempt.finished)return
-  const tick=()=>{const time=Date.now();setNow(time);if(time>=attempt.deadline!)setAttempt(a=>({...a,finished:true}))}
+  const tick=()=>{const time=Date.now();setNow(time);if(time>=attempt.deadline!)setAttempt(a=>a.finished?a:({...a,finished:true,finishReason:'timeout'}))}
   tick();const id=window.setInterval(tick,250);window.addEventListener('focus',tick)
   return ()=>{clearInterval(id);window.removeEventListener('focus',tick)}
  },[attempt.deadline,attempt.finished])
@@ -157,7 +156,7 @@ export default function Reading({back,test=4,listening=false,year=21,practiceTyp
   </header>
   {listening&&source?.transcript&&source.marks&&<div className="transcript-entry">
    <button aria-expanded={showTranscript} onClick={()=>setShowTranscript(value=>!value)}>{showTranscript?t("Скрыть транскрипт"):t("Открыть транскрипт и разбор")}</button>
-   {showTranscript&&<ListeningTranscript transcript={source.transcript} marks={source.marks} explanations={source.explanations} keys={data.keys} test={test} sources={importedListening?.audio} partial={importedListening?.transcriptPartial} answers={answers} statuses={Object.fromEntries(review.map(({index,status})=>[index+1,status]))}/>}
+   {showTranscript&&<ListeningTranscript transcript={source.transcript} marks={{...source.marks,...evidenceMarks}} explanations={year===18&&test===2?{...source.explanations,17:"The clinic is just below the lake, to the right of a street of houses."}:source.explanations} keys={data.keys} test={test} sources={importedListening?.audio} partial={importedListening?.transcriptPartial} answers={answers} statuses={Object.fromEntries(review.map(({index,status})=>[index+1,status]))}/>}
   </div>}
   <div className="exam-review-filters" role="group" aria-label={t("Фильтр вопросов")}>
    {reviewTabs.map(tab=><button type="button" key={tab.id} aria-pressed={reviewFilter===tab.id} onClick={()=>setReviewFilter(tab.id)}>{tab.label} <span>{tab.count}</span></button>)}
@@ -169,7 +168,7 @@ export default function Reading({back,test=4,listening=false,year=21,practiceTyp
     {reviewParts.map(i=><button type="button" key={i} aria-pressed={i===reviewPart} onClick={()=>setSelectedReviewPart(i)}>{t("Часть")} {i+1}</button>)}
    </div>
    <div className="transcript-columns" key={reviewPart}>
-    <ReviewPassage part={reviewPart+1} rich={richParts?.[reviewPart]?.passage} text={data.parts[reviewPart].passage} questions={rows.map(({index,key})=>({number:index+1,answer:key,explanation:readingReview?.explanations[index+1]??'',citation:source?.explanations[index+1]}))} onQuestion={n=>document.querySelector<HTMLButtonElement>('#reading-review-'+n+' .answer-explanation-button')?.click()}/>
+    <ReviewPassage part={reviewPart+1} rich={richParts?.[reviewPart]?.passage} text={data.parts[reviewPart].passage} questions={rows.map(({index,key})=>({number:index+1,answer:key,explanation:readingReview?.explanations[index+1]??'',citation:source?.explanations[index+1],paragraphLetter:(()=>{const group=questionGroups(data.parts[reviewPart].questions,bounds[reviewPart],bounds[reviewPart+1]).find(g=>index>=g.from&&index<g.to);if(group&&/which (?:paragraph|section) contains/i.test(group.body)&&/^[A-Z]$/.test(key))return key;if(year===21&&test===1&&index>=21&&index<=25)return ({22:'F',23:'C',24:'D',25:'G',26:'F'} as Record<number,string>)[index+1];return undefined})()}))} onQuestion={n=>document.querySelector<HTMLButtonElement>('#reading-review-'+n+' .answer-explanation-button')?.click()}/>
     <div className="listening-explanations">
      {rows.length===0&&<p role="status">{t("В этой части нет вопросов выбранной категории.")}</p>}
      {rows.map(({key,index,answer,status})=><article className="qa-review-item" data-status={status} key={index} id={'reading-review-'+(index+1)}>

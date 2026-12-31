@@ -318,7 +318,7 @@ body:has(.new-home) .utilities {
 :root:root:root body .new-home .nh-coming-soon{position:relative;overflow:hidden;isolation:isolate;user-select:none;}
 .new-home .nh-coming-soon>*{filter:blur(9px);opacity:.45;pointer-events:none;}
 .new-home .nh-coming-soon::before{content:"";position:absolute;inset:0;z-index:8;background:#ffffff35;backdrop-filter:blur(3px);pointer-events:none;}
-.new-home .nh-coming-soon::after{content:attr(data-coming-title) "\AСкоро";white-space:pre-line;position:absolute;inset:0;z-index:9;display:grid;place-content:center;text-align:center;padding:24px;color:var(--lg-ink);font-size:clamp(22px,2.4vw,32px);font-weight:600;line-height:1.75;letter-spacing:-.025em;}
+.new-home .nh-coming-soon::after{content:attr(data-coming-title) "\A" attr(data-coming-soon);white-space:pre-line;position:absolute;inset:0;z-index:9;display:grid;place-content:center;text-align:center;padding:24px;color:var(--lg-ink);font-size:clamp(22px,2.4vw,32px);font-weight:600;line-height:1.75;letter-spacing:-.025em;}
 .new-home .nh-exam.nh-coming-soon::before{background:#0869ef35;}
 .new-home .nh-exam.nh-coming-soon::after{color:white;}
 
@@ -328,5 +328,5 @@ body:has(.new-home) .utilities {
 .new-home .nh-coming-soon>*{filter:blur(7px);opacity:.28;}
 .new-home .nh-coming-soon::before{background:#ffffff24;backdrop-filter:blur(2px);}
 .new-home .nh-coming-soon::after{inset:50% auto auto 50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 32px);padding:11px 17px;border-radius:18px;background:#ffffffd9;border:1px solid #ffffffef;box-shadow:0 6px 24px #29466b12;color:#52637d;font-size:clamp(14px,1.25vw,17px);font-weight:600;line-height:1.2;letter-spacing:0;white-space:normal;}
-.new-home .nh-coming-soon::after{content:attr(data-coming-title) " · Скоро";}
+.new-home .nh-coming-soon::after{content:attr(data-coming-title) " · " attr(data-coming-soon);}
 .new-home .nh-exam.nh-coming-soon::after{background:#ffffffea;color:#2464d9;border-color:#ffffff;}

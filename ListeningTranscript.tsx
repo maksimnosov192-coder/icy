@@ -21,7 +21,7 @@ export default function ListeningTranscript({transcript, marks, explanations, ke
   const [question, setQuestion] = useState<number | null>(null)
   const firstQuestion = part * 10 + 1
   const numbers = Array.from({length: 10}, (_, index) => firstQuestion + index)
-  const activeMarks = new Set(question ? marks[question] : numbers.flatMap(number => marks[number] ?? []))
+  const activeMarks = new Set(question ? (marks[question]??[]) : numbers.flatMap(number => marks[number] ?? []))
   return <section className="listening-review">
     <h3>{t("Транскрипт аудио")}</h3>
     <div className="transcript-parts" role="group" aria-label={t("Части аудиозаписи")}>

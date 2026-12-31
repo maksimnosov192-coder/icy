@@ -4,6 +4,7 @@ import {profileStorageKey} from "./profile"
 import "./word-help.css"
 
 const lexicon:Record<string,[string,string]>={
+ cafe:["кафе","дәмхана"],"café":["кафе","дәмхана"],went:["шёл; пошёл","барды"],children:["дети","балалар"],"résumé":["резюме","түйіндеме"],resume:["возобновить; резюме","жалғастыру; түйіндеме"],
  she:["она","ол"],to:["в, к","-ға, -ге"],school:["школа","мектеп"],every:["каждый","әр"],day:["день","күн"],
  goes:["ходит","барады"],go:["идти","бару"],i:["я","мен"],have:["иметь; вспомогательный глагол","ие болу; көмекші етістік"],
  lived:["жил","тұрды"],here:["здесь","осында"],for:["для; в течение","үшін; бойы"],since:["с (момента)","-дан, -ден бері"],
@@ -53,7 +54,7 @@ function Word({value}:{value:string}){
    window.removeEventListener("scroll",reposition,true)
   }
  },[open,value])
- const word=value.toLowerCase().replaceAll("’","'")
+ const word=value.normalize("NFC").toLowerCase().replaceAll("’","'")
  const translation=wordTranslation(word,lang)
  const [saved,setSaved]=useState(()=>savedWords().includes(word))
  const t=(...labels:string[])=>labels[lang]
@@ -67,5 +68,5 @@ function Word({value}:{value:string}){
   </div></>
 }
 export default function WordHelp({text}:{text:string}){
- return <>{text.split(/([A-Za-z]+(?:['’][A-Za-z]+)*)/).map((part,i)=>i%2?<Word key={i+part} value={part}/>:part)}</>
+ return <>{text.split(/(\p{L}[\p{L}\p{M}]*(?:['’]\p{L}[\p{L}\p{M}]*)*)/u).map((part,i)=>i%2?<Word key={i+part} value={part}/>:part)}</>
 }

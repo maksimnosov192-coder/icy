@@ -48,3 +48,8 @@
 .vocab-item:focus-visible { outline-offset: -2px; }
 
 .dictionary-credit{display:block;font-size:11px;color:#7788a4;margin:4px 0 12px}.dictionary-credit a{text-decoration:underline;text-underline-offset:2px}.vocab-delete{margin-top:12px;text-align:center;font-size:13px;font-weight:600}.vocab-delete p{margin-bottom:8px}.vocab-delete>div{display:flex;justify-content:center;gap:24px}.vocab-delete button{padding:9px 12px;color:#536987}.vocab-delete .vocab-delete-action{color:#c53438}.vocab-delete button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+/* Native modal keeps the existing backdrop and card appearance. */
+dialog.vocab-modal-bg{margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;box-sizing:border-box;}
+dialog.vocab-modal-bg:not([open]){display:none;}
+dialog.vocab-modal-bg::backdrop{background:transparent;}

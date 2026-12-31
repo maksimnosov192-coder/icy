@@ -1,4 +1,10 @@
 export const releaseWords: Record<string,string[]> = {
+  "Результат появится сразу после завершения. Посмотри ответы перед выходом: попытка не будет сохранена.": ["The result will appear as soon as you finish. Review your answers before leaving: this attempt will not be saved.", "Нәтиже тест аяқталған соң бірден көрсетіледі. Шықпас бұрын жауаптарды қара: бұл әрекет сақталмайды."],
+  "Прогресс": ["Progress", "Ілгерілеу"],
+  "Календарь": ["Calendar", "Күнтізбе"],
+  "Твой план на сегодня": ["Your plan for today", "Бүгінгі жоспарың"],
+  "Загрузка аудио…": ["Loading audio…", "Аудио жүктелуде…"],
+  "Не удалось воспроизвести запись. Попробуй ещё раз.": ["Could not play the recording. Try again.", "Жазбаны ойнату мүмкін болмады. Қайталап көр."],
   "Выйти из теста?": ["Exit this test?", "Тесттен шығасыз ба?"],
   "Выйти из теста": ["Exit test", "Тесттен шығу"],
   "Незавершённая попытка не сохранится. Если вернёшься к тесту, придётся начать заново.": ["This unfinished attempt will not be saved. If you return, you will have to start again.", "Аяқталмаған әрекет сақталмайды. Қайтып келсеңіз, тестті қайта бастауыңыз керек."],

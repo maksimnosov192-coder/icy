@@ -14,6 +14,7 @@ const cards=[
  {name:'Speaking',Icon:Mic,color:'#FFB800',desc:['Учись разворачивать ответы, говорить увереннее и раскрывать тему.','Develop your answers, speak with confidence and explore each topic.','Жауаптарыңды кеңейтіп, сенімді сөйлеп, тақырыпты ашуды үйрен.'],tags:'Parts 1–3'}
 ]
 function attemptLabel(skill:string,year:number,test:number,practiceType?:QuestionType){
+ if(skill==="Reading"||skill==="Listening")return practiceType?"Открыть практику":"Открыть тест"
  const key = skill==='Speaking' ? 'icy-speaking-session' : skill==='Writing' ? 'icy-writing' : 'icy-'+skill.toLowerCase()+'-timed'
  try {
   const attempt = JSON.parse(localStorage.getItem(key+'-'+year+'-'+test+(practiceType?'-practice-'+practiceType:''))||'null')

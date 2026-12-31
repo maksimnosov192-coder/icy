@@ -10,13 +10,18 @@ function extract(node:RichNode):string {
  return ['p','h2','h3','h4','li','div'].includes(node.tag)?text+'\n\n':text
 }
 
-type Evidence={number:number;answer:string;explanation:string;citation?:string}
-function locate(paragraphs:string[],{answer,explanation,citation}:Evidence){
+type Evidence={number:number;answer:string;explanation:string;citation?:string;paragraphLetter?:string}
+function locate(paragraphs:string[],{answer,explanation,citation,paragraphLetter}:Evidence){
  const alternatives=answer.split('|').filter(a=>!/^([a-z]|[ivxl]+|true|false|yes|no|not given)$/i.test(a))
  const quote=explanation.match(/^«(.+?)»/)?.[1]
  const clues=[...(citation?[citation]:[]),...(quote?[quote]:[]),...(explanation.match(/[A-Za-z]+(?:[ ’'-]+[A-Za-z]+)+/g)??[]).map(s=>s.trim()).filter(s=>s.length>7)]
  const normalize=(s:string)=>s.toLowerCase().replace(/[‘’]/g,"'").replace(/[–—]/g,'-')
  let hit:{p:number;at:number;length:number}|undefined
+ // An explicit section match is evidence for matching-information questions, not for arbitrary multiple choice letters.
+ if(paragraphLetter&&/^[A-Z]$/.test(paragraphLetter)){
+  const p=paragraphs.findIndex(text=>text.startsWith(paragraphLetter+' '))
+  if(p>=0)return {p,at:0,length:paragraphs[p].length}
+ }
  if(answer!=='NOT GIVEN'){
   // Prefer an answer inside its cited sentence when the same word occurs repeatedly.
   const contextual=clues.filter(clue=>alternatives.some(a=>normalize(clue).includes(normalize(a))))
