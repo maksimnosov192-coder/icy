@@ -3,13 +3,10 @@ import SplitWorkspace from "./components/ui/split-workspace"
 import TestProgress from './components/ui/test-progress'
 import {useTestSession} from './TestSessionGuard'
 import {useEffect, useLayoutEffect, useState, useRef} from 'react'
-import newData from './writing-data-new.json'
-import data3 from './writing-data-3.json'
-import data4 from './writing-data-4.json'
 import TestWords from './TestWords'
-import {downloadWritingPdf} from './lib/writingPdf'
 import './reading.css'
 import './writing.css'
+import {useExam,type WritingAsset} from './lib/examAssets'
 
 type Attempt = {answers: string[]; deadline: number | null; finished: boolean}
 const minutes = 60 * 60 * 1000
@@ -25,7 +22,7 @@ export default function Writing({test, back, year = 21}: {test: number; back: ()
  const t=useText()
   const figureDialog=useRef<HTMLDialogElement>(null)
   const key = 'icy-writing-' + year + '-' + test
-  const data = (newData as Record<string, typeof data3>)[year + '-' + test] || (test === 3 ? data3 : data4)
+  const data = useExam<WritingAsset>('writing',year,test)
   const [attempt, setAttempt] = useState<Attempt>(() => {
     try {
       const value = JSON.parse(localStorage.getItem(key) || 'null')
@@ -98,7 +95,7 @@ export default function Writing({test, back, year = 21}: {test: number; back: ()
           <h3>{t("Задание")} {index + 1} · {t("Слов")}: {count}</h3>
           <p>{count >= minimum ? t("Минимальный объём достигнут") : `${t("Рекомендуемый минимум")}: ${minimum}`}</p>
           <pre>{text || t("Нет ответа")}</pre>
-          {text.trim()&&<button onClick={() => downloadWritingPdf(year, test, index + 1, text)}>{t("Скачать PDF")}</button>}
+          {text.trim()&&<button onClick={async () => {const {downloadWritingPdf}=await import("./lib/writingPdf");downloadWritingPdf(year,test,index+1,text)}}>{t("Скачать PDF")}</button>}
         </article>
       })}
     </section> : <>

@@ -1,6 +1,6 @@
+import {mascotImage} from './lib/examAssets'
 import {createContext,useContext,useEffect,useState} from "react"
 import {Lang} from "./language"
-import mascot from "./graduate-mascot.json"
 import "./icy.css"
 
 const items=[
@@ -40,7 +40,7 @@ export function IcyProvider({children}:{children:React.ReactNode}){
 }
 export const useIcy=()=>useContext(Wallet)!
 export function Outfit({ids}:{ids:string[]}){
- return <span className="icy-new-character" aria-hidden="true"><img src={mascot.image} alt="" draggable={false}/><span className="icy-outfit">{ids.includes('cap')&&<span className="cap">🧢</span>}{ids.includes('hat')&&<span className="hat"/>}{ids.includes('glasses')&&<span className="glasses">👓</span>}{ids.includes('scarf')&&<span className="scarf">🧣</span>}</span></span>
+ return <span className="icy-new-character" aria-hidden="true"><img src={mascotImage} alt="" draggable={false}/><span className="icy-outfit">{ids.includes('cap')&&<span className="cap">🧢</span>}{ids.includes('hat')&&<span className="hat"/>}{ids.includes('glasses')&&<span className="glasses">👓</span>}{ids.includes('scarf')&&<span className="scarf">🧣</span>}</span></span>
 }
 export default function Icy({xp,close}:{xp:number;close:()=>void}){
  const lang=useContext(Lang)

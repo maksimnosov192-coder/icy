@@ -1,7 +1,7 @@
+import {mascotImage} from './lib/examAssets'
 import {useEffect, useRef} from 'react'
-import mascot from './graduate-mascot.json'
 
-type Props = {src?: string; poster?: string; width?: number; still?: boolean}
+type Props = {src?: string; poster?: string; width?: number; still?: boolean; active?:boolean}
 
 // Only remove background connected to the outside, keeping the whites of the eyes.
 function removeBackground(ctx: CanvasRenderingContext2D, width: number, height: number, winter: boolean) {
@@ -36,8 +36,11 @@ function removeBackground(ctx: CanvasRenderingContext2D, width: number, height: 
   ctx.putImageData(image, 0, 0)
 }
 
-export default function TransparentMascot({src = './icy-video/graduate.mp4?v=2', poster, width = 400, still = false}: Props) {
+export default function TransparentMascot({src = './icy-video/graduate.mp4?v=2', poster, width = 400, still = false, active=true}: Props) {
   const canvas = useRef<HTMLCanvasElement>(null)
+  const playback=useRef<(active:boolean)=>void>(()=>{})
+  const activeRef=useRef(active)
+  activeRef.current=active
   useEffect(() => {
     const surface = canvas.current!
     const ctx = surface.getContext('2d', {willReadFrequently: true})!
@@ -57,8 +60,9 @@ export default function TransparentMascot({src = './icy-video/graduate.mp4?v=2',
     image.onload = () => {
       if (last < 0) render(image, image.naturalWidth, image.naturalHeight)
     }
-    image.src = poster || mascot.image
+    image.src = poster || mascotImage
     function draw() {
+      if(!activeRef.current)return
       if (video.readyState >= 2 && video.currentTime !== last) {
         last = video.currentTime
         render(video, video.videoWidth, video.videoHeight)
@@ -71,10 +75,14 @@ export default function TransparentMascot({src = './icy-video/graduate.mp4?v=2',
       video.loop = true
       video.playsInline = true
       video.src = src
-      video.addEventListener('loadeddata', draw, {once: true})
-      void video.play().catch(() => {})
+      playback.current=(enabled:boolean)=>{
+        cancelAnimationFrame(frame)
+        if(enabled){void video.play().catch(()=>{});draw()}else video.pause()
+      }
+      playback.current(activeRef.current)
     }
     return () => {
+      playback.current=()=>{}
       image.onload = null
       cancelAnimationFrame(frame)
       video.removeEventListener('loadeddata', draw)
@@ -83,5 +91,6 @@ export default function TransparentMascot({src = './icy-video/graduate.mp4?v=2',
       video.load()
     }
   }, [src, poster, width, still])
+  useEffect(()=>playback.current(active),[active])
   return <canvas ref={canvas} className="transparent-mascot" aria-hidden="true"/>
 }

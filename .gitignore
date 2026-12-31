@@ -9,3 +9,6 @@ __pycache__/
 *.pyc
 rollback-*.zip
 ICY_HANDOFF*.md
+
+.icy-generated/
+public/exam-assets/

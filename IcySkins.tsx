@@ -8,7 +8,7 @@ import './icy-skins.css'
 
 const storageKey = 'icy-home-skin'
 
-export default function IcySkins() {
+export default function IcySkins({active=true}:{active?:boolean}) {
   const language = useContext(Lang)
   const t = useText()
   const dialog = useRef<HTMLDialogElement>(null)
@@ -61,8 +61,8 @@ export default function IcySkins() {
       onClick={event => showWardrobe(event.currentTarget)}>
       <span className="nh-mascot">
         {winter
-          ? <TransparentMascot src={winterVideo} poster={winterImage} width={600}/>
-          : <TransparentMascot/>}
+          ? <TransparentMascot src={winterVideo} poster={winterImage} width={600} active={active}/>
+          : <TransparentMascot active={active}/>}
       </span>
     </button>
     <dialog className="skin-picker" ref={dialog} aria-labelledby="skin-title"
@@ -80,7 +80,7 @@ export default function IcySkins() {
               : <TransparentMascot width={800}/>)}
           </div>
           <section>
-            {skins.map(skin => {
+            {open && skins.map(skin => {
               const isWinter = skin.id === 'winter'
               const selected = isWinter === winter
               return <button key={skin.id} className="skin-option" aria-pressed={selected}

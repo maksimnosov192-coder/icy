@@ -1,16 +1,14 @@
+import {mascotImage} from './lib/examAssets'
 import {useText} from './language'
 import RecordingPlayer from "./components/ui/recording-player"
 import TestProgress from './components/ui/test-progress'
 import {useTestSession} from './TestSessionGuard'
-import mascot from "./graduate-mascot.json"
 import {useEffect,useLayoutEffect,useRef,useState} from 'react'
 import {Mic,Square,Download} from 'lucide-react'
-import newData from './speaking-data-new.json'
-import data3 from './speaking-data-3.json'
-import data4 from './speaking-data-4.json'
 import TestWords from './TestWords'
 import './reading.css'
 import './speaking.css'
+import {useExam} from './lib/examAssets'
 type Clip={id:string;blob:Blob;seconds:number}
 function db():Promise<IDBDatabase>{return new Promise((resolve,reject)=>{const r=indexedDB.open('icy-speaking-recordings',1);r.onupgradeneeded=()=>r.result.createObjectStore('clips',{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 async function putClip(clip:Clip){const d=await db();await new Promise<void>((resolve,reject)=>{const t=d.transaction('clips','readwrite');t.objectStore('clips').put(clip);t.oncomplete=()=>resolve();t.onerror=()=>reject(t.error)});d.close();window.dispatchEvent(new CustomEvent('icy-speaking-clips-updated',{detail:clip.id}))}
@@ -56,7 +54,7 @@ function CompanionVideo(){
   const update=()=>{if(reduced.matches)video.current?.pause();else void video.current?.play().catch(()=>{})}
   update();reduced.addEventListener('change',update);return()=>reduced.removeEventListener('change',update)
  },[])
- return failed?<img src={mascot.image} alt="Айси"/>:<video ref={video} src="./icy-video/graduate.mp4" poster={mascot.image} muted loop playsInline preload="auto" onError={()=>setFailed(true)} aria-label={t("Айси слушает тебя")}/>
+ return failed?<img src={mascotImage} alt="Айси"/>:<video ref={video} src="./icy-video/graduate.mp4" poster={mascotImage} muted loop playsInline preload="auto" onError={()=>setFailed(true)} aria-label={t("Айси слушает тебя")}/>
 }
 function PreparationTimer({disabled}:{disabled:boolean}){
  const t=useText()
@@ -104,7 +102,7 @@ function Recorder({id,onRecording,clips}:{id:string;onRecording:(active:boolean)
 }
 export default function Speaking({test,back,year=21}:{test:number;back:()=>void;year?:number}){
  const t=useText()
- const data=(newData as Record<string,string[][]>)[year+'-'+test] || (test===3?data3:data4)
+ const data=useExam<string[][]>('speaking',year,test)
  const sessionKey='icy-speaking-session-'+year+'-'+test
  const [session,setSession]=useState(()=>{try{const value=JSON.parse(localStorage.getItem(sessionKey)||'null');if(value?.finished&&typeof value.started==='boolean')return {started:value.started,finished:!!value.finished,recordingId:typeof value.recordingId==='string'?value.recordingId:''}}catch{}return {started:false,finished:false,recordingId:''}})
  const {started,finished}=session

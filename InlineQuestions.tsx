@@ -1,4 +1,3 @@
-import format21 from "./reading-21-1-format.json"
 import {Fragment} from "react"
 import WordHelp from './TestWords'
 import {useText} from './language'
@@ -6,6 +5,7 @@ import {questionGroups, type QuestionType} from './lib/questionGroups'
 
 type Props = {
   formatted?: boolean
+  headings?: string[]
   text: string
   start: number
   end: number
@@ -16,7 +16,7 @@ type Props = {
   onFocus: (question: number) => void
 }
 
-export default function InlineQuestions({formatted=false,text, start, end, answers, type, emphasis, onAnswer, onFocus}: Props) {
+export default function InlineQuestions({formatted=false,headings=[],text, start, end, answers, type, emphasis, onAnswer, onFocus}: Props) {
   const t=useText()
   const groups = questionGroups(text, start, end)
   return <div className="inline-questions">{groups.map(({heading, body, from, to, type: groupType}, groupIndex) => {
@@ -30,7 +30,7 @@ export default function InlineQuestions({formatted=false,text, start, end, answe
     return <section className="question-group" data-question-type={groupType} key={groupIndex}>
       {heading && <h2>{heading}</h2>}
       <div className={"question-copy"+(formatted?" formatted-question-copy":"")}>{(formatted?compactCopy.split("\n").filter(line=>line.trim()):[compactCopy]).map((line,lineIndex)=>{
-        const title=formatted&&format21.headings.includes(line.trim())
+        const title=formatted&&headings.includes(line.trim())
         const bullet=formatted&&from===0&&/^(their |they |the first |were not)/.test(line)
         return <div key={lineIndex} className={formatted?(title?"exam-note-heading":bullet?"exam-note-item":"exam-copy-line"):undefined}>{title?<strong><WordHelp text={line}/></strong>:<Fragment>{line.split(/(?<!\d)(\d{1,2})(?!\d)/g).map((token, i) => {
         const question = Number(token) - 1

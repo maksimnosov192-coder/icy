@@ -1,13 +1,7 @@
 import {useText} from './language'
-import importedPairs from './reading-answer-pairs.json'
 import ListeningExamAudio,{type ExamAudioHandle} from "./ListeningExamAudio"
-import listeningRich from "./listening-rich-data.json"
-import listeningImported from "./listening-imported.json"
-import listeningAdded from "./listening-added-18-19.json"
-import RichReading, {type RichPart,type PickedAnswer} from "./RichReading"
-import richData from "./reading-rich-data.json"
+import RichReading, {type PickedAnswer} from "./RichReading"
 import ReadingPassage from "./ReadingPassage"
-import format21 from "./reading-21-1-format.json"
 import ReviewPassage from "./ReviewPassage"
 import AnswerExplanation from "./components/ui/answer-explanation"
 import SplitWorkspace from "./components/ui/split-workspace"
@@ -15,28 +9,12 @@ import TestProgress from './components/ui/test-progress'
 import {useTestSession} from './TestSessionGuard'
 import InlineQuestions from './InlineQuestions'
 import {BookOpen,Headphones} from 'lucide-react'
-import newReading from './reading-data-new.json'
-import listening3 from "./listening-data-3.json"
-import listening4 from "./listening-data-4.json"
 import WordHelp from "./TestWords"
 import {useState,useEffect,useLayoutEffect,useRef} from 'react'
-import data4 from './reading-data.json'
-import data2 from './reading-data-2.json'
-import data3 from './reading-data-3.json'
 import ListeningTranscript from './ListeningTranscript'
-import listeningEvidence from './listening-evidence.json'
-import reviewData from './exam-review-data.json'
-import readingExplanations from './reading-explanations.json'
-import readingEmphasis from './reading-emphasis.json'
-import {reading19Test4Data,reading19Test4Rich} from './reading19Test4'
 import {questionGroups,questionTypes,type QuestionType} from './lib/questionGroups'
 import './reading.css'
-
-type ReviewSource = {
- explanations: Record<string, string>
- transcript?: string[][]
- marks?: Record<string, number[]>
-}
+import {useExam,type ReadingAsset} from './lib/examAssets'
 
 const conciseRange=(indices:number[])=>{const out:string[]=[];let a=-1,b=-1;for(const i of indices){if(a<0){a=b=i+1;continue}if(i+1===b+1)b=i+1;else{out.push(a===b?String(a):a+'–'+b);a=b=i+1}}if(a>=0)out.push(a===b?String(a):a+'–'+b);return out.join(', ')}
 const norm=(s:string)=>s.trim().toLowerCase().replace(/\s+/g,' ')
@@ -45,18 +23,12 @@ const emptyAttempt=():Attempt=>({answers:[],deadline:null,finished:false})
 export default function Reading({back,test=4,listening=false,year=21,practiceType}:{back:()=>void;test?:number;listening?:boolean;year?:number;practiceType?:QuestionType}){
  const t=useText()
  const practiceLabel=practiceType?(()=>{const [title,detail]=questionTypes[practiceType].split(" — ");const localized=t(detail[0].toUpperCase()+detail.slice(1));return localized.toLowerCase()===title.toLowerCase()?title:title+" — "+localized})():""
- const importedListening=listening?({...listeningImported,...listeningAdded} as unknown as Record<string,{data:typeof listening3;rich:RichPart[];review:ReviewSource;audio:string[];transcriptPartial:boolean;pairs?:number[]}>)[year+"-"+test]:undefined
- const richParts = importedListening?.rich??(!listening&&year===19&&test===4?reading19Test4Rich:((listening?listeningRich:richData) as unknown as Record<string,RichPart[]>)[year+"-"+test])
- const formatted = !listening && year===21 && test===1
- const data=listening?(importedListening?.data??(test===3?listening3:listening4)):year===19&&test===4?reading19Test4Data:((newReading as Record<string,typeof data2>)[year+'-'+test] || (test===2?data2:test===3?data3:data4))
+ const {data,richParts,source,evidenceMarks,readingReview,emphasis,pairs:readingPairs,format:format21,importedListening}=useExam<ReadingAsset>(listening?'listening':'reading',year,test)
+ const formatted=Boolean(format21)
  const section=listening?"Listening":"Reading"
  const storage='icy-'+section.toLowerCase()+'-timed-'+year+'-'+test+(practiceType?'-practice-'+practiceType:'')
  const audioRef=useRef<ExamAudioHandle>(null)
  const audioKey=storage+'-audio-full'
- const source: ReviewSource | undefined = importedListening?.review??(reviewData as Record<string, ReviewSource>)[section.toLowerCase()+'-'+year+'-'+test]
- const evidenceMarks=(listeningEvidence as Record<string,Record<string,number[]>>)[year+'-'+test]
- const readingReview=(readingExplanations as Record<string,{explanations:Record<string,string>;sources:{title:string;url:string}[]}>)[`reading-${year}-${test}`]
- const emphasis=(readingEmphasis as Record<string,string[]>)[year+'-'+test]
  const bounds=listening?[0,10,20,30,40]:[0,13,26,40]
  const questionsByPart=data.parts.map((item,index)=>{
   if (!practiceType) return Array.from({length:bounds[index+1]-bounds[index]},(_,n)=>bounds[index]+n)
@@ -97,7 +69,7 @@ export default function Reading({back,test=4,listening=false,year=21,practiceTyp
  const remaining=Math.max(0,Math.ceil(((attempt.deadline??now+duration)-now)/1000))
  const timer=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')
  const correct=(n:number)=>{
-  const pairStart = !listening ? (importedPairs as Record<string,number[]>)[year+'-'+test]?.find(start=>n===start||n===start+1) : undefined
+  const pairStart = !listening ? readingPairs?.find(start=>n===start||n===start+1) : undefined
   if(pairStart!==undefined){
     const value=norm(answers[n]||'')
     return data.keys[n].split('|').some(key=>norm(key)===value)&&(n===pairStart||value!==norm(answers[pairStart]||''))
@@ -186,7 +158,7 @@ export default function Reading({back,test=4,listening=false,year=21,practiceTyp
    <div className="review-answer-pair"><span>{t("Твой ответ")}</span><span lang={answer?'en':undefined}>{answer||t("Нет ответа")}</span></div>
    <div className="review-answer-pair is-correct-answer"><span>{t("Правильный ответ")}</span><strong lang="en">{key.replaceAll('|',' / ')}</strong></div>
   </article>)}
- </section>:<><TestProgress leading={<div className="reading-question-nav" role="group" aria-label={t("Номера вопросов")}>{questionsByPart[part].map(n=>{return <button key={n} aria-label={t('К вопросу')+' '+(n+1)+(answers[n]?.trim()?' — '+t('ответ заполнен'):'')} aria-current={focused===n?'step':undefined} data-answered={Boolean(answers[n]?.trim())} onClick={()=>{setFocused(n);if(!listening)setMobilePane('questions');requestAnimationFrame(()=>{const el=document.getElementById('question-'+(n+1));el?.scrollIntoView({block:'center',behavior:'smooth'});(el?.querySelector<HTMLElement>('input,select')??el?.parentElement?.querySelector<HTMLElement>('input,select'))?.focus()})}}>{n+1}</button>})}</div>} label={t("Части теста")} active={part} steps={availableParts.map(i=>({id:i,label:'Part '+(i+1),completed:questionsByPart[i].length>0&&questionsByPart[i].every(n=>Boolean(answers[n]?.trim())),detail:practiceType?conciseRange(questionsByPart[i]):listening?(i*10+1)+'–'+(i*10+10):['1–13','14–26','27–40'][i]}))} onSelect={setPart} trailing={<div className="exam-progress-actions"><div className="reading-status"><span>{t("Ответы")} <b>{questionIndices.filter(index=>answers[index]?.trim()).length}</b> / {questionIndices.length}</span></div>{!result&&<button className="test-submit-top" onClick={guard.finish}>{t("Завершить тест")}</button>}</div>}/>{!listening&&<div className="mobile-reading-switch" role="group" aria-label={t("Панель Reading")}><button aria-pressed={mobilePane==="passage"} onClick={()=>setMobilePane("passage")}>{t("Текст")}</button><button aria-pressed={mobilePane==="questions"} onClick={()=>setMobilePane("questions")}>{t("Вопросы")}</button></div>}<SplitWorkspace resetKey={part} storageKey="icy-reading-split-ratio" disabled={listening} mobilePane={listening?undefined:mobilePane} className={"reading-columns"+(listening?" listening-columns":"")}><section className="reading-passage">{rich?<RichReading picked={pickedAnswer} onPick={setPickedAnswer} part={rich} passage type={practiceType} answers={answers} onAnswer={(n,value)=>setAnswers(old=>{const a=[...old];a[n]=value;return a})} onFocus={setFocused} raw={data.parts[part].questions} start={start} end={end}/>:formatted?<ReadingPassage practice={Boolean(practiceType)} passage={format21.passages[part]}/>:<pre><WordHelp text={practiceType?data.parts[part].passage.replace(/^You should spend (?:about )?\d+ minutes? on Questions[^\n]*\n?/i,""):data.parts[part].passage} emphasis={emphasis}/></pre>}</section><section className="reading-question-panel">{rich?<RichReading picked={pickedAnswer} onPick={setPickedAnswer} key={part} part={rich} answers={answers} onAnswer={(n,value)=>setAnswers(old=>{const a=[...old];a[n]=value;return a})} onFocus={setFocused} type={practiceType} raw={data.parts[part].questions} start={start} end={end}/>:<InlineQuestions key={part} type={practiceType} emphasis={emphasis} formatted={formatted} text={formatted?format21.questions[part]:data.parts[part].questions} start={start} end={end} answers={answers} onFocus={setFocused} onAnswer={(n,value)=>setAnswers(old=>{const a=[...old];a[n]=value;return a})}/>}</section></SplitWorkspace></>}
+ </section>:<><TestProgress leading={<div className="reading-question-nav" role="group" aria-label={t("Номера вопросов")}>{questionsByPart[part].map(n=>{return <button key={n} aria-label={t('К вопросу')+' '+(n+1)+(answers[n]?.trim()?' — '+t('ответ заполнен'):'')} aria-current={focused===n?'step':undefined} data-answered={Boolean(answers[n]?.trim())} onClick={()=>{setFocused(n);if(!listening)setMobilePane('questions');requestAnimationFrame(()=>{const el=document.getElementById('question-'+(n+1));el?.scrollIntoView({block:'center',behavior:'smooth'});(el?.querySelector<HTMLElement>('input,select')??el?.parentElement?.querySelector<HTMLElement>('input,select'))?.focus()})}}>{n+1}</button>})}</div>} label={t("Части теста")} active={part} steps={availableParts.map(i=>({id:i,label:'Part '+(i+1),completed:questionsByPart[i].length>0&&questionsByPart[i].every(n=>Boolean(answers[n]?.trim())),detail:practiceType?conciseRange(questionsByPart[i]):listening?(i*10+1)+'–'+(i*10+10):['1–13','14–26','27–40'][i]}))} onSelect={setPart} trailing={<div className="exam-progress-actions"><div className="reading-status"><span>{t("Ответы")} <b>{questionIndices.filter(index=>answers[index]?.trim()).length}</b> / {questionIndices.length}</span></div>{!result&&<button className="test-submit-top" onClick={guard.finish}>{t("Завершить тест")}</button>}</div>}/>{!listening&&<div className="mobile-reading-switch" role="group" aria-label={t("Панель Reading")}><button aria-pressed={mobilePane==="passage"} onClick={()=>setMobilePane("passage")}>{t("Текст")}</button><button aria-pressed={mobilePane==="questions"} onClick={()=>setMobilePane("questions")}>{t("Вопросы")}</button></div>}<SplitWorkspace resetKey={part} storageKey="icy-reading-split-ratio" disabled={listening} mobilePane={listening?undefined:mobilePane} className={"reading-columns"+(listening?" listening-columns":"")}><section className="reading-passage">{rich?<RichReading picked={pickedAnswer} onPick={setPickedAnswer} part={rich} passage type={practiceType} answers={answers} onAnswer={(n,value)=>setAnswers(old=>{const a=[...old];a[n]=value;return a})} onFocus={setFocused} raw={data.parts[part].questions} start={start} end={end}/>:format21?<ReadingPassage practice={Boolean(practiceType)} passage={format21.passages[part]}/>:<pre><WordHelp text={practiceType?data.parts[part].passage.replace(/^You should spend (?:about )?\d+ minutes? on Questions[^\n]*\n?/i,""):data.parts[part].passage} emphasis={emphasis}/></pre>}</section><section className="reading-question-panel">{rich?<RichReading picked={pickedAnswer} onPick={setPickedAnswer} key={part} part={rich} answers={answers} onAnswer={(n,value)=>setAnswers(old=>{const a=[...old];a[n]=value;return a})} onFocus={setFocused} type={practiceType} raw={data.parts[part].questions} start={start} end={end}/>:<InlineQuestions key={part} type={practiceType} emphasis={emphasis} formatted={formatted} headings={format21?.headings} text={format21?format21.questions[part]:data.parts[part].questions} start={start} end={end} answers={answers} onFocus={setFocused} onAnswer={(n,value)=>setAnswers(old=>{const a=[...old];a[n]=value;return a})}/>}</section></SplitWorkspace></>}
  </main>
 }
 
